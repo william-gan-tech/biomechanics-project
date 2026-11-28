@@ -111,3 +111,74 @@
 **Using the model**
 - [ ] **Stroke rate without corner strokes** (the Phase 8 problem).
 - [ ] **Pacing database (9B):** more races.
+
+## Future work (listed 11/28)
+Beyond the current checklist. Items marked (main) would help the project most.
+
+**1. More and better data**
+- [ ] (main) **More races from more broadcasts:** other arenas, World Cups and
+      championships, other distances (1500 m, 10,000 m) and women's races.
+- [ ] **The researcher's own footage** from a fixed camera at a rink: no cuts,
+      zooms or officials (the long-term study idea from 11/9).
+- [ ] **Higher-resolution footage** where available, so smaller skaters can be
+      measured.
+
+**2. Faster, better labelling**
+- [ ] (main) **Model pre-labels, the researcher corrects:** on a new race the
+      model proposes corner and straight, and only its mistakes are fixed.
+- [ ] **A "first seconds after an exit are straight" rule,** to recover
+      footage of skaters seen mostly on straights.
+- [ ] **A second labeller for one race,** to measure agreement between people,
+      an honest ceiling for the model.
+- [ ] **Spot-check the old Phase 5 and 6 labels** (decided 11/14).
+
+**3. Finding the right skater**
+- [ ] **A stricter skater pick:** use a box only when the colour match is
+      strong, instead of always picking someone.
+- [ ] **A "which of the two skaters" model:** most identity mistakes are the
+      other skater, which a racer-or-not model cannot catch.
+- [ ] **Follow a skater through camera cuts,** so a confirmed identity carries
+      over.
+
+**4. The model itself**
+- [ ] (main) **Corner timing to 85%:** a model aimed at when the change from
+      straight to corner happens, not just each frame's label.
+- [ ] **The can't-judge frames:** a helper that works on any broadcast's
+      zoomed-in shots, from more varied zoomed-in pictures.
+- [ ] **Finer labels:** the start, straight strokes inside corners as their own
+      class, the finish.
+- [ ] **A stronger pose model:** MediaPipe's "full" or "heavy" model instead of
+      "lite" (slower, better on small or blurry skaters).
+- [ ] **Combining models properly:** a small model that learns when to trust
+      pose and when Teachable Machine, instead of averaging.
+
+**5. Testing and reporting**
+- [ ] (main) **The final check on Stavanger** (planned), and a second final
+      race later.
+- [ ] **Error bars:** how much results vary from race to race, not only one
+      average.
+- [ ] **Results by camera shot type** (wide, close, zoomed, behind), to show
+      where it fails.
+- [ ] **The Phase 6 detector comparison** (pending since round 1).
+
+**6. Using the model**
+- [ ] (main) **Stroke rate without corner strokes:** the Phase 8 question,
+      redone with reliable corner and straight labels.
+- [ ] **Stroke length per lap** and **time in corners vs straights** per skater.
+- [ ] **Fatigue and technique across a race:** the Phase 5 questions revisited.
+- [ ] (main) **Pacing database (9B):** many more races, then the pacing
+      questions from 11/9 (by distance, who fades, where fades start).
+- [ ] **A one-step skater report:** a race video in; corners, straights, stroke
+      rate per lap and pacing out.
+- [ ] **Inline skating:** combine with the Phase 7 double-push work.
+
+**7. Tools and speed**
+- [ ] **Faster processing:** tracking and pose take hours per race (a GPU or
+      smaller video files would cut this).
+- [ ] **One command per new race:** setup, tracking, pose and sheets together.
+- [ ] **The marking player saves only the skater being marked,** so an open
+      player cannot undo changes made to other skaters.
+
+**8. Write-up**
+- [ ] (main) **Phase 9 summary,** as for earlier phases: what was built, what
+      the rounds showed, and the honest limits.
