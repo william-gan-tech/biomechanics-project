@@ -56,3 +56,4 @@ phase9/tm_pool_more/
 phase9/tm_model_id_all/converted_tflite.zip
 phase9/review_full.html
 dual_tracking/*_tracks_all_review.jpg
+phase9/tm_model_*/converted_tflite.zip

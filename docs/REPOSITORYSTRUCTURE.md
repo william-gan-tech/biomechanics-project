@@ -57,6 +57,7 @@
 - `phase_dev.py`: 9 improvement tests on all marked skaters, each left out in turn (settings, feet cutoff, boundaries)
 - `tm_folds.py`: 9 folder sets for training Teachable Machine models with one broadcast left out
 - `identity_check.py`: 9 tests the Teachable Machine identity models on the broadcast each never saw
+- `tm_fold_check.py`, `tm_fold_summary.py`: 9 the whole system tested by leaving each broadcast out (pose model and Teachable Machine helpers)
 - `validate_asymmetry_by_phase.py`: 5e corner vs straightaway asymmetry
 - `scan_full_race.py`: finds clean single-skater stretches in a full race video
 - `make_frame_sheet.py`: frame grids for manual phase/shot calls (single range or `--batch`)

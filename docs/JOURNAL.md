@@ -1505,3 +1505,20 @@
   - Teachable Machine files from the browser all download under the same names; they are renamed after the broadcast left out, checked by picture count before renaming (a re-download of the Calgary project was caught this way), and an accidental empty download was recycled.
 
 - **Result:** settings chosen; a working identity model; balanced picture sets for full-body and upper-body models; three new races ready to mark. Next: train the full-body and upper-body models by broadcast, then mark the new races.
+
+## 11/28: Whole System Tested by Broadcast; Tomaszow Marked
+
+- **Action Taken:**
+  - The researcher trained eight Teachable Machine models: full-body and upper-body, each without one broadcast (six) and on all three (two, `phase9/tm_model_full_all`, `phase9/tm_model_upper_all`). Each download was checked by its picture count before renaming.
+  - Built `tm_fold_check.py` and `tm_fold_summary.py`: for each broadcast, the pose model trained on the others and the Teachable Machine models that never saw it, scored on its skaters as pose alone, Teachable Machine alone, pose with a helper for the can't-judge frames, the two averaged, and the helper only when 70-90% sure.
+  - Added an identity filter to the stretch sheets (`skater_pose.py --id-filter`) and checked it on the races already checked, with the identity model that never saw each broadcast.
+  - Marked Semirunniy (25 corners) and Holbo Dyrset (mostly exits, on camera rarely) in Tomaszow 2026; checked identity by stretch (Semirunniy 32 of 32; Holbo 5 of 8) and corrected marks from frame sheets.
+
+- **Problems, Challenges & Decisions:**
+  - **Whole system, each broadcast unseen (all three together):** pose alone 95.5% average, 84% of frames judged, timing 76%; pose with the full-body helper 92.9%, every frame, timing 79%; with the upper-body helper 90.8%, timing 82%; averaging 89.8%; Teachable Machine alone 83.5%. The helpers held or improved accuracy on Beijing and Inzell but lost 6-10 points on Calgary's zoomed-in straights (the upper-body model without Calgary learned from only 569 pictures, since Calgary held most). Answering only when 70-90% sure changed almost nothing: the models are confident even when wrong.
+  - **Decision:** the final check uses the pose model alone, with can't judge, as the main result; pose with the full-body helper is reported alongside.
+  - **Identity filter:** it dropped few wrong stretches (3 of 14, 0 of 9, 0 of 3) because most wrong stretches were the other skater, who is a racer; it only catches officials and staff. The stretch check by eye stays. As the researcher noticed, colour identity always picks someone, even when the named skater is off screen (for Holbo, often Semirunniy's red band).
+  - **Marks:** Semirunniy's entry 2626 was marked when the camera came back to him mid-corner (flagged). Holbo's entries 1186 and 2395 and the exits after them were in fact all straight on frame sheets (flagged), and his entry 8732 was moved to 8924. All mark corrections were made with no player open.
+  - **New rules (checked to change no other skater's labels):** a span between two fitting marks longer than 12 s is left unlabelled (otherwise an exit and an entry 29.5 s later, with corners off camera, were filled in as straight); and where the marks give nothing, the researcher's straight or corner call for a whole confirmed stretch fills the frames (Holbo: 111 frames; a stretch that changes partway is marked mixed and not filled).
+
+- **Result:** the system to use for the final check is decided on evidence from all three broadcasts; Tomaszow adds 1,005 usable frames, mostly straights. Next: mark Calgary 5000 m, then add the new races to the tests, then the final check on Stavanger.

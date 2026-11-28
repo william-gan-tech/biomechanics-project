@@ -15,7 +15,7 @@
 > **9B:** How do elite long track skaters pace their races across distances,
 > skaters and seasons, measured from lap times read from race broadcasts?
 
-## Status (11/27): Pacing database has all 12 skaters of the Beijing 2022 5000 m (154 laps, 2 finishes missing, all checked). Label rules and model targets fixed. Pair 10 marked: Swings (start and 15 corners usable) and van der Poel (whole race). Identity confirmed per stretch (2,209 training frames). Bloemen (pair 09, round 1 test race) marked. Old labels audited (89.8% of frames agree). Round 1 run once: 98.8% of frames (target 80% met, but 92% of test frames were corners; straights 88.9%); boundaries too little data. Round 2 run once: 89.8% (average of corner and straight scores, target 85% met) but only 16 straight frames; boundaries too little data. Round 3 run once on Ghiotto (Calgary): pose model 89.3% (target met), straights 80.7%, corners 97.8%, boundaries 66.7% (target 85% not met); Teachable Machine 83.3%. Straight errors mostly in the second half of straights, largely where the feet are barely visible. Round 4 run once on Eitrem (Inzell): pose model 96.0% (target met), straights 92.1%, corners 100%; Teachable Machine 90.8% (met), straights 94.5%; boundaries too little data. Upper-body models trained (second: 460 corner, 470 straight); on Eitrem's 279 can't-judge frames 96.8% (development check). Settings chosen on all six marked skaters (96.0% average, timing 79%); identity model trained; three new races set up to mark. See `docs/PHASE9_CHECKLIST.md`.
+## Status (11/28): Pacing database has all 12 skaters of the Beijing 2022 5000 m (154 laps, 2 finishes missing, all checked). Label rules and model targets fixed. Pair 10 marked: Swings (start and 15 corners usable) and van der Poel (whole race). Identity confirmed per stretch (2,209 training frames). Bloemen (pair 09, round 1 test race) marked. Old labels audited (89.8% of frames agree). Round 1 run once: 98.8% of frames (target 80% met, but 92% of test frames were corners; straights 88.9%); boundaries too little data. Round 2 run once: 89.8% (average of corner and straight scores, target 85% met) but only 16 straight frames; boundaries too little data. Round 3 run once on Ghiotto (Calgary): pose model 89.3% (target met), straights 80.7%, corners 97.8%, boundaries 66.7% (target 85% not met); Teachable Machine 83.3%. Straight errors mostly in the second half of straights, largely where the feet are barely visible. Round 4 run once on Eitrem (Inzell): pose model 96.0% (target met), straights 92.1%, corners 100%; Teachable Machine 90.8% (met), straights 94.5%; boundaries too little data. Upper-body models trained (second: 460 corner, 470 straight); on Eitrem's 279 can't-judge frames 96.8% (development check). Whole system tested by leaving each broadcast out: pose alone 95.5% (84% of frames judged); a Teachable Machine helper judges every frame but loses accuracy on unfamiliar zoomed-in footage. Pose alone chosen for the final check. Tomaszow 2026 marked. See `docs/PHASE9_CHECKLIST.md`.
 
 ## Why This Phase
 - **The same problem kept returning.** Automatic corner/straight detection
@@ -420,6 +420,16 @@ skaters and Ghiotto), tested on Eitrem.
 - **New races set up (11/27):** Tomaszow 2026 5000 m, Calgary 5000 m (World
   Cup), Stavanger 10,000 m: tracked and posed, live checks set (a Tomaszow one
   added for its race box colour).
+- **Whole system by broadcast (11/28, `tm_fold_check.py`):** pose alone 95.5%
+  average, 84% judged, timing 76%; with full-body helper 92.9%, all judged,
+  timing 79%; with upper-body helper 90.8%, timing 82%; averaging 89.8%;
+  helper only when 70-90% sure: almost no change. Main system for the final
+  check: pose alone; pose with the full-body helper reported alongside.
+- **Identity filter (11/28):** catches officials, not the other skater, who
+  makes up most wrong stretches; the stretch check by eye stays.
+- **Tomaszow 2026 marked (11/28):** Semirunniy 894 usable frames, Holbo Dyrset
+  111 (with per-stretch labels by the researcher). Labels now leave spans over
+  12 s unfilled, and per-stretch labels fill frames the marks cannot.
 
 ### 9g: Teachable Machine for Skater Identity (added 11/20)
 - **Why:** identity by suit colour was the biggest practical problem in rounds

@@ -43,6 +43,14 @@
 - [x] **Upper-body model retrained** (`phase9/tm_model_upper_v2`, 11/26).
 - [x] **Identity with Teachable Machine tested** (11/27): 97-98% of non-racers
       caught on Calgary and Inzell, 74% on Beijing (each group unseen).
+- [x] **System for the final check (decided 11/28):** the pose model alone,
+      with "can't judge" where the feet are barely visible, as the main result;
+      pose plus the full-body Teachable Machine helper reported alongside.
+      Tested by leaving each broadcast out (`tm_fold_check.py`): pose alone
+      95.5% average (84% of frames judged, timing 76%); pose plus full-body
+      helper 92.9% (all frames, timing 79%); pose plus upper-body helper 90.8%
+      (timing 82%). The helpers held or improved accuracy on Beijing and
+      Inzell but lost 6-10 points on Calgary's zoomed-in straights.
 
 ## Where the whole model is weakest (all marked races, 11/27)
 | What | Now | Aim |
@@ -56,21 +64,35 @@
 
 ## Checklist
 **Data (the biggest lever for the whole model)**
-- [ ] **Mark more races,** ideally both skaters, from broadcasts not used yet;
-      every race adds training variety and one more leave-one-out test.
-- [ ] **Keep one race untouched** for the final check.
+- [x] **Tomaszow 2026 marked** (11/28): Semirunniy (894 usable frames) and
+      Holbo Dyrset (111), identity checked by stretch, marks corrected on frame
+      sheets.
+- [ ] **Calgary 5000 m (World Cup):** mark van der Poel and Zakharov, then the
+      stretch check by eye.
+- [ ] **Add the new races to the tests:** rerun the whole-system test with
+      five broadcasts instead of three (Tomaszow and Calgary 5000 m join).
+- [ ] **Keep Stavanger 10,000 m untouched** for the final check.
 
 **Training**
-- [ ] **Final identity model trained on all three groups** (810 pictures),
-      then used to filter boxes before the stretch check by eye.
-- [ ] **Full-body Teachable Machine corners:** add corner pictures (especially
-      near entries and exits) so it stops leaning towards "straight".
-- [ ] **More upper-body pictures** across skaters (most are Ghiotto's now).
-- [ ] **Which model judges the "can't judge" frames:** upper-body or full-body
-      Teachable Machine, decided on the leave-one-broadcast-out test.
-- [ ] **Combine models:** the pose model and Teachable Machine together (for
-      example, pose for corners, Teachable Machine for straights, or their
-      confidence averaged), designed on the marked races, judged on all of them.
+- [x] **Final identity model trained on all three groups** (11/27, 810
+      pictures, `phase9/tm_model_id_all`).
+- [x] **Identity filter tested** (11/28): catches officials but not the other
+      skater, who makes up most wrong stretches, so the stretch check stays.
+- [ ] **Stricter pick for rarely-filmed skaters:** colour identity always picks
+      someone, even when the named skater is off screen (for Holbo, often
+      Semirunniy's red band); require a strong colour match before using a box.
+- [x] **Full-body and upper-body pictures balanced across broadcasts** (11/27:
+      full-body 1,535, upper-body 1,274); eight models trained (11/28), six each
+      without one broadcast and two on all three (`phase9/tm_model_full_all`,
+      `phase9/tm_model_upper_all`).
+- [x] **Which model judges the "can't judge" frames, and combining (11/28):**
+      neither helper is safe on an unfamiliar broadcast yet, so the main system
+      leaves them as can't judge. Averaging the pose model and Teachable Machine
+      was worse on every broadcast (89.8%); letting the helper answer only when
+      70-90% sure changed almost nothing, because it is confident even when wrong.
+- [ ] **Helpers on unfamiliar zoomed-in footage:** more upper-body and
+      zoomed-in straight pictures from the new broadcasts, so a helper can be
+      trusted everywhere.
 
 **Timing**
 - [ ] **Corner timing to 85%,** or report the gap as a limit of broadcast
@@ -81,9 +103,10 @@
 - [ ] **Spot-check a sample of old Phase 5 and 6 labels** (decided 11/14).
 
 **Final check**
-- [ ] **One fresh race,** more than one skater if possible: mark it, filter
-      boxes with the identity model, stretch check by eye, rules written
-      first, run once.
+- [ ] **Final check on Stavanger 10,000 m** (van der Poel, and Bergsma if the
+      camera allows): mark it, stretch check by eye, rules written first (main
+      system: pose model alone with can't judge; pose with the full-body helper
+      alongside), run once.
 
 **Using the model**
 - [ ] **Stroke rate without corner strokes** (the Phase 8 problem).

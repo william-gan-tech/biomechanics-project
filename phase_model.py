@@ -53,6 +53,10 @@ DATA = {  # pair, skater -> (pose file, researcher's stretch check)
     ("pair06_bergsma", "Seitaro Ichinohe"): ("phase9/pose_pair06_bergsma_ichinohe.csv", "phase9/runs_pair06_bergsma.csv"),
     ("calgary2025_ghiotto", "Davide Ghiotto"): ("phase9/pose_calgary2025_ghiotto_ghiotto.csv", "phase9/runs_calgary2025_ghiotto.csv"),
     ("inzell2026_eitrem", "Sander Eitrem"): ("phase9/pose_inzell2026_eitrem_eitrem.csv", "phase9/runs_inzell2026_eitrem.csv"),
+    ("tomaszow2026_semirunniy", "Vladimir Semirunniy"): ("phase9/pose_tomaszow2026_semirunniy_semirunniy.csv",
+                                                         "phase9/runs_tomaszow2026_semirunniy.csv"),
+    ("tomaszow2026_semirunniy", "Sigurd Holbo Dyrset"): ("phase9/pose_tomaszow2026_semirunniy_dyrset.csv",
+                                                         "phase9/runs_tomaszow2026_semirunniy.csv"),
 }
 FEET_MIN = 0.3   # foot visibility below this: feet barely visible (round 3 analysis, 11/22)
 ROUNDS = {1: {"train": [("pair10_vanderpoel", "Bart Swings"), ("pair10_vanderpoel", "Nils van der Poel")],
@@ -86,6 +90,12 @@ def load(pair, skater, gap=0):
     d = d[keep].copy()
     lab = frame_labels(marks)
     d["label"] = d.frame.map(lab)
+    # 11/28: where the marks give no label (skater off camera at the entry or exit), the researcher's
+    # straight/corner call for a whole confirmed stretch fills it in
+    if "phase" in r.columns:
+        for _, x in r[r.phase.isin(["straight", "corner"])].iterrows():
+            m = d.frame.between(x["first"], x["last"]) & (d.track_id == x.track_id) & d.label.isna()
+            d.loc[m, "label"] = x.phase
     d = d[d.label.notna()]
     d["skater"] = skater
     return d, marks

@@ -42,6 +42,14 @@ Usage:
     python -m skater_pose --pair pair10_vanderpoel
     python -m skater_pose --pair pair10_vanderpoel --check-close
     python -m skater_pose --pair pair10_vanderpoel --runs
+    python -m skater_pose --pair tomaszow2026_semirunniy --runs --id-filter   # 11/28
+
+11/28, --id-filter: the Teachable Machine identity model (racer or not a
+racer, `phase9/tm_model_id_all`) looks at each stretch's picture; stretches it
+calls not a racer go on a separate "filtered" sheet for a quick glance, the
+rest on the normal sheets for the researcher's check. --id-validate measures the
+filter on races already checked, using the identity model that never saw that
+broadcast.
 """
 
 import os
@@ -138,7 +146,59 @@ def usable(d, marks, gap=GAP, scale=1.0):
     return d[ok & real & (d.run_len >= MIN_RUN)]
 
 
-def run_sheet(pair):
+ID_MODEL = "phase9/tm_model_id_all"
+
+
+def id_racer_proba(model_dir):
+    """Returns a function: skater crop (BGR) -> probability it is a racing skater."""
+    from ai_edge_litert.interpreter import Interpreter
+    it = Interpreter(model_path=os.path.join(model_dir, "model_unquant.tflite"))
+    it.allocate_tensors()
+    inp, out = it.get_input_details()[0], it.get_output_details()[0]
+    names = [l.split(" ", 1)[1].strip().lower() for l in open(os.path.join(model_dir, "labels.txt"))]
+    ri = next(i for i, n in enumerate(names) if not n.startswith("not"))
+
+    def f(crop):
+        img = cv2.cvtColor(crop, cv2.COLOR_BGR2RGB)
+        h, w = img.shape[:2]; sq = min(h, w)
+        img = img[(h - sq) // 2:(h - sq) // 2 + sq, (w - sq) // 2:(w - sq) // 2 + sq]
+        x = cv2.resize(img, (224, 224), interpolation=cv2.INTER_AREA).astype(np.float32) / 127.5 - 1
+        it.set_tensor(inp["index"], x[None]); it.invoke()
+        return float(it.get_tensor(out["index"])[0][ri])
+    return f
+
+
+def box_crop(f, box):
+    H, W = f.shape[:2]
+    x1, y1, x2, y2 = box
+    pw, ph = PAD * (x2 - x1), PAD * (y2 - y1)
+    return f[int(max(0, y1 - ph)):int(min(H, y2 + ph)), int(max(0, x1 - pw)):int(min(W, x2 + pw))]
+
+
+def id_validate(pair, model_dir):
+    """How the identity filter would have done on a race whose stretches the researcher already checked."""
+    t = pd.read_csv(f"phase9/runs_{pair}.csv")
+    poses = {sk: pd.read_csv(f"phase9/pose_{pair}_{short(sk)}.csv").set_index("frame") for sk in t.skater.unique()}
+    prob = id_racer_proba(model_dir)
+    r = race(pair)
+    want = {int(x.pic_frame): x for x in t.itertuples()}
+    cap = cv2.VideoCapture(r["video"])
+    res = {}
+    for n_ in range(r["base"], max(want) + 1):
+        ok, f = cap.read()
+        if not ok:
+            break
+        if n_ in want:
+            x = want[n_]
+            b = poses[x.skater].loc[n_, ["box_x1", "box_y1", "box_x2", "box_y2"]]
+            res[x.run] = prob(box_crop(f, b))
+    cap.release()
+    t["p_racer"] = t.run.map(res)
+    t["checked"] = np.where(t.identity.astype(str).str.startswith("ok"), "right", "wrong")
+    return t
+
+
+def run_sheet(pair, id_filter=False):
     marks = pd.read_csv("phase9/phase_marks.csv")
     marks = marks[(marks.pair == pair) & (marks.use == "yes")]
     rows = []
@@ -159,11 +219,14 @@ def run_sheet(pair):
     a = r["base"]
     cap = cv2.VideoCapture(r["video"])
     tiles = {}
+    prob = id_racer_proba(ID_MODEL) if id_filter else None
     for n_ in range(a, max(want) + 1):
         ok, f = cap.read()
         if not ok:
             break
         for r in want.get(n_, []):
+            if prob:
+                r["p_racer"] = round(prob(box_crop(f, r["box"])), 3)
             t = f.copy()
             x1, y1, x2, y2 = r["box"]
             cv2.rectangle(t, (int(x1), int(y1)), (int(x2), int(y2)), (0, 0, 255), 6)
@@ -172,16 +235,25 @@ def run_sheet(pair):
                         cv2.FONT_HERSHEY_SIMPLEX, 1.6, (255, 255, 255), 3)
             tiles[r["run"]] = cv2.resize(t, (480, 270))
     cap.release()
-    order = [tiles[r["run"]] for r in rows]
-    while len(order) % 4:
-        order.append(np.full_like(order[0], 255))
-    for k in range(0, len(order), 32):
-        part = order[k:k + 32]
-        cv2.imwrite(f"phase9/runs_{pair}_{k // 32:02d}.jpg", np.vstack([np.hstack(part[i:i + 4]) for i in range(0, len(part), 4)]))
+    keep = [r for r in rows if not id_filter or r["p_racer"] >= 0.5]
+    dropped = [r for r in rows if id_filter and r["p_racer"] < 0.5]
+    for name, group in (("", keep), ("_filtered", dropped)):
+        order = [tiles[r["run"]] for r in group]
+        if not order:
+            continue
+        while len(order) % 4:
+            order.append(np.full_like(order[0], 255))
+        for k in range(0, len(order), 32):
+            part = order[k:k + 32]
+            cv2.imwrite(f"phase9/runs_{pair}{name}_{k // 32:02d}.jpg", np.vstack([np.hstack(part[i:i + 4]) for i in range(0, len(part), 4)]))
     t = pd.DataFrame([{k: v for k, v in r.items() if k != "box"} for r in rows])
     t["identity"] = ""
-    t[["run", "skater", "first", "last", "frames", "track_id", "pic_frame", "identity"]].to_csv(f"phase9/runs_{pair}.csv", index=False)
-    print(len(rows), "runs on", (len(order) + 31) // 32, "sheets")
+    cols = ["run", "skater", "first", "last", "frames", "track_id", "pic_frame", "identity"]
+    if id_filter:
+        t.loc[t.p_racer < 0.5, "identity"] = "filtered: identity model says not a racer"
+        cols.append("p_racer")
+    t[cols].to_csv(f"phase9/runs_{pair}.csv", index=False)
+    print(len(rows), "runs:", len(keep), "to check on", (len(keep) + 31) // 32, "sheets,", len(dropped), "filtered out")
 
 
 def check_close(pair, n=48):
@@ -222,9 +294,19 @@ def main():
     ap.add_argument("--pair", required=True, choices=sorted(TRACKS))
     ap.add_argument("--check-close", action="store_true")
     ap.add_argument("--runs", action="store_true")
+    ap.add_argument("--id-filter", action="store_true")
+    ap.add_argument("--id-validate", help="identity model folder to test on this race's checked stretches")
     args = ap.parse_args()
+    if args.id_validate:
+        t = id_validate(args.pair, args.id_validate)
+        kept = t.p_racer >= 0.5
+        for c in ("right", "wrong"):
+            m = t.checked == c
+            print(f"{c} stretches: {int(m.sum())}, filter kept {int((m & kept).sum())}, dropped {int((m & ~kept).sum())} "
+                  f"({int(t[m & ~kept].frames.sum())} of {int(t[m].frames.sum())} frames dropped)")
+        return
     if args.runs:
-        run_sheet(args.pair)
+        run_sheet(args.pair, args.id_filter)
         return
     if args.check_close:
         check_close(args.pair)

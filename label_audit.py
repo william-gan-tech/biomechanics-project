@@ -27,16 +27,21 @@ NAMES = {"van der Poel": "Nils van der Poel", "Swings": "Bart Swings"}
 # exit, when the entry was off camera and not marked), frames are left unlabelled, not guessed
 FITS = {"start": {"entry"}, "entry": {"exit", "in_straight"}, "in_straight": {"in_cross"},
         "in_cross": {"exit", "in_straight"}, "exit": {"entry", "finish"}}
+# 11/28: a span longer than this between two fitting marks is left unlabelled too: with the skater off camera
+# for a while (an exit, then the next marked entry 29.5 s later) whole corners would be filled in as straight.
+# Real straights and corners are under 10 s; this changed only Holbo Dyrset's labels.
+MAX_SPAN_S = 12.0
 
 
 def frame_labels(marks):
     """Frame -> 'corner' / 'straight' between the skater's start and finish (or last usable mark)."""
-    lab, state, prev, prev_event = {}, None, None, None
+    lab, state, prev, prev_event, prev_clock = {}, None, None, None, None
     for _, m in marks.sort_values("frame").iterrows():
-        if prev is not None and state is not None and m.event in FITS.get(prev_event, set()):
+        if (prev is not None and state is not None and m.event in FITS.get(prev_event, set())
+                and m.clock_s - prev_clock <= MAX_SPAN_S):
             for f in range(prev, int(m.frame)):
                 lab[f] = state
-        prev_event = m.event
+        prev_event, prev_clock = m.event, m.clock_s
         state = {"start": "straight", "entry": "corner", "exit": "straight", "in_straight": "corner",
                  "in_cross": "corner", "finish": None}[m.event]
         prev = int(m.frame)

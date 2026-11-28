@@ -1,0 +1,67 @@
+group,skater,setup,n_c,ok_c,n_s,ok_s,b_n,b_ok,judged,all
+beijing,Bart Swings,pose,246,244,101,73,3,2,381,382
+beijing,Bart Swings,full,247,194,101,98,3,2,382,382
+beijing,Bart Swings,pose+full,247,245,101,73,3,2,382,382
+beijing,Bart Swings,average,247,208,101,70,3,2,382,382
+beijing,Bart Swings,pose+upper,247,245,101,73,3,2,382,382
+beijing,Bart Swings,pose+full@0.7,247,245,101,73,3,2,382,382
+beijing,Bart Swings,pose+upper@0.7,247,245,101,73,3,2,382,382
+beijing,Bart Swings,pose+full@0.8,247,245,101,73,3,2,382,382
+beijing,Bart Swings,pose+upper@0.8,247,245,101,73,3,2,382,382
+beijing,Bart Swings,pose+full@0.9,247,245,101,73,3,2,382,382
+beijing,Bart Swings,pose+upper@0.9,247,245,101,73,3,2,382,382
+beijing,Nils van der Poel,pose,762,684,544,538,12,9,1433,1736
+beijing,Nils van der Poel,full,987,908,609,120,13,5,1736,1736
+beijing,Nils van der Poel,pose+full,987,912,609,597,13,11,1736,1736
+beijing,Nils van der Poel,average,987,908,609,531,13,9,1736,1736
+beijing,Nils van der Poel,pose+upper,987,912,609,601,13,11,1736,1736
+beijing,Nils van der Poel,pose+full@0.7,986,911,601,590,13,11,1727,1736
+beijing,Nils van der Poel,pose+upper@0.7,983,908,605,597,13,11,1728,1736
+beijing,Nils van der Poel,pose+full@0.8,984,909,594,583,13,10,1718,1736
+beijing,Nils van der Poel,pose+upper@0.8,980,905,601,593,13,11,1721,1736
+beijing,Nils van der Poel,pose+full@0.9,982,908,588,578,13,10,1710,1736
+beijing,Nils van der Poel,pose+upper@0.9,976,902,598,590,13,11,1712,1736
+beijing,Ted-Jan Bloemen,pose,963,932,241,237,7,7,1284,1554
+beijing,Ted-Jan Bloemen,full,1222,1222,244,216,7,6,1554,1554
+beijing,Ted-Jan Bloemen,pose+full,1222,1209,244,240,7,7,1554,1554
+beijing,Ted-Jan Bloemen,average,1222,1222,244,224,7,7,1554,1554
+beijing,Ted-Jan Bloemen,pose+upper,1222,1209,244,240,7,7,1554,1554
+beijing,Ted-Jan Bloemen,pose+full@0.7,1219,1206,244,240,7,7,1551,1554
+beijing,Ted-Jan Bloemen,pose+upper@0.7,1219,1206,244,240,7,7,1551,1554
+beijing,Ted-Jan Bloemen,pose+full@0.8,1217,1204,244,240,7,7,1549,1554
+beijing,Ted-Jan Bloemen,pose+upper@0.8,1217,1204,244,240,7,7,1549,1554
+beijing,Ted-Jan Bloemen,pose+full@0.9,1208,1195,244,240,7,7,1540,1554
+beijing,Ted-Jan Bloemen,pose+upper@0.9,1211,1198,244,240,7,7,1543,1554
+beijing,Jorrit Bergsma,pose,605,595,13,13,3,3,647,668
+beijing,Jorrit Bergsma,full,626,626,13,13,4,4,668,668
+beijing,Jorrit Bergsma,pose+full,626,615,13,13,4,4,668,668
+beijing,Jorrit Bergsma,average,626,626,13,13,4,4,668,668
+beijing,Jorrit Bergsma,pose+upper,626,615,13,13,4,4,668,668
+beijing,Jorrit Bergsma,pose+full@0.7,626,615,13,13,4,4,668,668
+beijing,Jorrit Bergsma,pose+upper@0.7,626,615,13,13,4,4,668,668
+beijing,Jorrit Bergsma,pose+full@0.8,626,615,13,13,4,4,668,668
+beijing,Jorrit Bergsma,pose+upper@0.8,626,615,13,13,3,3,668,668
+beijing,Jorrit Bergsma,pose+full@0.9,626,615,13,13,4,4,668,668
+beijing,Jorrit Bergsma,pose+upper@0.9,626,615,13,13,3,3,668,668
+calgary,Davide Ghiotto,pose,3303,3105,1598,1566,32,22,5227,6428
+calgary,Davide Ghiotto,full,3875,3493,2139,1658,41,19,6428,6428
+calgary,Davide Ghiotto,pose+full,3875,3656,2139,1824,41,30,6428,6428
+calgary,Davide Ghiotto,average,3875,3594,2139,1707,41,22,6428,6428
+calgary,Davide Ghiotto,pose+upper,3875,3682,2139,1638,41,32,6428,6428
+calgary,Davide Ghiotto,pose+full@0.7,3870,3652,2094,1798,41,30,6375,6428
+calgary,Davide Ghiotto,pose+upper@0.7,3867,3675,2106,1625,40,31,6386,6428
+calgary,Davide Ghiotto,pose+full@0.8,3868,3651,2062,1761,41,31,6338,6428
+calgary,Davide Ghiotto,pose+upper@0.8,3860,3672,2089,1619,40,31,6359,6428
+calgary,Davide Ghiotto,pose+full@0.9,3862,3649,2018,1746,41,30,6288,6428
+calgary,Davide Ghiotto,pose+upper@0.9,3853,3667,2054,1611,40,31,6316,6428
+inzell,Sander Eitrem,pose,722,722,800,732,6,5,1598,1889
+inzell,Sander Eitrem,full,836,810,965,907,8,4,1889,1889
+inzell,Sander Eitrem,pose+full,836,836,965,910,8,6,1889,1889
+inzell,Sander Eitrem,average,836,830,965,907,8,6,1889,1889
+inzell,Sander Eitrem,pose+upper,836,836,965,911,8,6,1889,1889
+inzell,Sander Eitrem,pose+full@0.7,833,833,958,903,8,6,1879,1889
+inzell,Sander Eitrem,pose+upper@0.7,832,832,961,907,8,6,1881,1889
+inzell,Sander Eitrem,pose+full@0.8,829,829,957,902,8,6,1874,1889
+inzell,Sander Eitrem,pose+upper@0.8,829,829,957,903,8,6,1870,1889
+inzell,Sander Eitrem,pose+full@0.9,817,817,954,899,8,6,1859,1889
+inzell,Sander Eitrem,pose+upper@0.9,826,826,951,897,6,4,1860,1889

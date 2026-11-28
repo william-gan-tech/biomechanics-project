@@ -1,0 +1,2 @@
+0 corner
+1 straights
