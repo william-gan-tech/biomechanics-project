@@ -1522,3 +1522,18 @@
   - **New rules (checked to change no other skater's labels):** a span between two fitting marks longer than 12 s is left unlabelled (otherwise an exit and an entry 29.5 s later, with corners off camera, were filled in as straight); and where the marks give nothing, the researcher's straight or corner call for a whole confirmed stretch fills the frames (Holbo: 111 frames; a stretch that changes partway is marked mixed and not filled).
 
 - **Result:** the system to use for the final check is decided on evidence from all three broadcasts; Tomaszow adds 1,005 usable frames, mostly straights. Next: mark Calgary 5000 m, then add the new races to the tests, then the final check on Stavanger.
+
+## 11/29: Calgary 5000 m Marked
+
+- **Action Taken:**
+  - The researcher marked Calgary 5000 m (World Cup): van der Poel through the whole race (52 marks, the last laps not seen on camera) and Zakharov (42 marks).
+  - Checked the two corners with unusual lengths (4.5 s and 8.9 s) on frame sheets.
+  - Made stretch sheets for van der Poel (71 stretches) for the identity check by eye (`skater_pose.py --only`).
+
+- **Problems, Challenges & Decisions:**
+  - **Finish key:** the player ignored an upper case F (a finish not seen on camera, or Caps Lock on), so the finish could not be marked. Upper case F and S were added as not-seen finish and start.
+  - **Which skater to use:** the camera mostly follows van der Poel; Zakharov is rarely close up, often far away and often missing. Decision: use only the skater the camera follows for training and testing; Zakharov's marks are kept but not used.
+  - **Corner lengths:** the 4.5 s corner has its exit just after a camera cut, so it is off by under half a second. The 8.9 s corner's exit (4158) was marked when the camera came back from Zakharov; van der Poel left the corner off camera. Whether to flag it or mark an unseen exit is for the researcher to decide.
+  - **Identity:** the colour pick often lands on Zakharov, whose suit is also mostly blue, so the stretch check matters here.
+
+- **Result:** Calgary 5000 m marked for van der Poel. Next: the stretch check by eye, the decision on exit 4158, then add the new races to the tests.
