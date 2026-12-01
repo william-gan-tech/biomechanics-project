@@ -102,8 +102,9 @@ FPS = 30.0
 BUFFER = 300
 SHOW = (960, 540)
 SPEEDS = [0.25, 0.5, 1.0, 2.0, 4.0]
+# 11/29: upper case F and S added (a finish with the skater off camera, or Caps Lock on, was ignored)
 EVENTS = {ord("s"): ("start", 1), ord("f"): ("finish", 1), ord("e"): ("entry", 1), ord("x"): ("exit", 1),
-          ord("E"): ("entry", 0), ord("X"): ("exit", 0),
+          ord("S"): ("start", 0), ord("F"): ("finish", 0), ord("E"): ("entry", 0), ord("X"): ("exit", 0),
           ord("i"): ("in_straight", 1), ord("o"): ("in_cross", 1), ord("I"): ("in_straight", 0), ord("O"): ("in_cross", 0)}
 # use: "yes", or "no: <reason>" for marks the researcher judged unclear afterwards (set outside the player)
 COLUMNS = ["race", "pair", "skater", "frame", "event", "seen", "clock_s", "lap", "marked", "use"]

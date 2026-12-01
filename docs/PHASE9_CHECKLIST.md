@@ -1,4 +1,4 @@
-# Phase 9 Checklist: What to Improve or Train Next
+phase9/runs_calgary5000_vanderpoel.csv phase9/runs_calgary5000_vanderpoel_00.jpg# Phase 9 Checklist: What to Improve or Train Next
 
 > Made 11/26, after round 4 and the first upper-body check; updated 11/27.
 > Tick items off as they are done; the evidence for each is in
@@ -67,8 +67,10 @@
 - [x] **Tomaszow 2026 marked** (11/28): Semirunniy (894 usable frames) and
       Holbo Dyrset (111), identity checked by stretch, marks corrected on frame
       sheets.
-- [ ] **Calgary 5000 m (World Cup):** mark van der Poel and Zakharov, then the
-      stretch check by eye.
+- [x] **Calgary 5000 m (World Cup) marked** (11/29): van der Poel only, the
+      skater the camera follows (Zakharov is rarely close up).
+- [ ] **Calgary 5000 m stretch check by eye** (71 stretches), and a decision
+      on exit 4158 (marked when the camera came back).
 - [ ] **Add the new races to the tests:** rerun the whole-system test with
       five broadcasts instead of three (Tomaszow and Calgary 5000 m join).
 - [ ] **Keep Stavanger 10,000 m untouched** for the final check.

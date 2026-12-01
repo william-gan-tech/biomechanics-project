@@ -198,11 +198,12 @@ def id_validate(pair, model_dir):
     return t
 
 
-def run_sheet(pair, id_filter=False):
+def run_sheet(pair, id_filter=False, only=None):
     marks = pd.read_csv("phase9/phase_marks.csv")
     marks = marks[(marks.pair == pair) & (marks.use == "yes")]
     rows = []
-    for sk in SUITS[pair]:
+    # 11/29: only=<skater> for races where just one skater is used (the camera mostly follows them)
+    for sk in [k for k in SUITS[pair] if only in (None, k)]:
         d = usable(pd.read_csv(f"phase9/pose_{pair}_{short(sk)}.csv"), marks[marks.skater == sk], scale=race(pair)["scale"])
         for _, g in d.groupby("run"):
             mid = g.iloc[len(g) // 2]
@@ -295,6 +296,7 @@ def main():
     ap.add_argument("--check-close", action="store_true")
     ap.add_argument("--runs", action="store_true")
     ap.add_argument("--id-filter", action="store_true")
+    ap.add_argument("--only", help="stretch sheets for this skater only")
     ap.add_argument("--id-validate", help="identity model folder to test on this race's checked stretches")
     args = ap.parse_args()
     if args.id_validate:
@@ -306,7 +308,7 @@ def main():
                   f"({int(t[m & ~kept].frames.sum())} of {int(t[m].frames.sum())} frames dropped)")
         return
     if args.runs:
-        run_sheet(args.pair, args.id_filter)
+        run_sheet(args.pair, args.id_filter, args.only)
         return
     if args.check_close:
         check_close(args.pair)
