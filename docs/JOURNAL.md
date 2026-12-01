@@ -1537,3 +1537,21 @@
   - **Identity:** the colour pick often lands on Zakharov, whose suit is also mostly blue, so the stretch check matters here.
 
 - **Result:** Calgary 5000 m marked for van der Poel. Next: the stretch check by eye, the decision on exit 4158, then add the new races to the tests.
+
+## 11/30: Five-Broadcast Test; Stavanger Marked for the Final Check
+
+- **Action Taken:**
+  - Finished the Calgary 5000 m stretch check (61 of 71 stretches van der Poel; the other 10 were Zakharov) and flagged exit 4158, marked when the camera came back from Zakharov.
+  - Built `suit_check.py`: each checked skater's suit colours (up to three) were named by eye from `phase9/suit_colours.jpg` before testing, and a box counts as the skater only if each colour covers at least 1% of it. Tested on every race checked by stretch.
+  - Reviewed all 111 of Holbo Dyrset's frames on frame sheets; all were judged good quality and kept.
+  - Added Tomaszow (Semirunniy, Holbo Dyrset) and Calgary 5000 m (van der Poel) to the development tests and reran the whole system with each broadcast left out (`tm_fold_check.py`) and each skater left out (`phase_dev.py`). Van der Poel now appears in two races, so each race's skater is kept separate; Calgary 2025 and Calgary 5000 m (the same oval) are left out together.
+  - Wrote the final-check rules (`docs/PHASE9_FINAL_CHECK.md`) and committed them before Stavanger was marked.
+  - Marked Stavanger 10,000 m (van der Poel, 99 marks), checked nine unusual spots on frame sheets, did the stretch check (107 of 124 stretches van der Poel) and gave straight or corner calls for stretches the marks do not cover.
+
+- **Problems, Challenges & Decisions:**
+  - **Suit colours:** the rule kept 431 of 448 right stretches (96%) and dropped 13 of 19 wrong ones (68%). It separated van der Poel from Zakharov perfectly on both broadcasts (yellow), but dropped right stretches where a colour is only a thin band (Bloemen's and Semirunniy's red) and kept wrong ones where both suits share their colours (Holbo Dyrset and Semirunniy, both red and black). The colours and threshold were not adjusted after seeing these results. It is a useful first filter, not a replacement for the stretch check; a per-race "which of the two skaters" model, trained on the first stretches checked, is listed as future work.
+  - **Five broadcasts, pose model alone, each left out:** Beijing 95.2%, Calgary 92.7%, Inzell 96.6%, Tomaszow 99.7%; overall 94.2% (corners 93.1%, straights 95.3%), timing 57 of 76 (75%), 83% of frames judged. With the full-body helper 91.8%; with the upper-body helper 90.1%; Teachable Machine alone 83.0%. Each skater left out: 95.7%, timing 78%. The choice of the pose model alone holds.
+  - **Weakest case:** van der Poel in Calgary 5000 m, with the whole Calgary oval left out, 82.3% (corners 77.7%), below the 85% target; Ghiotto on the same oval 95.3%. Stavanger is a similar World Cup broadcast with the same skater, so the final check may land below the average. Nothing was changed because of this.
+  - **Stavanger marks:** exit 11467 moved to 11474 and entry 16085 to 16094 from frame sheets; every other mark moved one frame later after the marks were seen to sit one frame early. Spans with two exits or two entries in a row stay unlabelled; per-stretch calls fill three stretches. All before the run, as the rules allow.
+
+- **Result:** five broadcasts tested; Stavanger marked and checked with the rules fixed first. Next: run the final check once.

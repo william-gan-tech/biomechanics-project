@@ -29,6 +29,15 @@ from mark_phases import race
 from skater_pose import usable
 
 SKATERS = pm.ROUNDS[4]["train"] + pm.ROUNDS[4]["test"]
+# 11/30: races marked after round 4
+SKATERS += [("tomaszow2026_semirunniy", "Vladimir Semirunniy"), ("tomaszow2026_semirunniy", "Sigurd Holbo Dyrset"),
+            ("calgary5000_vanderpoel", "Nils van der Poel")]
+
+
+def key(pair, sk):
+    """11/30: a skater can appear in more than one race (van der Poel), so each race's skater gets its own key."""
+    return sk if [s for _, s in SKATERS].count(sk) == 1 else f"{sk} ({pair})"
+
 GAP = 5
 
 
@@ -66,16 +75,17 @@ def build(win_s=None, near_leg=None, near_s=1.5):
         d = d.sort_values("frame")
         d["run"] = (d.track_id != d.track_id.shift()).cumsum()
         f = pm.features(d, False, win, t["min_win"], fps)
-        f["skater"], f["pair"] = sk, pair
+        f["skater"], f["pair"], f["name"] = key(pair, sk), pair, sk
         f = f.merge(d[["frame", "foot_vis", "near_only"]], on="frame", how="left")
-        fs.append(f); ms[sk] = marks
+        fs.append(f); ms[key(pair, sk)] = marks
     return pd.concat(fs, ignore_index=True), ms
 
 
 def run(data, marks, smooth_s=0.5, feet=pm.FEET_MIN, label="", verbose=False):
     rows = []
-    cols = [c for c in data.columns if c not in ("frame", "label", "run", "skater", "pair", "foot_vis", "near_only")]
+    cols = [c for c in data.columns if c not in ("frame", "label", "run", "skater", "pair", "name", "foot_vis", "near_only")]
     for pair, sk in SKATERS:
+        sk = key(pair, sk)
         tr, te = data[data.skater != sk], data[data.skater == sk]
         w = tr.label.map(len(tr) / (2 * tr.label.value_counts()))
         from sklearn.ensemble import HistGradientBoostingClassifier

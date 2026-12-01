@@ -1,67 +1,100 @@
 group,skater,setup,n_c,ok_c,n_s,ok_s,b_n,b_ok,judged,all
-beijing,Bart Swings,pose,246,244,101,73,3,2,381,382
+beijing,Bart Swings,pose,246,231,101,73,3,2,381,382
 beijing,Bart Swings,full,247,194,101,98,3,2,382,382
-beijing,Bart Swings,pose+full,247,245,101,73,3,2,382,382
-beijing,Bart Swings,average,247,208,101,70,3,2,382,382
-beijing,Bart Swings,pose+upper,247,245,101,73,3,2,382,382
-beijing,Bart Swings,pose+full@0.7,247,245,101,73,3,2,382,382
-beijing,Bart Swings,pose+upper@0.7,247,245,101,73,3,2,382,382
-beijing,Bart Swings,pose+full@0.8,247,245,101,73,3,2,382,382
-beijing,Bart Swings,pose+upper@0.8,247,245,101,73,3,2,382,382
-beijing,Bart Swings,pose+full@0.9,247,245,101,73,3,2,382,382
-beijing,Bart Swings,pose+upper@0.9,247,245,101,73,3,2,382,382
-beijing,Nils van der Poel,pose,762,684,544,538,12,9,1433,1736
-beijing,Nils van der Poel,full,987,908,609,120,13,5,1736,1736
-beijing,Nils van der Poel,pose+full,987,912,609,597,13,11,1736,1736
-beijing,Nils van der Poel,average,987,908,609,531,13,9,1736,1736
-beijing,Nils van der Poel,pose+upper,987,912,609,601,13,11,1736,1736
-beijing,Nils van der Poel,pose+full@0.7,986,911,601,590,13,11,1727,1736
-beijing,Nils van der Poel,pose+upper@0.7,983,908,605,597,13,11,1728,1736
-beijing,Nils van der Poel,pose+full@0.8,984,909,594,583,13,10,1718,1736
-beijing,Nils van der Poel,pose+upper@0.8,980,905,601,593,13,11,1721,1736
-beijing,Nils van der Poel,pose+full@0.9,982,908,588,578,13,10,1710,1736
-beijing,Nils van der Poel,pose+upper@0.9,976,902,598,590,13,11,1712,1736
-beijing,Ted-Jan Bloemen,pose,963,932,241,237,7,7,1284,1554
+beijing,Bart Swings,pose+full,247,232,101,73,3,2,382,382
+beijing,Bart Swings,average,247,194,101,70,3,2,382,382
+beijing,Bart Swings,pose+upper,247,232,101,73,3,2,382,382
+beijing,Bart Swings,pose+full@0.7,247,232,101,73,3,2,382,382
+beijing,Bart Swings,pose+upper@0.7,247,232,101,73,3,2,382,382
+beijing,Bart Swings,pose+full@0.8,247,232,101,73,3,2,382,382
+beijing,Bart Swings,pose+upper@0.8,247,232,101,73,3,2,382,382
+beijing,Bart Swings,pose+full@0.9,247,232,101,73,3,2,382,382
+beijing,Bart Swings,pose+upper@0.9,247,232,101,73,3,2,382,382
+beijing,Nils van der Poel (pair10_vanderpoel),pose,762,705,544,537,12,10,1433,1736
+beijing,Nils van der Poel (pair10_vanderpoel),full,987,908,609,120,13,5,1736,1736
+beijing,Nils van der Poel (pair10_vanderpoel),pose+full,987,928,609,596,13,12,1736,1736
+beijing,Nils van der Poel (pair10_vanderpoel),average,987,908,609,548,13,9,1736,1736
+beijing,Nils van der Poel (pair10_vanderpoel),pose+upper,987,928,609,600,13,12,1736,1736
+beijing,Nils van der Poel (pair10_vanderpoel),pose+full@0.7,986,927,601,589,13,12,1727,1736
+beijing,Nils van der Poel (pair10_vanderpoel),pose+upper@0.7,983,924,605,596,13,12,1728,1736
+beijing,Nils van der Poel (pair10_vanderpoel),pose+full@0.8,984,925,594,582,13,11,1718,1736
+beijing,Nils van der Poel (pair10_vanderpoel),pose+upper@0.8,980,921,601,592,13,12,1721,1736
+beijing,Nils van der Poel (pair10_vanderpoel),pose+full@0.9,982,923,588,577,13,11,1710,1736
+beijing,Nils van der Poel (pair10_vanderpoel),pose+upper@0.9,976,918,598,589,13,11,1712,1736
+beijing,Ted-Jan Bloemen,pose,963,914,241,237,7,7,1284,1554
 beijing,Ted-Jan Bloemen,full,1222,1222,244,216,7,6,1554,1554
-beijing,Ted-Jan Bloemen,pose+full,1222,1209,244,240,7,7,1554,1554
-beijing,Ted-Jan Bloemen,average,1222,1222,244,224,7,7,1554,1554
-beijing,Ted-Jan Bloemen,pose+upper,1222,1209,244,240,7,7,1554,1554
-beijing,Ted-Jan Bloemen,pose+full@0.7,1219,1206,244,240,7,7,1551,1554
-beijing,Ted-Jan Bloemen,pose+upper@0.7,1219,1206,244,240,7,7,1551,1554
-beijing,Ted-Jan Bloemen,pose+full@0.8,1217,1204,244,240,7,7,1549,1554
-beijing,Ted-Jan Bloemen,pose+upper@0.8,1217,1204,244,240,7,7,1549,1554
-beijing,Ted-Jan Bloemen,pose+full@0.9,1208,1195,244,240,7,7,1540,1554
-beijing,Ted-Jan Bloemen,pose+upper@0.9,1211,1198,244,240,7,7,1543,1554
-beijing,Jorrit Bergsma,pose,605,595,13,13,3,3,647,668
+beijing,Ted-Jan Bloemen,pose+full,1222,1187,244,240,7,7,1554,1554
+beijing,Ted-Jan Bloemen,average,1222,1222,244,232,7,7,1554,1554
+beijing,Ted-Jan Bloemen,pose+upper,1222,1187,244,240,7,7,1554,1554
+beijing,Ted-Jan Bloemen,pose+full@0.7,1219,1184,244,240,7,7,1551,1554
+beijing,Ted-Jan Bloemen,pose+upper@0.7,1219,1185,244,240,7,7,1551,1554
+beijing,Ted-Jan Bloemen,pose+full@0.8,1217,1182,244,240,7,7,1549,1554
+beijing,Ted-Jan Bloemen,pose+upper@0.8,1217,1183,244,240,7,7,1549,1554
+beijing,Ted-Jan Bloemen,pose+full@0.9,1208,1174,244,240,7,7,1540,1554
+beijing,Ted-Jan Bloemen,pose+upper@0.9,1211,1177,244,240,7,7,1543,1554
+beijing,Jorrit Bergsma,pose,605,590,13,13,3,3,647,668
 beijing,Jorrit Bergsma,full,626,626,13,13,4,4,668,668
-beijing,Jorrit Bergsma,pose+full,626,615,13,13,4,4,668,668
+beijing,Jorrit Bergsma,pose+full,626,610,13,13,4,4,668,668
 beijing,Jorrit Bergsma,average,626,626,13,13,4,4,668,668
-beijing,Jorrit Bergsma,pose+upper,626,615,13,13,4,4,668,668
-beijing,Jorrit Bergsma,pose+full@0.7,626,615,13,13,4,4,668,668
-beijing,Jorrit Bergsma,pose+upper@0.7,626,615,13,13,4,4,668,668
-beijing,Jorrit Bergsma,pose+full@0.8,626,615,13,13,4,4,668,668
-beijing,Jorrit Bergsma,pose+upper@0.8,626,615,13,13,3,3,668,668
-beijing,Jorrit Bergsma,pose+full@0.9,626,615,13,13,4,4,668,668
-beijing,Jorrit Bergsma,pose+upper@0.9,626,615,13,13,3,3,668,668
-calgary,Davide Ghiotto,pose,3303,3105,1598,1566,32,22,5227,6428
+beijing,Jorrit Bergsma,pose+upper,626,610,13,13,4,4,668,668
+beijing,Jorrit Bergsma,pose+full@0.7,626,610,13,13,4,4,668,668
+beijing,Jorrit Bergsma,pose+upper@0.7,626,610,13,13,4,4,668,668
+beijing,Jorrit Bergsma,pose+full@0.8,626,610,13,13,4,4,668,668
+beijing,Jorrit Bergsma,pose+upper@0.8,626,610,13,13,3,3,668,668
+beijing,Jorrit Bergsma,pose+full@0.9,626,610,13,13,4,4,668,668
+beijing,Jorrit Bergsma,pose+upper@0.9,626,610,13,13,3,3,668,668
+calgary,Davide Ghiotto,pose,3303,3080,1598,1556,32,21,5227,6428
 calgary,Davide Ghiotto,full,3875,3493,2139,1658,41,19,6428,6428
-calgary,Davide Ghiotto,pose+full,3875,3656,2139,1824,41,30,6428,6428
-calgary,Davide Ghiotto,average,3875,3594,2139,1707,41,22,6428,6428
-calgary,Davide Ghiotto,pose+upper,3875,3682,2139,1638,41,32,6428,6428
-calgary,Davide Ghiotto,pose+full@0.7,3870,3652,2094,1798,41,30,6375,6428
-calgary,Davide Ghiotto,pose+upper@0.7,3867,3675,2106,1625,40,31,6386,6428
-calgary,Davide Ghiotto,pose+full@0.8,3868,3651,2062,1761,41,31,6338,6428
-calgary,Davide Ghiotto,pose+upper@0.8,3860,3672,2089,1619,40,31,6359,6428
-calgary,Davide Ghiotto,pose+full@0.9,3862,3649,2018,1746,41,30,6288,6428
-calgary,Davide Ghiotto,pose+upper@0.9,3853,3667,2054,1611,40,31,6316,6428
-inzell,Sander Eitrem,pose,722,722,800,732,6,5,1598,1889
+calgary,Davide Ghiotto,pose+full,3875,3634,2139,1814,41,29,6428,6428
+calgary,Davide Ghiotto,average,3875,3588,2139,1700,41,21,6428,6428
+calgary,Davide Ghiotto,pose+upper,3875,3655,2139,1628,41,30,6428,6428
+calgary,Davide Ghiotto,pose+full@0.7,3870,3630,2094,1788,41,29,6375,6428
+calgary,Davide Ghiotto,pose+upper@0.7,3867,3648,2106,1615,40,29,6386,6428
+calgary,Davide Ghiotto,pose+full@0.8,3868,3629,2062,1751,41,29,6338,6428
+calgary,Davide Ghiotto,pose+upper@0.8,3860,3645,2089,1609,40,29,6359,6428
+calgary,Davide Ghiotto,pose+full@0.9,3862,3625,2018,1736,41,28,6288,6428
+calgary,Davide Ghiotto,pose+upper@0.9,3853,3640,2054,1601,40,29,6316,6428
+calgary,Nils van der Poel (calgary5000_vanderpoel),pose,727,565,487,423,8,4,1327,1738
+calgary,Nils van der Poel (calgary5000_vanderpoel),full,992,931,582,294,15,8,1738,1738
+calgary,Nils van der Poel (calgary5000_vanderpoel),pose+full,992,834,582,491,15,6,1738,1738
+calgary,Nils van der Poel (calgary5000_vanderpoel),average,992,992,582,375,15,12,1738,1738
+calgary,Nils van der Poel (calgary5000_vanderpoel),pose+upper,992,838,582,496,15,6,1738,1738
+calgary,Nils van der Poel (calgary5000_vanderpoel),pose+full@0.7,987,829,573,484,15,6,1724,1738
+calgary,Nils van der Poel (calgary5000_vanderpoel),pose+upper@0.7,992,838,578,490,15,6,1733,1738
+calgary,Nils van der Poel (calgary5000_vanderpoel),pose+full@0.8,985,828,568,475,15,6,1717,1738
+calgary,Nils van der Poel (calgary5000_vanderpoel),pose+upper@0.8,990,836,573,485,15,6,1726,1738
+calgary,Nils van der Poel (calgary5000_vanderpoel),pose+full@0.9,985,828,560,472,15,6,1708,1738
+calgary,Nils van der Poel (calgary5000_vanderpoel),pose+upper@0.9,989,835,569,481,15,6,1720,1738
+inzell,Sander Eitrem,pose,722,722,800,745,6,5,1598,1889
 inzell,Sander Eitrem,full,836,810,965,907,8,4,1889,1889
-inzell,Sander Eitrem,pose+full,836,836,965,910,8,6,1889,1889
-inzell,Sander Eitrem,average,836,830,965,907,8,6,1889,1889
-inzell,Sander Eitrem,pose+upper,836,836,965,911,8,6,1889,1889
-inzell,Sander Eitrem,pose+full@0.7,833,833,958,903,8,6,1879,1889
-inzell,Sander Eitrem,pose+upper@0.7,832,832,961,907,8,6,1881,1889
-inzell,Sander Eitrem,pose+full@0.8,829,829,957,902,8,6,1874,1889
-inzell,Sander Eitrem,pose+upper@0.8,829,829,957,903,8,6,1870,1889
-inzell,Sander Eitrem,pose+full@0.9,817,817,954,899,8,6,1859,1889
-inzell,Sander Eitrem,pose+upper@0.9,826,826,951,897,6,4,1860,1889
+inzell,Sander Eitrem,pose+full,836,836,965,922,8,7,1889,1889
+inzell,Sander Eitrem,average,836,830,965,907,8,5,1889,1889
+inzell,Sander Eitrem,pose+upper,836,836,965,922,8,7,1889,1889
+inzell,Sander Eitrem,pose+full@0.7,833,833,958,915,8,7,1879,1889
+inzell,Sander Eitrem,pose+upper@0.7,832,832,961,918,8,7,1881,1889
+inzell,Sander Eitrem,pose+full@0.8,829,829,957,914,8,7,1874,1889
+inzell,Sander Eitrem,pose+upper@0.8,829,829,957,914,8,7,1870,1889
+inzell,Sander Eitrem,pose+full@0.9,817,817,954,911,8,7,1859,1889
+inzell,Sander Eitrem,pose+upper@0.9,826,826,951,908,6,5,1860,1889
+tomaszow,Vladimir Semirunniy,pose,179,179,492,488,5,5,720,831
+tomaszow,Vladimir Semirunniy,full,197,150,575,502,7,6,831,831
+tomaszow,Vladimir Semirunniy,pose+full,197,197,575,519,7,6,831,831
+tomaszow,Vladimir Semirunniy,average,197,197,575,519,7,7,831,831
+tomaszow,Vladimir Semirunniy,pose+upper,197,197,575,501,7,6,831,831
+tomaszow,Vladimir Semirunniy,pose+full@0.7,197,197,565,515,7,6,821,831
+tomaszow,Vladimir Semirunniy,pose+upper@0.7,197,197,573,499,7,6,829,831
+tomaszow,Vladimir Semirunniy,pose+full@0.8,197,197,561,514,7,6,817,831
+tomaszow,Vladimir Semirunniy,pose+upper@0.8,197,197,569,496,7,6,825,831
+tomaszow,Vladimir Semirunniy,pose+full@0.9,197,197,558,514,7,6,811,831
+tomaszow,Vladimir Semirunniy,pose+upper@0.9,197,197,567,494,7,6,823,831
+tomaszow,Sigurd Holbo Dyrset,pose,2,2,88,88,0,0,97,98
+tomaszow,Sigurd Holbo Dyrset,full,2,0,89,89,0,0,98,98
+tomaszow,Sigurd Holbo Dyrset,pose+full,2,2,89,89,0,0,98,98
+tomaszow,Sigurd Holbo Dyrset,average,2,0,89,89,0,0,98,98
+tomaszow,Sigurd Holbo Dyrset,pose+upper,2,2,89,89,0,0,98,98
+tomaszow,Sigurd Holbo Dyrset,pose+full@0.7,2,2,89,89,0,0,98,98
+tomaszow,Sigurd Holbo Dyrset,pose+upper@0.7,2,2,89,89,0,0,98,98
+tomaszow,Sigurd Holbo Dyrset,pose+full@0.8,2,2,89,89,0,0,98,98
+tomaszow,Sigurd Holbo Dyrset,pose+upper@0.8,2,2,89,89,0,0,98,98
+tomaszow,Sigurd Holbo Dyrset,pose+full@0.9,2,2,89,89,0,0,98,98
+tomaszow,Sigurd Holbo Dyrset,pose+upper@0.9,2,2,89,89,0,0,98,98

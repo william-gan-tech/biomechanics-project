@@ -86,6 +86,26 @@ SUITS = {"pair10_vanderpoel": {"Bart Swings": "yellow", "Nils van der Poel": "bl
          "tomaszow2026_semirunniy": {"Vladimir Semirunniy": "white", "Sigurd Holbo Dyrset": "red"},
          "calgary5000_vanderpoel": {"Nils van der Poel": "blue", "Ruslan Zakharov": "white"},
          "stavanger10000_vanderpoel": {"Nils van der Poel": "blue", "Jorrit Bergsma": "orange"}}
+# 11/30: every colour a suit must show (up to three), named by eye from phase9/suit_colours.jpg before testing;
+# a box is the skater only if each colour covers at least MIN_ACCENT of it (suit_check.py tests it)
+SUIT_COLOURS = {"Bart Swings": ["yellow", "black"], "Nils van der Poel": ["blue", "yellow"],
+                "Ted-Jan Bloemen": ["black", "red"], "Jorrit Bergsma": ["orange", "black"],
+                "Davide Ghiotto": ["blue"], "Sander Eitrem": ["red", "black"],
+                "Vladimir Semirunniy": ["white", "black", "red"], "Sigurd Holbo Dyrset": ["red", "black"]}
+MIN_ACCENT = 0.01
+
+
+def suit_shares(crop, colours):
+    hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
+    return {c: float((colour_mask(hsv, c) > 0).mean()) for c in colours}
+
+
+def suit_match(crop, skater):
+    """True when every colour of the skater's suit is in the box (skaters without SUIT_COLOURS always pass)."""
+    cols = SUIT_COLOURS.get(skater)
+    return True if not cols else all(v >= MIN_ACCENT for v in suit_shares(crop, cols).values())
+
+
 MIN_SCORE = 0.08     # share of upper-half pixels in a suit colour, to be a candidate at all
 MIN_TORSO = 0.30     # share of torso pixels (inside shoulders and hips) in the suit colour
 MAX_CANDS = 4        # largest candidate boxes per frame that get pose

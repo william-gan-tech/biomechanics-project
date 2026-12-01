@@ -32,8 +32,12 @@ import phase_dev as dev
 import phase_model as pm
 from mark_phases import race
 
-GROUPS = {"beijing": ["Bart Swings", "Nils van der Poel", "Ted-Jan Bloemen", "Jorrit Bergsma"],
-          "calgary": ["Davide Ghiotto"], "inzell": ["Sander Eitrem"]}
+# 11/30: Tomaszow and Calgary 5000 m added. Calgary 5000 m is the same oval as Calgary 2025, so both are held out
+# together; Tomaszow has no "without" Teachable Machine model, so the all-groups models (never shown Tomaszow) are used.
+GROUPS = {"beijing": ["Bart Swings", "Nils van der Poel (pair10_vanderpoel)", "Ted-Jan Bloemen", "Jorrit Bergsma"],
+          "calgary": ["Davide Ghiotto", "Nils van der Poel (calgary5000_vanderpoel)"], "inzell": ["Sander Eitrem"],
+          "tomaszow": ["Vladimir Semirunniy", "Sigurd Holbo Dyrset"]}
+TM_ALL = {"tomaszow"}
 FEET = pm.FEET_MIN
 
 
@@ -91,22 +95,23 @@ def main():
         f = pd.read_csv("phase9/tm_fold_frames.csv")
         f[~f.group.isin(groups)].to_csv("phase9/tm_fold_frames.csv", index=False)
     data, marks = dev.build(1.0, near_leg=100)
-    cols = [c for c in data.columns if c not in ("frame", "label", "run", "skater", "pair", "foot_vis", "near_only")]
+    cols = [c for c in data.columns if c not in ("frame", "label", "run", "skater", "pair", "name", "foot_vis", "near_only")]
     rows = []
     for g in groups:
         tr = data[~data.skater.isin(GROUPS[g])]
         w = tr.label.map(len(tr) / (2 * tr.label.value_counts()))
         model = HistGradientBoostingClassifier(random_state=0).fit(tr[cols], tr.label, sample_weight=w)
         si = list(model.classes_).index("straight")
-        full_dir, upper_dir = f"phase9/tm_model_full_without_{g}", f"phase9/tm_model_upper_without_{g}"
+        tag = "all" if g in TM_ALL else f"without_{g}"
+        full_dir, upper_dir = f"phase9/tm_model_full_{tag}", f"phase9/tm_model_upper_{tag}"
         for sk in GROUPS[g]:
             te = data[data.skater == sk].reset_index(drop=True)
-            pair = te.pair.iloc[0]
+            pair, name = te.pair.iloc[0], te.name.iloc[0]
             fps = race(pair)["fps"]
             vis = (te.foot_vis >= FEET).values
             p_pose = model.predict_proba(te[cols])[:, si]
-            p_full = tm_proba(full_dir, pair, sk, te.frame.values) if os.path.exists(full_dir) else None
-            p_up = tm_proba(upper_dir, pair, sk, te.frame.values) if os.path.exists(upper_dir) else None
+            p_full = tm_proba(full_dir, pair, name, te.frame.values) if os.path.exists(full_dir) else None
+            p_up = tm_proba(upper_dir, pair, name, te.frame.values) if os.path.exists(upper_dir) else None
             L = lambda p: np.where(p >= 0.5, "straight", "corner")
             pd.DataFrame({"group": g, "skater": sk, "frame": te.frame, "label": te.label, "vis": vis,
                           "near_only": te.near_only, "p_pose": p_pose, "p_full": p_full, "p_upper": p_up}).to_csv(

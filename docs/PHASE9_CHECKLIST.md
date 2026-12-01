@@ -69,11 +69,12 @@ phase9/runs_calgary5000_vanderpoel.csv phase9/runs_calgary5000_vanderpoel_00.jpg
       sheets.
 - [x] **Calgary 5000 m (World Cup) marked** (11/29): van der Poel only, the
       skater the camera follows (Zakharov is rarely close up).
-- [ ] **Calgary 5000 m stretch check by eye** (71 stretches), and a decision
-      on exit 4158 (marked when the camera came back).
-- [ ] **Add the new races to the tests:** rerun the whole-system test with
-      five broadcasts instead of three (Tomaszow and Calgary 5000 m join).
-- [ ] **Keep Stavanger 10,000 m untouched** for the final check.
+- [x] **Calgary 5000 m stretch check** (11/30): 61 of 71 stretches van der
+      Poel; exit 4158 flagged.
+- [x] **New races added to the tests** (11/30): pose model alone 94.2% with
+      each broadcast left out, timing 75%; 95.7% with each skater left out.
+- [x] **Stavanger 10,000 m kept untouched** until the rules were committed
+      (11/30), then marked and checked.
 
 **Training**
 - [x] **Final identity model trained on all three groups** (11/27, 810
@@ -83,6 +84,8 @@ phase9/runs_calgary5000_vanderpoel.csv phase9/runs_calgary5000_vanderpoel_00.jpg
 - [ ] **Stricter pick for rarely-filmed skaters:** colour identity always picks
       someone, even when the named skater is off screen (for Holbo, often
       Semirunniy's red band); require a strong colour match before using a box.
+      Suit-colour rule tested 11/30 (`suit_check.py`): 96% of right stretches
+      kept, 68% of wrong ones dropped; fails when both suits share colours.
 - [x] **Full-body and upper-body pictures balanced across broadcasts** (11/27:
       full-body 1,535, upper-body 1,274); eight models trained (11/28), six each
       without one broadcast and two on all three (`phase9/tm_model_full_all`,
@@ -105,10 +108,9 @@ phase9/runs_calgary5000_vanderpoel.csv phase9/runs_calgary5000_vanderpoel_00.jpg
 - [ ] **Spot-check a sample of old Phase 5 and 6 labels** (decided 11/14).
 
 **Final check**
-- [ ] **Final check on Stavanger 10,000 m** (van der Poel, and Bergsma if the
-      camera allows): mark it, stretch check by eye, rules written first (main
-      system: pose model alone with can't judge; pose with the full-body helper
-      alongside), run once.
+- [ ] **Final check on Stavanger 10,000 m** (van der Poel only): rules
+      committed, marked, stretch check done (11/30); run once
+      (`docs/PHASE9_FINAL_CHECK.md`).
 
 **Using the model**
 - [ ] **Stroke rate without corner strokes** (the Phase 8 problem).
@@ -138,7 +140,9 @@ Beyond the current checklist. Items marked (main) would help the project most.
 - [ ] **A stricter skater pick:** use a box only when the colour match is
       strong, instead of always picking someone.
 - [ ] **A "which of the two skaters" model:** most identity mistakes are the
-      other skater, which a racer-or-not model cannot catch.
+      other skater, which a racer-or-not model cannot catch. One model per race,
+      trained on the first stretches checked by eye (suggested 11/30, since the
+      suit-colour rule fails when suits share colours).
 - [ ] **Follow a skater through camera cuts,** so a confirmed identity carries
       over.
 

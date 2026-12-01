@@ -58,6 +58,7 @@
 - `tm_folds.py`: 9 folder sets for training Teachable Machine models with one broadcast left out
 - `identity_check.py`: 9 tests the Teachable Machine identity models on the broadcast each never saw
 - `tm_fold_check.py`, `tm_fold_summary.py`: 9 the whole system tested by leaving each broadcast out (pose model and Teachable Machine helpers)
+- `suit_check.py`: 9 tests the suit-colour rule (up to three colours per suit) on every race checked by stretch
 - `validate_asymmetry_by_phase.py`: 5e corner vs straightaway asymmetry
 - `scan_full_race.py`: finds clean single-skater stretches in a full race video
 - `make_frame_sheet.py`: frame grids for manual phase/shot calls (single range or `--batch`)
@@ -101,6 +102,7 @@
 - `JOURNAL.md`, `HOURS.md`: daily log and time tracking
 - `CAPABILITIES_PHASE1.md` through `CAPABILITIES_PHASE9.md`: verified per-phase capability logs
 - `PHASE9_CHECKLIST.md`: what to improve or train next in Phase 9 (made 11/26)
+- `PHASE9_FINAL_CHECK.md`: the rules for the Phase 9 final check on Stavanger 10,000 m, fixed before marking
 - `PHASE1_SUMMARY.md` through `PHASE8_SUMMARY.md`: honest narrative research conclusions per phase
 - `MILESTONES.md`: high-level milestone summary
 - `FIXES.md`: consolidated correction/retraction log
