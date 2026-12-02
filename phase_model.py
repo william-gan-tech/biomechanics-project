@@ -161,6 +161,9 @@ def smooth(frames, runs, pred, k=SMOOTH):
 def boundaries(frames, pred, marks, one_sided=False, tol=TOL):
     """Two-sided (round 1): both sides covered, found if the label changes the right way within TOL.
     One-sided (round 2 adds): one side covered, found if no frame on that side beyond TOL has the wrong label."""
+    # 12/01: the tolerance passed in is now used (before, the 30 fps value of 15 frames was always used,
+    # which is 0.6 s instead of 0.5 s at 25 fps); 30 fps results are unchanged
+    TOL = tol
     have = dict(zip(frames, pred))
     rows = []
     for _, m in marks[marks.event.isin(["entry", "exit"])].iterrows():

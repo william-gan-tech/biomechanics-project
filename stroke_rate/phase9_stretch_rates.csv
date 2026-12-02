@@ -1,0 +1,126 @@
+stretch,skater,from,to,phase8_label,clock_s,lap,straight_frames,setdowns,gaps,rate_spm,lap_s,length_m,marked_straight,model_in_marked,model_outside_marked
+pair01-01,Sven Kramer,9469,9631,straight,57.4,3.0,121,3,1,52.9,29.26,15.49,120.0,0.992,2.0
+pair01-02,Sven Kramer,9704,9803,mixed,64.2,3.0,32,1,0,,,,,,
+pair01-03,Sven Kramer,10168,10356,corner,81.2,4.0,21,0,0,,,,,,
+pair01-04,Sven Kramer,10388,10467,straight,86.7,4.0,77,3,1,90.0,29.64,9.0,80.0,0.963,0.0
+pair01-05,Sven Kramer,10690,10787,corner,97.1,4.0,0,0,0,,,,,,
+pair01-06,Sven Kramer,11282,11442,straight,117.8,5.0,161,5,4,61.0,29.71,13.24,161.0,1.0,0.0
+pair01-07,Sven Kramer,12433,12586,corner,156.1,6.0,0,0,0,,,,,,
+pair01-08,Sven Kramer,13055,13203,straight,176.7,7.0,105,4,3,62.1,29.39,13.16,118.0,0.89,0.0
+pair01-09,Sven Kramer,13238,13324,mixed,181.8,7.0,62,2,1,,,,,,
+pair01-10,Sven Kramer,13412,13471,corner,187.2,7.0,0,0,0,,,,,,
+pair01-11,Sven Kramer,13720,13805,corner,197.9,8.0,0,0,0,,,,,,
+pair01-13,Sven Kramer,14060,14187,mixed,209.9,8.0,67,2,0,,,,77.0,0.714,12.0
+pair01-14,Sven Kramer,14262,14362,corner,216.2,8.0,0,0,0,,,,,,
+pair01-15,Sven Kramer,14791,15031,straight,236.1,9.0,180,6,5,64.3,29.68,12.58,183.0,0.984,0.0
+pair01-16,Sven Kramer,15155,15248,corner,245.8,9.0,0,0,0,,,,,,
+pair01-18,Sven Kramer,15825,15983,mixed,269.2,10.0,89,3,1,64.3,29.81,12.52,95.0,0.758,17.0
+pair01-19,Sven Kramer,16040,16129,corner,275.2,10.0,3,0,0,,,,,,
+pair01-20,Sven Kramer,16586,16674,mixed,293.4,11.0,35,1,0,,,,,,
+pair01-21,Sven Kramer,16950,17087,corner,306.4,11.0,0,0,0,,,,,,
+pair01-22,Sven Kramer,17579,17784,mixed,328.5,12.0,167,6,5,66.7,30.78,11.7,124.0,1.0,43.0
+pair01-23,Sven Kramer,17870,17936,corner,335.9,12.0,0,0,0,,,,,,
+pair01-24,Sven Kramer,18241,18401,corner,349.8,13.0,0,0,0,,,,,,
+pair01-25,Sven Kramer,18496,18593,straight,357.2,13.0,47,0,0,,,,,,
+pair01-26,Sven Kramer,18600,18729,mixed,361.2,13.0,98,3,2,62.1,31.51,12.27,,,
+pair01-27,Sven Kramer,18772,18847,corner,366.1,13.0,0,0,0,,,,,,
+pair01-28,Sven Kramer,19215,19336,after finish,381.6,,0,0,0,,,,,,
+pair02-01,Felix Rijhnen,24970,25134,corner,82.5,4.0,0,0,0,,,,,,
+pair02-02,Felix Rijhnen,26044,26158,mixed,117.5,5.0,45,1,0,,,,51.0,0.882,0.0
+pair02-03,Felix Rijhnen,26958,27043,straight,147.4,6.0,0,0,0,,,,3.0,0.0,0.0
+pair02-04,Felix Rijhnen,27484,27545,straight,164.6,6.0,62,2,1,,,,,,
+pair02-05,Felix Rijhnen,27546,27605,straight,166.6,6.0,60,1,0,,,,,,
+pair02-06,Felix Rijhnen,28258,28341,corner,190.7,7.0,0,0,0,,,,,,
+pair02-07,Felix Rijhnen,29270,29386,straight,225.0,8.0,117,3,2,54.5,29.6,14.86,117.0,1.0,0.0
+pair02-08,Felix Rijhnen,29554,29656,corner,234.3,9.0,0,0,0,,,,,,
+pair02-09,Felix Rijhnen,30380,30443,corner,261.1,10.0,0,0,0,,,,,,
+pair02-10,Felix Rijhnen,31434,31523,mixed,296.7,11.0,33,2,1,,,,,,
+pair02-11,Felix Rijhnen,31916,32027,straight,313.1,11.0,75,2,1,,,,73.0,0.973,4.0
+pair02-12,Felix Rijhnen,32341,32472,mixed,327.6,12.0,53,2,1,,,,,,
+pair02-13,Felix Rijhnen,33078,33157,corner,351.3,13.0,0,0,0,,,,,,
+pair02-14,Felix Rijhnen,33218,33283,corner,355.8,13.0,0,0,0,,,,,,
+pair05-01,Patrick Roest,66451,66520,corner,11.3,1.0,0,0,0,,,,,,
+pair05-02,Patrick Roest,67792,67976,straight,58.0,3.0,144,5,3,66.7,29.15,12.35,164.0,0.878,0.0
+pair05-03,Patrick Roest,68464,68603,corner,79.6,4.0,0,0,0,,,,,,
+pair05-04,Patrick Roest,68855,68925,mixed,91.5,4.0,71,2,1,,,,,,
+pair05-05,Patrick Roest,69568,69677,straight,115.9,5.0,106,3,2,66.7,28.94,12.44,110.0,0.964,0.0
+pair05-06,Patrick Roest,69876,69966,corner,125.8,5.0,0,0,0,,,,,,
+pair05-07,Patrick Roest,70210,70426,corner,139.1,6.0,0,0,0,,,,,,
+pair05-08,Patrick Roest,70661,70852,corner,153.7,6.0,0,0,0,,,,,,
+pair05-09,Patrick Roest,71237,71521,mixed,174.5,7.0,213,7,6,69.2,28.99,11.96,172.0,0.983,44.0
+pair05-10,Patrick Roest,72818,72922,corner,224.2,9.0,0,0,0,,,,,,
+pair05-12,Patrick Roest,73144,73278,mixed,235.5,9.0,95,3,2,70.6,29.18,11.65,,,
+pair05-13,Patrick Roest,73289,73370,corner,239.5,9.0,0,0,0,,,,,,
+pair05-14,Patrick Roest,73691,73763,corner,252.7,10.0,0,0,0,,,,,,
+pair05-15,Patrick Roest,73978,74177,mixed,264.4,10.0,171,6,5,69.2,29.13,11.9,120.0,1.0,51.0
+pair05-16,Patrick Roest,74246,74323,corner,271.3,10.0,0,0,0,,,,,,
+pair05-17,Patrick Roest,74569,74710,corner,283.1,11.0,0,0,0,,,,,,
+pair05-18,Patrick Roest,74936,75040,mixed,294.8,11.0,48,1,0,,,,,,
+pair05-19,Patrick Roest,75042,75192,corner,299.1,11.0,0,0,0,,,,,,
+pair05-20,Patrick Roest,75721,75933,mixed,322.7,12.0,154,6,4,66.7,29.71,12.12,128.0,0.883,41.0
+pair05-21,Patrick Roest,76344,76413,corner,341.1,13.0,0,0,0,,,,,,
+pair05-22,Patrick Roest,76741,76817,mixed,354.5,13.0,51,1,0,,,,,,
+pair05-23,Patrick Roest,76818,76900,corner,357.1,13.0,0,0,0,,,,,,
+pair05-24,Patrick Roest,77068,77130,straight,365.1,13.0,63,2,1,,,,,,
+pair05-25,Patrick Roest,77316,77400,after finish,373.8,,0,0,0,,,,,,
+pair06-01,Jorrit Bergsma,120082,120144,mixed,26.6,2.0,38,1,0,,,,,,
+pair06-02,Jorrit Bergsma,121698,121899,corner,82.8,4.0,0,0,0,,,,,,
+pair06-03,Jorrit Bergsma,122246,122347,corner,99.4,4.0,0,0,0,,,,,,
+pair06-04,Jorrit Bergsma,122590,122703,corner,111.1,5.0,0,0,0,,,,,,
+pair06-05,Jorrit Bergsma,123282,123397,mixed,134.2,5.0,115,3,2,56.2,29.2,14.61,,,
+pair06-06,Jorrit Bergsma,124508,124584,mixed,174.4,7.0,35,1,0,,,,,,
+pair06-07,Jorrit Bergsma,125020,125100,straight,191.5,7.0,80,3,1,56.2,29.2,14.61,81.0,0.988,0.0
+pair06-08,Jorrit Bergsma,125208,125329,corner,198.5,8.0,0,0,0,,,,,,
+pair06-09,Jorrit Bergsma,126959,127149,corner,258.0,10.0,0,0,0,,,,,,
+pair06-10,Jorrit Bergsma,127478,127602,corner,274.2,10.0,0,0,0,,,,,,
+pair06-11,Jorrit Bergsma,127705,127803,straight,281.3,10.0,97,3,1,60.0,29.48,13.57,99.0,0.98,0.0
+pair06-12,Jorrit Bergsma,128224,128326,mixed,298.7,11.0,63,2,1,,,,,,
+pair06-13,Jorrit Bergsma,128380,128474,corner,303.7,11.0,0,0,0,,,,,,
+pair06-14,Jorrit Bergsma,129293,129385,corner,334.2,12.0,0,0,0,,,,,,
+pair06-15,Jorrit Bergsma,129631,129787,corner,346.5,13.0,0,0,0,,,,,,
+pair09-01,Ted-Jan Bloemen,165829,165898,straight,42.0,2.0,48,1,0,,,,45.0,1.0,3.0
+pair09-02,Ted-Jan Bloemen,165899,165990,straight,44.7,2.0,92,2,1,,,,,,
+pair09-03,Ted-Jan Bloemen,167130,167263,mixed,86.4,4.0,90,6,5,128.6,28.78,6.49,55.0,1.0,35.0
+pair09-04,Ted-Jan Bloemen,167806,167927,corner,108.8,5.0,0,0,0,,,,,,
+pair09-06,Ted-Jan Bloemen,168110,168178,straight,118.0,5.0,48,0,0,,,,,,
+pair09-07,Ted-Jan Bloemen,168344,168423,corner,126.0,5.0,38,2,1,,,,,,
+pair09-08,Ted-Jan Bloemen,168934,169001,straight,145.5,6.0,60,3,2,85.7,29.35,9.54,68.0,0.882,0.0
+pair09-09,Ted-Jan Bloemen,169550,169615,corner,166.0,7.0,20,1,0,,,,,,
+pair09-10,Ted-Jan Bloemen,170735,170857,straight,206.4,8.0,115,3,2,75.0,29.67,10.79,123.0,0.935,0.0
+pair09-11,Ted-Jan Bloemen,171338,171430,corner,226.0,9.0,0,0,0,,,,,,
+pair09-12,Ted-Jan Bloemen,171848,171964,corner,243.4,9.0,0,0,0,,,,,,
+pair09-14,Ted-Jan Bloemen,172477,172738,mixed,266.8,10.0,218,7,6,67.9,30.63,11.54,157.0,1.0,61.0
+pair09-15,Ted-Jan Bloemen,172793,172876,corner,274.4,10.0,33,1,0,,,,,,
+pair09-16,Ted-Jan Bloemen,173321,173479,straight,293.2,11.0,99,3,2,66.7,31.52,11.42,105.0,0.943,0.0
+pair09-17,Ted-Jan Bloemen,173650,173717,corner,302.7,11.0,0,0,0,,,,,,
+pair09-18,Ted-Jan Bloemen,174095,174221,corner,318.5,12.0,13,0,0,,,,,,
+pair09-19,Ted-Jan Bloemen,174269,174330,corner,323.2,12.0,0,0,0,,,,,,
+pair09-20,Ted-Jan Bloemen,174362,174456,straight,326.9,12.0,91,2,0,,,,95.0,0.958,0.0
+pair09-21,Ted-Jan Bloemen,174765,174837,corner,339.9,12.0,0,0,0,,,,,,
+pair09-22,Ted-Jan Bloemen,175049,175200,corner,350.7,13.0,5,0,0,,,,,,
+pair09-23,Ted-Jan Bloemen,175496,175560,mixed,364.2,13.0,34,1,0,,,,,,
+pair09-24,Ted-Jan Bloemen,175645,175729,corner,369.5,13.0,28,1,0,,,,,,
+pair10-01,Nils van der Poel,180576,180675,corner,11.0,1.0,0,0,0,,,,,,
+pair10-02,Nils van der Poel,181244,181343,mixed,33.2,2.0,96,2,0,,,,,,
+pair10-03,Nils van der Poel,181934,182083,straight,57.1,3.0,91,3,2,100.0,29.01,8.27,94.0,0.968,0.0
+pair10-04,Nils van der Poel,182404,182573,mixed,73.1,3.0,125,4,3,72.0,29.01,11.49,103.0,1.0,22.0
+pair10-05,Nils van der Poel,183692,183836,mixed,115.6,5.0,98,3,2,81.8,28.96,10.13,88.0,1.0,10.0
+pair10-06,Nils van der Poel,184396,184542,corner,139.1,6.0,0,0,0,,,,,,
+pair10-08,Nils van der Poel,184822,184884,corner,151.9,6.0,0,0,0,,,,,,
+pair10-09,Nils van der Poel,185446,185602,straight,174.3,7.0,120,5,3,81.8,29.0,10.11,103.0,0.922,25.0
+pair10-10,Nils van der Poel,186318,186462,straight,203.1,8.0,111,3,1,52.9,29.33,15.46,109.0,0.982,4.0
+pair10-12,Nils van der Poel,187186,187394,mixed,233.1,9.0,143,6,4,81.8,29.29,10.01,117.0,0.991,27.0
+pair10-13,Nils van der Poel,187434,187500,mixed,239.0,9.0,35,1,0,,,,,,
+pair10-14,Nils van der Poel,187583,187657,corner,244.1,9.0,0,0,0,,,,,,
+pair10-15,Nils van der Poel,187735,187821,straight,249.4,9.0,87,3,2,70.6,29.29,11.61,87.0,1.0,0.0
+pair10-16,Nils van der Poel,188044,188112,corner,259.4,10.0,0,0,0,,,,,,
+pair10-17,Nils van der Poel,188927,189116,mixed,290.8,11.0,106,5,2,94.7,28.98,8.74,77.0,0.961,32.0
+pair10-18,Nils van der Poel,189185,189257,mixed,297.5,11.0,35,1,0,,,,,,
+pair10-19,Nils van der Poel,189332,189399,corner,302.3,11.0,0,0,0,,,,,,
+pair10-21,Nils van der Poel,189998,190065,straight,324.5,12.0,60,1,0,,,,53.0,0.962,9.0
+pair10-22,Nils van der Poel,190185,190287,corner,331.3,12.0,0,0,0,,,,,,
+pair10-23,Nils van der Poel,190529,190655,corner,343.2,13.0,0,0,0,,,,,,
+pair10-24,Nils van der Poel,190741,190824,straight,349.5,13.0,84,3,2,78.3,28.97,10.59,84.0,1.0,0.0
+pair10-25,Nils van der Poel,190881,191002,mixed,354.8,13.0,109,5,4,81.8,28.97,10.13,73.0,1.0,36.0
+pair10-26,Nils van der Poel,191034,191104,corner,359.1,13.0,17,0,0,,,,,,
+pair10-27,Nils van der Poel,191456,191569,after finish,373.9,,0,0,0,,,,,,

@@ -1,0 +1,19 @@
+group,skater,setup,n_c,ok_c,n_s,ok_s,b_n,b_ok,judged,all
+beijing,Bart Swings,pose,246,231,101,73,3,2,381,382
+beijing,Bart Swings,pose+full,247,232,101,73,3,2,382,382
+beijing,Nils van der Poel (pair10_vanderpoel),pose,762,705,544,537,12,10,1433,1736
+beijing,Nils van der Poel (pair10_vanderpoel),pose+full,987,928,609,596,13,12,1736,1736
+beijing,Ted-Jan Bloemen,pose,963,914,241,237,7,7,1284,1554
+beijing,Ted-Jan Bloemen,pose+full,1222,1187,244,240,7,7,1554,1554
+beijing,Jorrit Bergsma,pose,605,590,13,13,3,3,647,668
+beijing,Jorrit Bergsma,pose+full,626,610,13,13,4,4,668,668
+calgary,Davide Ghiotto,pose,3303,3080,1598,1556,29,19,5227,6428
+calgary,Davide Ghiotto,pose+full,3875,3634,2139,1814,39,27,6428,6428
+calgary,Nils van der Poel (calgary5000_vanderpoel),pose,727,565,487,423,8,3,1327,1738
+calgary,Nils van der Poel (calgary5000_vanderpoel),pose+full,992,834,582,491,15,6,1738,1738
+inzell,Sander Eitrem,pose,722,722,800,745,6,5,1598,1889
+inzell,Sander Eitrem,pose+full,836,836,965,922,8,7,1889,1889
+tomaszow,Vladimir Semirunniy,pose,179,179,492,488,4,4,720,831
+tomaszow,Vladimir Semirunniy,pose+full,197,197,575,519,5,4,831,831
+tomaszow,Sigurd Holbo Dyrset,pose,2,2,88,88,0,0,97,98
+tomaszow,Sigurd Holbo Dyrset,pose+full,2,2,89,89,0,0,98,98

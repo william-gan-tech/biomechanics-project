@@ -1,0 +1,7 @@
+skater,stretches_with_rate,early_n,late_n,median_spm,early_spm,late_spm,early_len_m,late_len_m,rate_change,len_change,rate_real,len_real
+Felix Rijhnen,1,0,0,54.5,,,,,,,,
+Jorrit Bergsma,3,1,1,56.2,56.2,60.0,14.61,13.57,0.068,-0.071,False,False
+Nils van der Poel,10,3,3,81.8,81.8,81.8,10.13,10.01,0.0,-0.012,False,False
+Patrick Roest,6,2,3,67.95,66.7,69.2,12.395,11.9,0.037,-0.04,False,False
+Sven Kramer,8,3,3,63.2,61.0,64.3,13.24,12.52,0.054,-0.054,False,False
+Ted-Jan Bloemen,5,1,2,75.0,128.6,67.30000000000001,6.49,11.48,-0.477,0.769,True,True
