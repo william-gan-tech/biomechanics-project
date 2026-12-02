@@ -60,6 +60,9 @@ DATA = {  # pair, skater -> (pose file, researcher's stretch check)
     # 11/30: only the skater the camera follows is used from Calgary 5000 m
     ("calgary5000_vanderpoel", "Nils van der Poel"): ("phase9/pose_calgary5000_vanderpoel_poel.csv",
                                                      "phase9/runs_calgary5000_vanderpoel.csv"),
+    # 12/01: the final check race (never in training; see docs/PHASE9_FINAL_CHECK.md)
+    ("stavanger10000_vanderpoel", "Nils van der Poel"): ("phase9/pose_stavanger10000_vanderpoel_poel.csv",
+                                                        "phase9/runs_stavanger10000_vanderpoel.csv"),
 }
 FEET_MIN = 0.3   # foot visibility below this: feet barely visible (round 3 analysis, 11/22)
 ROUNDS = {1: {"train": [("pair10_vanderpoel", "Bart Swings"), ("pair10_vanderpoel", "Nils van der Poel")],
