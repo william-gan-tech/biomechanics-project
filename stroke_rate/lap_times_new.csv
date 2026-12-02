@@ -1,0 +1,102 @@
+race,skater,lap,to_m,cum_s,lap_s,shown_lap_s,source,check,researcher_check,pair_sheet
+calgary_5000m_worldcup,Nils van der Poel,1,200,19.66,19.66,,broadcast,ok,matched 12/01,calgary5000_vanderpoel
+calgary_5000m_worldcup,Nils van der Poel,2,600,48.25,28.59,28.59,broadcast,ok,matched 12/01,calgary5000_vanderpoel
+calgary_5000m_worldcup,Nils van der Poel,3,1000,76.52,28.27,28.27,broadcast,ok,matched 12/01,calgary5000_vanderpoel
+calgary_5000m_worldcup,Nils van der Poel,4,1400,105.15,28.63,28.63,broadcast,ok,matched 12/01,calgary5000_vanderpoel
+calgary_5000m_worldcup,Nils van der Poel,5,1800,133.71,28.56,28.56,broadcast,ok,matched 12/01,calgary5000_vanderpoel
+calgary_5000m_worldcup,Nils van der Poel,6,2200,162.48,28.77,28.77,broadcast,ok,matched 12/01,calgary5000_vanderpoel
+calgary_5000m_worldcup,Nils van der Poel,7,2600,191.43,28.95,28.95,broadcast,ok,matched 12/01,calgary5000_vanderpoel
+calgary_5000m_worldcup,Nils van der Poel,8,3000,220.54,29.11,29.11,broadcast,ok,matched 12/01,calgary5000_vanderpoel
+calgary_5000m_worldcup,Nils van der Poel,9,3400,249.39,28.85,28.85,broadcast,ok,matched 12/01,calgary5000_vanderpoel
+calgary_5000m_worldcup,Nils van der Poel,10,3800,278.33,28.94,28.94,broadcast,ok,matched 12/01,calgary5000_vanderpoel
+calgary_5000m_worldcup,Nils van der Poel,11,4200,307.21,28.88,28.88,broadcast,ok,matched 12/01,calgary5000_vanderpoel
+calgary_5000m_worldcup,Nils van der Poel,12,4600,335.89,28.68,28.68,broadcast,ok,matched 12/01,calgary5000_vanderpoel
+calgary_5000m_worldcup,Nils van der Poel,13,5000,364.3,28.41,28.41,broadcast,ok,matched 12/01,calgary5000_vanderpoel
+stavanger_10000m,Nils van der Poel,1,400,35.44,35.44,,broadcast,,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,2,800,65.46,30.02,30.02,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,3,1200,95.67,30.21,30.21,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,4,1600,126.01,30.34,30.34,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,5,2000,156.49,30.48,30.48,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,6,2400,186.96,30.47,30.47,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,7,2800,217.28,30.32,30.32,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,8,3200,247.57,30.29,30.29,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,9,3600,277.8,30.23,30.23,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,10,4000,,,,not shown,,,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,11,4400,,,,not shown,,,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,12,4800,,,,not shown,,,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,13,5200,,,,not shown,,,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,14,5600,428.96,,,derived from the next split,,,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,15,6000,459.13,30.17,30.17,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,16,6400,489.32,30.19,30.19,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,17,6800,519.44,30.12,30.12,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,18,7200,549.88,30.44,30.44,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,19,7600,580.03,30.15,30.15,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,20,8000,610.31,30.28,30.28,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,21,8400,640.4,30.09,30.09,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,22,8800,670.32,29.92,29.92,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,23,9200,699.85,29.53,29.53,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,24,9600,729.47,29.62,,derived from the next split,,,stavanger10000_vanderpoel
+stavanger_10000m,Nils van der Poel,25,10000,758.92,29.45,29.45,broadcast,ok,matched 12/01,stavanger10000_vanderpoel
+calgary_10000m_2025,Davide Ghiotto,1,400,33.19,33.19,,broadcast,,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,2,800,62.36,29.17,29.17,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,3,1200,92.15,29.79,29.79,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,4,1600,121.99,29.84,29.84,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,5,2000,151.82,29.83,29.83,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,6,2400,181.51,29.69,29.69,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,7,2800,211.29,29.78,29.78,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,8,3200,241.18,29.89,29.89,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,9,3600,271.03,29.85,29.85,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,10,4000,300.88,29.85,29.85,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,11,4400,330.71,29.83,29.83,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,12,4800,360.64,29.93,29.93,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,13,5200,390.37,29.73,29.73,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,14,5600,419.9,29.53,29.53,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,15,6000,449.54,29.64,29.64,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,16,6400,479.36,29.82,29.82,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,17,6800,509.14,29.78,29.78,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,18,7200,538.77,29.63,29.63,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,19,7600,568.41,29.64,29.64,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,20,8000,597.92,29.51,29.51,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,21,8400,627.45,29.53,29.53,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,22,8800,657.11,29.66,29.66,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,23,9200,686.67,29.56,29.56,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,24,9600,716.1,29.43,29.43,broadcast,ok,matched 12/01,calgary2025_ghiotto
+calgary_10000m_2025,Davide Ghiotto,25,10000,745.7,29.6,29.6,broadcast,ok,matched 12/01,calgary2025_ghiotto
+inzell_2026_5000m,Sander Eitrem,1,200,19.03,19.03,,broadcast,,matched 12/01,inzell2026_eitrem
+inzell_2026_5000m,Sander Eitrem,2,600,47.6,28.57,28.57,broadcast,ok,matched 12/01,inzell2026_eitrem
+inzell_2026_5000m,Sander Eitrem,3,1000,76.33,28.73,28.73,broadcast,ok,matched 12/01,inzell2026_eitrem
+inzell_2026_5000m,Sander Eitrem,4,1400,104.61,28.28,28.28,broadcast,ok,matched 12/01,inzell2026_eitrem
+inzell_2026_5000m,Sander Eitrem,5,1800,132.8,28.19,28.19,broadcast,ok,matched 12/01,inzell2026_eitrem
+inzell_2026_5000m,Sander Eitrem,6,2200,160.75,27.95,27.95,broadcast,ok,matched 12/01,inzell2026_eitrem
+inzell_2026_5000m,Sander Eitrem,7,2600,188.73,27.98,27.98,broadcast,ok,matched 12/01,inzell2026_eitrem
+inzell_2026_5000m,Sander Eitrem,8,3000,216.9,28.17,28.17,broadcast,ok,matched 12/01,inzell2026_eitrem
+inzell_2026_5000m,Sander Eitrem,9,3400,244.95,28.05,28.05,broadcast,ok,matched 12/01,inzell2026_eitrem
+inzell_2026_5000m,Sander Eitrem,10,3800,273.04,28.09,28.09,broadcast,ok,matched 12/01,inzell2026_eitrem
+inzell_2026_5000m,Sander Eitrem,11,4200,301.41,28.37,28.37,broadcast,ok,matched 12/01,inzell2026_eitrem
+inzell_2026_5000m,Sander Eitrem,12,4600,329.78,28.37,28.37,broadcast,ok,matched 12/01,inzell2026_eitrem
+inzell_2026_5000m,Sander Eitrem,13,5000,358.52,28.74,28.74,broadcast,ok,matched 12/01,inzell2026_eitrem
+tomaszow_2026_5000m,Vladimir Semirunniy,1,200,18.82,18.82,,broadcast,,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Vladimir Semirunniy,2,600,47.66,28.84,28.84,broadcast,ok,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Vladimir Semirunniy,3,1000,76.74,29.08,29.08,broadcast,ok,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Vladimir Semirunniy,4,1400,,,,not shown,,,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Vladimir Semirunniy,5,1800,,,,not shown,,,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Vladimir Semirunniy,6,2200,,,,not shown,,,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Vladimir Semirunniy,7,2600,,,,not shown,,,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Vladimir Semirunniy,8,3000,,,,not shown,,,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Vladimir Semirunniy,9,3400,,,,not shown,,,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Vladimir Semirunniy,10,3800,,,,not shown,,,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Vladimir Semirunniy,11,4200,311.53,,,derived from the next split,,,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Vladimir Semirunniy,12,4600,341.24,29.71,29.71,broadcast,ok,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Vladimir Semirunniy,13,5000,371.13,29.89,29.9,broadcast,ok,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Sigurd Holbo Dyrset,1,200,20.04,20.04,,broadcast,,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Sigurd Holbo Dyrset,2,600,50.67,30.63,30.63,broadcast,ok,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Sigurd Holbo Dyrset,3,1000,81.18,30.51,30.51,broadcast,ok,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Sigurd Holbo Dyrset,4,1400,112.03,30.85,30.85,broadcast,ok,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Sigurd Holbo Dyrset,5,1800,143.18,31.15,31.15,broadcast,ok,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Sigurd Holbo Dyrset,6,2200,174.6,31.42,31.42,broadcast,ok,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Sigurd Holbo Dyrset,7,2600,206.45,31.85,31.85,broadcast,ok,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Sigurd Holbo Dyrset,8,3000,238.7,32.25,32.25,broadcast,ok,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Sigurd Holbo Dyrset,9,3400,272.1,33.4,33.4,broadcast,ok,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Sigurd Holbo Dyrset,10,3800,306.02,33.92,33.92,broadcast,ok,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Sigurd Holbo Dyrset,11,4200,340.62,34.6,34.59,broadcast,ok,matched 12/01,tomaszow2026_semirunniy
+tomaszow_2026_5000m,Sigurd Holbo Dyrset,12,4600,375.46,34.84,34.85,broadcast,ok,matched 12/01,tomaszow2026_semirunniy

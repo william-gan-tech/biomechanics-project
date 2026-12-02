@@ -63,7 +63,57 @@ decides, frame by frame, which parts are straight.
   check), so a few crossovers at the start of a corner can remain in a
   straight piece.
 
-## Later parts
-- **Part A (all marked races) and Part B (van der Poel in Beijing, Calgary
-  and Stavanger)** follow after Part C, with their own rules fixed before they
-  are run (they need lap times for the new races first).
+## Parts A and B (rules added 12/01, after part C was run, before A and B)
+
+### Part A: the races I marked outside Beijing
+- **Skater-races (6):** Ghiotto (Calgary 2025, 10,000 m), Eitrem (Inzell 2026,
+  5000 m), Semirunniy and Holbo Dyrset (Tomaszow 2026, 5000 m), van der Poel
+  (Calgary 5000 m and Stavanger 10,000 m). Beijing is covered by part C.
+- **Stretches:** every stretch I confirmed as the named skater in the Phase 9
+  stretch checks (`phase9/runs_<pair>.csv`, identity ok), with the Phase 9
+  pose files (`phase9/pose_<pair>_<skater>.csv`).
+- **Lap times:** the split graphics I checked on 12/01
+  (`stroke_rate/lap_times_new.csv`). Laps the broadcast did not show have no
+  lap time; their place in the race is filled in evenly between the shown
+  splits, only to give each stretch its lap number.
+- **Race clock:** clock 0 at my start mark. Where there is no start mark, from
+  the race clock graphic (Inzell), or the pair partner's start mark (Holbo
+  Dyrset, same start as Semirunniy).
+
+### Part B: van der Poel in three races
+- **Races:** Beijing 2022 5000 m (from part C), Calgary 5000 m and Stavanger
+  10,000 m (from part A), compared with each other.
+- **Questions:** Is his early-to-late change the same in all three races? Is
+  his straightaway stroke rate different in the 10,000 m than in the 5000 m?
+
+### How straight parts and stroke rate are found (same as part C)
+- **Model:** the Phase 9 pose model, final-check settings, can't judge below
+  foot visibility 0.3. Each race is labelled by a model that **never saw its
+  broadcast**: the model trained without that broadcast from the five-broadcast
+  test (Calgary 2025 and Calgary 5000 m without both Calgary races), and for
+  Stavanger the final-check model.
+- **Straight pieces, counter, rate and stroke length:** exactly as part C
+  (locked 8c counter, gaps only inside a straight piece, at least 3 set-downs
+  per stretch; stroke length only for laps with a lap time).
+
+### Early and late laps
+- **5000 m:** laps 2-5 early, 9-12 late (as Phase 8 and part C).
+- **10,000 m:** laps 2-9 early, 17-24 late (the same share of the race,
+  leaving out the first and last lap).
+
+### What counts as a result
+- **A skater's change** from early to late counts only if it is above 10%.
+- **Part A general claim:** the same direction in at least 4 of the 6
+  skater-races (as the 4 of 6 rule in Phase 8 and part C).
+- **Part B:** a difference between two of van der Poel's races counts only if
+  it is above 10%.
+- Every skater-race is reported, including "can't measure".
+
+### Reported alongside (not used for the result)
+- **Marks version:** the same rates with my marks deciding straight and corner
+  instead of the model (possible here because these races are marked), to
+  show how much the model's labels change the answer.
+- **High-rate check (added after seeing part C):** results also shown leaving
+  out stretches above 100 strokes/min, the level at which Phase 8 hand-checked
+  the counter. Part C showed every large outlier came from counter
+  over-counting.
