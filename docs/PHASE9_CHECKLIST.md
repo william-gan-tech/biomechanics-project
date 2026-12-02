@@ -100,7 +100,7 @@ phase9/runs_calgary5000_vanderpoel.csv phase9/runs_calgary5000_vanderpoel_00.jpg
       trusted everywhere.
 
 **Timing**
-- [ ] **Corner timing to 85%,** or report the gap as a limit of broadcast
+- [ ] **Corner timing to 85%** (final check 77%, at exactly 0.5 s), or report the gap as a limit of broadcast
       footage (most misses come from Calgary's camera cutting at corners).
 
 **Checks and comparisons**
@@ -108,12 +108,13 @@ phase9/runs_calgary5000_vanderpoel.csv phase9/runs_calgary5000_vanderpoel_00.jpg
 - [ ] **Spot-check a sample of old Phase 5 and 6 labels** (decided 11/14).
 
 **Final check**
-- [ ] **Final check on Stavanger 10,000 m** (van der Poel only): rules
-      committed, marked, stretch check done (11/30); run once
-      (`docs/PHASE9_FINAL_CHECK.md`).
+- [x] **Final check on Stavanger 10,000 m** (12/01, run once): pose model
+      96.2% (target met), timing 77% (not met).
 
 **Using the model**
-- [ ] **Stroke rate without corner strokes** (the Phase 8 problem).
+- [x] **Stroke rate without corner strokes** (12/01): corners removed
+      automatically; part C no general claim; parts A and B mostly can't be
+      measured (short broadcast stretches, counter).
 - [ ] **Pacing database (9B):** more races.
 
 ## Future work (listed 11/28)

@@ -45,6 +45,9 @@ bottom.
 
 ---
 
+| Phase 9 timing check (`phase_model.boundaries`) always used a 15-frame tolerance: 0.5 s at 30 fps but 0.6 s at 25 fps (Calgary, Inzell, Tomaszow, Stavanger), so timing results for those races from 11/27 to 11/30 were slightly generous | 12/01 | Uses the per-race tolerance (exactly 0.5 s); tests re-scored from saved output (`tm_fold_rescore.py`): five broadcasts 74% (was 75%), each skater left out 75% (was 78%), final check 20 of 26 at 0.5 s next to the official 23 of 30; accuracy unchanged |
+| Phase 9 stroke rate parts A and B (`stroke_rate_ab.py`): first run broken, almost no stretch got a rate, because the Phase 9 pose files skip a frame now and then and every skipped frame split a straight piece | 12/01 | Up to 5 missing frames no longer split a piece (the stretch rule's allowance); rules unchanged; rerun; the broken run's partial numbers were seen and are noted in the journal |
+
 ## Unverifiable / Fabricated Claims (retracted or downgraded, not deleted from history)
 
 | Claim | Status | Evidence |
