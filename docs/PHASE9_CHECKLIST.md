@@ -1,4 +1,4 @@
-phase9/runs_calgary5000_vanderpoel.csv phase9/runs_calgary5000_vanderpoel_00.jpg# Phase 9 Checklist: What to Improve or Train Next
+# Phase 9 Checklist: What to Improve or Train Next
 
 > Made 11/26, after round 4 and the first upper-body check; updated 11/27.
 > Tick items off as they are done; the evidence for each is in
@@ -115,7 +115,7 @@ phase9/runs_calgary5000_vanderpoel.csv phase9/runs_calgary5000_vanderpoel_00.jpg
 - [x] **Stroke rate without corner strokes** (12/01): corners removed
       automatically; part C no general claim; parts A and B mostly can't be
       measured (short broadcast stretches, counter).
-- [ ] **Pacing database (9B):** more races.
+- [ ] **Pacing database (9B):** moved to its own phase (decided 12/02).
 
 ## Future work (listed 11/28)
 Beyond the current checklist. Items marked (main) would help the project most.
@@ -187,5 +187,5 @@ Beyond the current checklist. Items marked (main) would help the project most.
       player cannot undo changes made to other skaters.
 
 **8. Write-up**
-- [ ] (main) **Phase 9 summary,** as for earlier phases: what was built, what
+- [x] (main) **Phase 9 summary** (12/02, `docs/PHASE9_SUMMARY.md`), as for earlier phases: what was built, what
       the rounds showed, and the honest limits.
