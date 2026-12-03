@@ -39,6 +39,12 @@ RACES = {("calgary2025_ghiotto", "Davide Ghiotto"): ("calgary", 57),
          ("calgary5000_vanderpoel", "Nils van der Poel"): ("calgary", 929),
          ("stavanger10000_vanderpoel", "Nils van der Poel"): (None, 1247)}
 DIST = {"calgary2025_ghiotto": 10000, "stavanger10000_vanderpoel": 10000}
+# 12/02, alongside only (python -m stroke_rate_ab --tomaszow-clock): Tomaszow clock 0 from the race clock graphic
+# (frame 178, not the start mark at 250, which sits at the start of the video window). The official run stands.
+if "--tomaszow-clock" in sys.argv:
+    for _k in [k for k in RACES if k[0] == "tomaszow2026_semirunniy"]:
+        RACES[_k] = (RACES[_k][0], 178)
+    OUT_RATES, OUT_SUM = (x.replace(".csv", "_tomaszow_clock.csv") for x in (OUT_RATES, OUT_SUM))
 odd = lambda x: x if x % 2 else x + 1
 
 

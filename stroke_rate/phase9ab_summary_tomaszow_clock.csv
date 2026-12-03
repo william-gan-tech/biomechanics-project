@@ -1,0 +1,19 @@
+version,pair,skater,distance,stretches_with_rate,median_spm,early_n,late_n,early_spm,late_spm,change,past_10pct
+model (official),calgary2025_ghiotto,Davide Ghiotto,10000,9,56.6,1,5,53.6,60.0,0.119,True
+model (official),inzell2026_eitrem,Sander Eitrem,5000,3,66.7,0,2,,64.6,,
+model (official),tomaszow2026_semirunniy,Vladimir Semirunniy,5000,5,75.0,3,1,75.0,68.2,-0.091,False
+model (official),tomaszow2026_semirunniy,Sigurd Holbo Dyrset,5000,1,60.0,1,0,60.0,,,
+model (official),calgary5000_vanderpoel,Nils van der Poel,5000,0,,0,0,,,,
+model (official),stavanger10000_vanderpoel,Nils van der Poel,10000,4,69.0,0,1,,60.0,,
+marks (alongside),calgary2025_ghiotto,Davide Ghiotto,10000,7,51.7,0,5,,60.0,,
+marks (alongside),inzell2026_eitrem,Sander Eitrem,5000,3,68.2,0,2,,65.35,,
+marks (alongside),tomaszow2026_semirunniy,Vladimir Semirunniy,5000,4,71.6,2,1,71.6,68.2,-0.047,False
+marks (alongside),tomaszow2026_semirunniy,Sigurd Holbo Dyrset,5000,1,60.0,1,0,60.0,,,
+marks (alongside),calgary5000_vanderpoel,Nils van der Poel,5000,2,60.65,1,1,58.8,62.5,0.063,False
+marks (alongside),stavanger10000_vanderpoel,Nils van der Poel,10000,4,69.0,0,1,,60.0,,
+"model, no rates above 100 (alongside)",calgary2025_ghiotto,Davide Ghiotto,10000,9,56.6,1,5,53.6,60.0,0.119,True
+"model, no rates above 100 (alongside)",inzell2026_eitrem,Sander Eitrem,5000,3,66.7,0,2,,64.6,,
+"model, no rates above 100 (alongside)",tomaszow2026_semirunniy,Vladimir Semirunniy,5000,5,75.0,3,1,75.0,68.2,-0.091,False
+"model, no rates above 100 (alongside)",tomaszow2026_semirunniy,Sigurd Holbo Dyrset,5000,1,60.0,1,0,60.0,,,
+"model, no rates above 100 (alongside)",calgary5000_vanderpoel,Nils van der Poel,5000,0,,0,0,,,,
+"model, no rates above 100 (alongside)",stavanger10000_vanderpoel,Nils van der Poel,10000,4,69.0,0,1,,60.0,,
