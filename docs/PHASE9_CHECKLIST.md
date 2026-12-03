@@ -100,7 +100,12 @@
       trusted everywhere.
 
 **Timing**
-- [ ] **Corner timing to 85%** (final check 77%, at exactly 0.5 s), or report the gap as a limit of broadcast
+- [x] **Smoother labels (12/02, development):** rhythm of the race plus
+      position in the lap from the race clock: 71% of race frames labelled at
+      99.3% (now 17% at 93.5%). Optimistic until the new race.
+- [ ] **Second final check on Obihiro 2026 5000 m** (downloaded 12/02): choose
+      the skater, commit the rules, mark, run once.
+- [ ] **Corner timing to 85%** (final check 77%, at exactly 0.5 s; left for later 12/02), or report the gap as a limit of broadcast
       footage (most misses come from Calgary's camera cutting at corners).
 
 **Checks and comparisons**

@@ -1574,3 +1574,21 @@
   - **Parts A and B:** the first run was broken by code bugs (almost no stretch got a rate). The Phase 9 pose files skip a frame now and then, which split every straight piece; up to 5 missing frames now do not split a piece, the same allowance as the stretch rule. A few partial numbers from the broken run were visible. The rules were not changed. Result: only 2 of 6 skater-races measurable (Ghiotto +11.9% on one early stretch, Semirunniy -9.1%), no general claim; part B cannot be answered (no rate for van der Poel in Calgary 5000 m, none early in Stavanger). The stretches on these broadcasts are short (median 1.6-2.0 s against 3.3 s in Phase 8), and the counter, tuned on 30 fps Beijing clips, finds fewer set-downs on 25 fps zoomed footage. The marks version gives nearly the same answers, so the limit is the footage and the counter, not corner detection.
 
 - **Result:** the final check passed on accuracy and failed on timing, as the tests predicted. Corner strokes can now be removed automatically, but stroke rate across a race still cannot be measured reliably from broadcasts. Next: the Phase 9 summary.
+
+## 12/02: Phase 9 Summary; Smoother Labels from the Race Rhythm and Clock
+
+- **Action Taken:**
+  - Wrote `docs/PHASE9_SUMMARY.md` in first person, with a section on how AI was used. The pacing database (9B) becomes its own phase.
+  - Made a demo video of the final-check model on Stavanger 10,000 m (`demo_video.py`, `reports/demo/stavanger_demo_v1_final_check.mp4`): the model's label next to the researcher's marks, from the saved final-check output, nothing re-run.
+  - The demo showed choppy labels: on Stavanger the model answers on only about 25% of race frames and judges about 20%. Tested two follow-up steps on the nine development skaters, using the five-broadcast test's saved answers (each skater labelled by a model that never saw their broadcast); Stavanger not used.
+  - **Rhythm (`phase_rhythm.py`):** corners and straights alternate and each lasts at least a few seconds, so the race is read as one sequence and each frame gets a label only when it is sure.
+  - **Lap clock (`phase_clock.py`):** each frame's position in the lap from the race clock and the checked lap splits; how often each position is a corner is learned from the other broadcasts' marks only.
+  - Chose a new untouched race for a second final check: Obihiro 2026 World Cup men's 5000 m (ISU channel, 1080p, World Cup split graphic), downloaded (only the 5000 m section).
+
+- **Problems, Challenges & Decisions:**
+  - **Results (development, optimistic, settings chosen on these skaters):** now about 17% of marked race frames labelled at 93.5%; rhythm alone 42% at 92.7%; rhythm plus clock (weight 0.02, sure 0.95) 71% at 99.3%, including 66% of frames where the skater is not measured.
+  - **Corner timing** with the rhythm step could not be compared fairly (it is judged on many more frames); left for later.
+  - **Tomaszow race clock:** Semirunniy's corners lined up with everyone else's only when shifted by 10% of a lap. The race clock graphic shows the start at frame 178, not the start mark at 250 (the video window starts at 250). Clock 0 set to 178; found after seeing the clock result; logged in `docs/FIXES.md`. Stroke rate part A rerun alongside: no change.
+  - **Decision (researcher):** when a setting trades labelled share against accuracy, always take the more accurate one (sure cutoff 0.95, not 0.8).
+
+- **Result:** the rhythm and lap clock steps should remove most of the choppiness, but these are development numbers; the improved model needs the new race, with rules committed before marking, to back any claim. The official Stavanger result stands.

@@ -15,7 +15,7 @@
 > **9B:** How do elite long track skaters pace their races across distances,
 > skaters and seasons, measured from lap times read from race broadcasts?
 
-## Status (12/01): Pacing database has all 12 skaters of the Beijing 2022 5000 m (154 laps, 2 finishes missing, all checked). Label rules and model targets fixed. Pair 10 marked: Swings (start and 15 corners usable) and van der Poel (whole race). Identity confirmed per stretch (2,209 training frames). Bloemen (pair 09, round 1 test race) marked. Old labels audited (89.8% of frames agree). Round 1 run once: 98.8% of frames (target 80% met, but 92% of test frames were corners; straights 88.9%); boundaries too little data. Round 2 run once: 89.8% (average of corner and straight scores, target 85% met) but only 16 straight frames; boundaries too little data. Round 3 run once on Ghiotto (Calgary): pose model 89.3% (target met), straights 80.7%, corners 97.8%, boundaries 66.7% (target 85% not met); Teachable Machine 83.3%. Straight errors mostly in the second half of straights, largely where the feet are barely visible. Round 4 run once on Eitrem (Inzell): pose model 96.0% (target met), straights 92.1%, corners 100%; Teachable Machine 90.8% (met), straights 94.5%; boundaries too little data. Upper-body models trained (second: 460 corner, 470 straight); on Eitrem's 279 can't-judge frames 96.8% (development check). Whole system tested by leaving each broadcast out: pose alone 95.5% (84% of frames judged); a Teachable Machine helper judges every frame but loses accuracy on unfamiliar zoomed-in footage. Pose alone chosen for the final check. Tomaszow 2026 and Calgary 5000 m marked (only the skater the camera follows is used). Five broadcasts each left out: pose model alone 94.2%, timing 75%. Final check run once on Stavanger 10,000 m: pose model 96.2% (target met), timing 77% (not met). Stroke rate without corner strokes: corners removed automatically, but stroke rate across a race still not measurable reliably from broadcasts. See `docs/PHASE9_CHECKLIST.md`.
+## Status (12/02): Pacing database has all 12 skaters of the Beijing 2022 5000 m (154 laps, 2 finishes missing, all checked). Label rules and model targets fixed. Pair 10 marked: Swings (start and 15 corners usable) and van der Poel (whole race). Identity confirmed per stretch (2,209 training frames). Bloemen (pair 09, round 1 test race) marked. Old labels audited (89.8% of frames agree). Round 1 run once: 98.8% of frames (target 80% met, but 92% of test frames were corners; straights 88.9%); boundaries too little data. Round 2 run once: 89.8% (average of corner and straight scores, target 85% met) but only 16 straight frames; boundaries too little data. Round 3 run once on Ghiotto (Calgary): pose model 89.3% (target met), straights 80.7%, corners 97.8%, boundaries 66.7% (target 85% not met); Teachable Machine 83.3%. Straight errors mostly in the second half of straights, largely where the feet are barely visible. Round 4 run once on Eitrem (Inzell): pose model 96.0% (target met), straights 92.1%, corners 100%; Teachable Machine 90.8% (met), straights 94.5%; boundaries too little data. Upper-body models trained (second: 460 corner, 470 straight); on Eitrem's 279 can't-judge frames 96.8% (development check). Whole system tested by leaving each broadcast out: pose alone 95.5% (84% of frames judged); a Teachable Machine helper judges every frame but loses accuracy on unfamiliar zoomed-in footage. Pose alone chosen for the final check. Tomaszow 2026 and Calgary 5000 m marked (only the skater the camera follows is used). Five broadcasts each left out: pose model alone 94.2%, timing 75%. Final check run once on Stavanger 10,000 m: pose model 96.2% (target met), timing 77% (not met). Stroke rate without corner strokes: corners removed automatically, but stroke rate across a race still not measurable reliably from broadcasts. Phase 9 summary written; pacing moved to its own phase. Rhythm and lap-clock steps (development): about 71% of race frames labelled at 99.3%, against about 17% at 93.5%; second final check race chosen (Obihiro 2026 5000 m). See `docs/PHASE9_CHECKLIST.md`.
 
 ## Why This Phase
 - **The same problem kept returning.** Automatic corner/straight detection
@@ -457,6 +457,21 @@ skaters and Ghiotto), tested on Eitrem.
   Parts A and B (new races; van der Poel across three races): mostly can't
   be measured, because broadcast stretches are short and the counter finds
   few set-downs on 25 fps zoomed footage.
+- **Demo video (12/02, `demo_video.py`):** the final-check model on Stavanger next
+  to the marks (`reports/demo/stavanger_demo_v1_final_check.mp4`); labels choppy
+  because only about 20-25% of race frames get an answer.
+- **Rhythm and lap clock (12/02, development only, `phase_rhythm.py`,
+  `phase_clock.py`):** the race read as one sequence of alternating corners and
+  straights, plus the skater's position in the lap from the race clock and lap
+  splits (learned from the other broadcasts). Nine development skaters: 71% of
+  marked race frames labelled at 99.3% (rhythm alone 42% at 92.7%; now 17% at
+  93.5%). Settings: rhythm strength 0.1, clock weight 0.02, sure 0.95 (the
+  researcher's rule: fewer labels but more accurate). Optimistic; to be tested
+  once on a new race.
+- **Tomaszow race clock fixed (12/02):** clock 0 at frame 178 from the clock
+  graphic (was 250); stroke rate part A unchanged.
+- **Second final check race (12/02):** Obihiro 2026 World Cup men's 5000 m,
+  downloaded; pair to be chosen from scouting sheets.
 
 ### 9g: Teachable Machine for Skater Identity (added 11/20)
 - **Why:** identity by suit colour was the biggest practical problem in rounds
