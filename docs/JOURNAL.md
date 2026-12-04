@@ -1592,3 +1592,20 @@
   - **Decision (researcher):** when a setting trades labelled share against accuracy, always take the more accurate one (sure cutoff 0.95, not 0.8).
 
 - **Result:** the rhythm and lap clock steps should remove most of the choppiness, but these are development numbers; the improved model needs the new race, with rules committed before marking, to back any claim. The official Stavanger result stands.
+
+## 12/03: Second Final Check Race Set Up (Obihiro 2026 5000 m)
+
+- **Action Taken:**
+  - Downloaded the whole ISU Day 1 stream and cut out the men's 5000 m (64.6 min, 1080p, 30 fps, `data/obihiro_2026_5000m.mp4`); the first download (12/02) had stopped after 8 min 40 s on a read error.
+  - Found the 8 pairs on an overview of one frame every 15 s and made a scouting sheet per pair (`obihiro_scout.py`: 48 frames each with the largest person's leg length), then larger sheets for pair 2 (one frame every 5 s, `--detail 2`).
+  - The researcher checked pair 2 and chose Viktor Hald Thorup (Denmark, red), the skater the camera follows most; Graeme Fish (Canada) not used.
+  - Wrote `docs/PHASE9_FINAL_CHECK2.md` and committed it before any tracking or marking. System 1: the pose model as in the first final check; System 2 (main): its answers through the rhythm step and lap clock with the 12/02 settings (strength 0.1, clock 0.02, at least 3 s plus 4.5 s, sure 0.95). Both trained on all ten marked skaters (the nine development skaters plus Stavanger). Target 85% on labelled frames; labelled share reported with no target.
+  - Cut pair 2 into its own frame-exact clip (`data/obihiro2026_pair2_haldthorup.mp4`, clip frame 0 = 9:00 of the 5000 m video), added it to `mark_phases.py` and `skater_pose.py`, and ran tracking (YOLO + ByteTrack) and per-skater pose.
+
+- **Problems, Challenges & Decisions:**
+  - **Development skaters in this race:** pairs 6, 7 and 8 include Eitrem, Ghiotto and Semirunniy, whose other races are in training; only pairs 1 to 5 were considered.
+  - **Race box:** the same World Cup graphic as Inzell; the Inzell check finds it on 94.6% of sampled frames, from clip frame 660 to the end.
+  - **Coverage:** Hald Thorup is found on 27.5% of race frames and big enough for the pose model on 7.1% (about 820 frames); Fish 30.9% and 8.5%. At Stavanger van der Poel was 67.7% and 29.8%. The camera shares its time between the two skaters, so System 1 may end up as too little data (it needs 100 corner and 100 straight frames); System 2 labels all marked frames and should not be affected.
+  - **Open decision (researcher):** keep Hald Thorup only as committed, mark both skaters (a rule change made after seeing tracking coverage, before any marking or model output), or choose another pair.
+
+- **Result:** pair 2 tracked and posed; identity looks right on the check sheet. Next: the decision on which skater(s), then marking, the stretch check and lap times.

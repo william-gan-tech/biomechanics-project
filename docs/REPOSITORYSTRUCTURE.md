@@ -64,6 +64,7 @@
 - `lap_graphics_new.py`: 9 split-graphic sheets for reading lap times of the races outside Beijing
 - `stroke_rate_phase9.py`, `stroke_rate_ab.py`: 9 stroke rate without corner strokes (part C; parts A and B)
 - `demo_video.py`: 9 demo video of the phase model on Stavanger next to the hand marks (`reports/demo/`)
+- `obihiro_scout.py`: 9 scouting sheets per pair for the second final check race (Obihiro 2026 5000 m)
 - `phase_rhythm.py`, `phase_clock.py`: 9 development tests of the race rhythm and the lap position from the race clock
 - `validate_asymmetry_by_phase.py`: 5e corner vs straightaway asymmetry
 - `scan_full_race.py`: finds clean single-skater stretches in a full race video
@@ -111,6 +112,7 @@
 - `PHASE9_FINAL_CHECK.md`: the rules for the Phase 9 final check on Stavanger 10,000 m, fixed before marking
 - `PHASE9_STROKE_RATE_RULES.md`: the rules for stroke rate without corner strokes (parts A, B and C), fixed before computing
 - `PHASE9_SUMMARY.md`: Phase 9 summary and conclusion (first person, with how AI was used)
+- `PHASE9_FINAL_CHECK2.md`: the rules for the second final check on Obihiro 2026 5000 m (Hald Thorup), fixed before tracking or marking
 - `PHASE1_SUMMARY.md` through `PHASE8_SUMMARY.md`: honest narrative research conclusions per phase
 - `MILESTONES.md`: high-level milestone summary
 - `FIXES.md`: consolidated correction/retraction log

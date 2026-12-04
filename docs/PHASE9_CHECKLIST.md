@@ -105,6 +105,11 @@
       99.3% (now 17% at 93.5%). Optimistic until the new race.
 - [ ] **Second final check on Obihiro 2026 5000 m** (downloaded 12/02): choose
       the skater, commit the rules, mark, run once.
+  - [x] Whole race downloaded, scouting sheets, Hald Thorup chosen (12/03)
+  - [x] Rules committed before tracking or marking (`docs/PHASE9_FINAL_CHECK2.md`)
+  - [x] Pair 2 clip, tracking and per-skater pose (found 28%, big enough 7%)
+  - [ ] Decide: Hald Thorup only, both skaters, or another pair
+  - [ ] Mark, stretch check, lap times and race clock, then run once
 - [ ] **Corner timing to 85%** (final check 77%, at exactly 0.5 s; left for later 12/02), or report the gap as a limit of broadcast
       footage (most misses come from Calgary's camera cutting at corners).
 

@@ -73,7 +73,8 @@ TRACKS = {"pair10_vanderpoel": "dual_tracking/beijing_p10_vanderpoel_swings_trac
           "inzell2026_eitrem": "dual_tracking/inzell_full_race_tracks.csv",
           "tomaszow2026_semirunniy": "dual_tracking/tomaszow2026_tracks_all_tracks.csv",
           "calgary5000_vanderpoel": "dual_tracking/calgary5000_vdp_tracks_all_tracks.csv",
-          "stavanger10000_vanderpoel": "dual_tracking/stavanger10000_vdp_tracks_all_tracks.csv"}
+          "stavanger10000_vanderpoel": "dual_tracking/stavanger10000_vdp_tracks_all_tracks.csv",
+          "obihiro2026_haldthorup": "dual_tracking/obihiro2026_haldthorup_tracks.csv"}
 # torso colour in HSV (OpenCV hue 0-180); set per pair from the suits on screen
 COLOURS = {"yellow": ((18, 110, 120), (35, 255, 255)), "blue": ((100, 90, 40), (125, 255, 255)),
            "black": ((0, 0, 0), (180, 255, 60)), "orange": ((0, 120, 100), (17, 255, 255)),
@@ -85,7 +86,9 @@ SUITS = {"pair10_vanderpoel": {"Bart Swings": "yellow", "Nils van der Poel": "bl
          "inzell2026_eitrem": {"Sander Eitrem": "red", "Metodej Jilek": "white"},
          "tomaszow2026_semirunniy": {"Vladimir Semirunniy": "white", "Sigurd Holbo Dyrset": "red"},
          "calgary5000_vanderpoel": {"Nils van der Poel": "blue", "Ruslan Zakharov": "white"},
-         "stavanger10000_vanderpoel": {"Nils van der Poel": "blue", "Jorrit Bergsma": "orange"}}
+         "stavanger10000_vanderpoel": {"Nils van der Poel": "blue", "Jorrit Bergsma": "orange"},
+         # 12/03: Fish kept so his boxes are not taken as Hald Thorup; only Hald Thorup is used
+         "obihiro2026_haldthorup": {"Viktor Hald Thorup": "red", "Graeme Fish": "white"}}
 # 11/30: every colour a suit must show (up to three), named by eye from phase9/suit_colours.jpg before testing;
 # a box is the skater only if each colour covers at least MIN_ACCENT of it (suit_check.py tests it)
 SUIT_COLOURS = {"Bart Swings": ["yellow", "black"], "Nils van der Poel": ["blue", "yellow"],

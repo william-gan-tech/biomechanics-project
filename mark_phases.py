@@ -66,7 +66,12 @@ OTHER_RACES = {"calgary2025_ghiotto": {"video": "data/ghiotto_10000m_calgary2025
                "calgary5000_vanderpoel": {"video": "data/vanderpoel_5000m_calgary.mp4", "window": (0, 10500),
                                           "fps": 25.0, "race": "calgary_5000m_worldcup", "scale": 1.5, "live": "calgary"},
                "stavanger10000_vanderpoel": {"video": "data/vanderpoel_10000m_stavanger.mp4", "window": (450, 22300),
-                                             "fps": 25.0, "race": "stavanger_10000m", "scale": 1.5, "live": "calgary"}}
+                                             "fps": 25.0, "race": "stavanger_10000m", "scale": 1.5, "live": "calgary"},
+               # 12/03: second final check, Hald Thorup (red, Denmark) vs Fish (white, Canada). The clip is pair 2 cut
+               # (re-encoded, frame-exact) from data/obihiro_2026_5000m.mp4 at 9:00 to 15:45, so clip frame 0 is
+               # 9:00 there. Same World Cup race box as Inzell (found on 94.6% of sampled frames, clip 660 to the end)
+               "obihiro2026_haldthorup": {"video": "data/obihiro2026_pair2_haldthorup.mp4", "window": (0, 12148),
+                                          "fps": 30.0, "race": "obihiro_2026_5000m", "scale": 1.5, "live": "inzell"}}
 
 
 def inzell_live(f):
