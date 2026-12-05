@@ -1609,3 +1609,21 @@
   - **Open decision (researcher):** keep Hald Thorup only as committed, mark both skaters (a rule change made after seeing tracking coverage, before any marking or model output), or choose another pair.
 
 - **Result:** pair 2 tracked and posed; identity looks right on the check sheet. Next: the decision on which skater(s), then marking, the stretch check and lap times.
+
+## 12/04: Second Final Check Run (Obihiro 2026 5000 m)
+
+- **Action Taken:**
+  - Decision (researcher): keep Hald Thorup only, as committed.
+  - The researcher marked Hald Thorup. Where the camera went to Fish during a corner, two exits were marked with no entry between; the label rules already leave such spans unlabelled (an exit followed by an exit does not fit), checked on all three. From frame 10650 the camera followed Fish and his corners and finish were marked; those 7 marks were moved to Fish (kept, not used).
+  - The marking player played 30 fps video at about 20 fps (it waited a full frame on top of the drawing time, and Windows rounds short waits up); fixed to wait only the time left (29.9 fps measured). Marks are not affected.
+  - Stretch sheets: 26 stretches (786 frames), all confirmed Hald Thorup by the researcher; all inside frames the marks label, so no per-stretch calls.
+  - Lap times drafted from the split graphic (all 13, each shown lap time matching the cumulative times) and checked by the researcher. Race clock 0 at frame 600 from the clock graphic (10.0 first at 901, 1:40.0 at 3600), within a frame of the start mark.
+  - Wrote `final_check2.py` from the rules, checked only the parts with no model output (frames, lap positions, clock table), committed it, and ran it once.
+  - Added the result to `docs/PHASE9_SUMMARY.md`.
+
+- **Problems, Challenges & Decisions:**
+  - **Result (official):** rhythm and lap clock (main) 99.5% (corners 99.2%, 2,896 of 2,920; straights 99.8%, 2,179 of 2,184; target 85% met) with 64.1% of 7,958 marked race frames labelled; timing 7 of 11, reported only. Pose model alone 98.2% (corners 96.3%, straights 81 of 81) but too little data (under 100 straights); timing 4 of 5, too little data; 93% of frames judged. On the frames the pose model judges, both 98.2% (too little data).
+  - **Compared with the development test (12/02):** 99.3% on 71% labelled predicted, 99.5% on 64% found.
+  - **The script printed "training skaters: 8"** because it counted names, and van der Poel's three races share one; the training set was checked separately (10 skater-races). The script was left unchanged after the run.
+
+- **Result:** the rhythm and lap-clock steps hold on a new arena, broadcast and skater, labelling about two-thirds of the race at 99.5%. Corner timing stays for a later phase.

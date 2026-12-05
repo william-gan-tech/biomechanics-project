@@ -3,6 +3,8 @@
 > **Finished 12/02. Phase 9 complete.** Numbers are taken from the analysis
 > outputs and `docs/CAPABILITIES_PHASE9.md`. The pacing database (9B) becomes
 > its own phase; the Beijing lap times already read for it carry over.
+> **Updated 12/04** with the second final check (Obihiro 2026 5000 m), which
+> tests the rhythm and lap-clock steps added after the first one.
 
 ## The Question
 To what extent can one model, trained on my hand labels, label every frame of
@@ -33,6 +35,13 @@ Targets fixed before the first test (11/13):
   one final check on Stavanger, which nothing had been tuned on.
 - **Redid the Phase 8 stroke rate questions** with the model removing corner
   strokes, under rules fixed before computing.
+- **Made the labels less choppy (12/02-12/04).** The final check showed the
+  model answers on only about a fifth of race frames. I added two steps, tested
+  first on the development skaters only: the rhythm of the race (corners and
+  straights alternate and each lasts a few seconds) and the skater's position
+  in the lap from the race clock and lap splits. I then marked a new race,
+  Obihiro 2026 World Cup 5000 m (Viktor Hald Thorup), and ran a second final
+  check once, with the rules committed before any tracking or marking.
 
 ## The Model
 - **Input:** the skater's pose (MediaPipe) over a 1.0 s window: where each
@@ -44,6 +53,13 @@ Targets fixed before the first test (11/13):
 - **Choice of system (11/28):** the pose model alone. The Teachable Machine
   helpers judge every frame but lost 6-10 points on unfamiliar zoomed-in
   footage, so they are reported alongside, not used.
+- **Rhythm and lap clock (12/02):** the pose model's answers are read as one
+  sequence over the whole race, in which each corner or straight lasts at
+  least 3 s. The skater's position in the lap adds a small push towards corner
+  or straight, learned from my marks on other races. A frame gets a label only
+  when the chance is at least 95%; otherwise it stays "unsure". This lets the
+  model label frames where the skater is off camera, and I chose the 95%
+  cutoff to keep fewer labels but more accurate ones.
 
 ## The Result
 
@@ -77,6 +93,27 @@ hidden (straights called corners), corner entries on the side camera called
 shots. I checked the one doubtful stretch and it was a real model mistake;
 no mark errors were found.
 
+**Second final check on Obihiro 2026 World Cup 5000 m (12/04, run once):**
+a new arena, broadcast and skater (Viktor Hald Thorup), with the pose model
+trained on all ten skater-races I marked, Stavanger included.
+
+| | Pose model alone (as on Stavanger) | With rhythm and lap clock (main) |
+|---|---|---|
+| Corners | 96.3% (574 of 596) | 99.2% (2,896 of 2,920) |
+| Straights | 100% (81 of 81) | 99.8% (2,179 of 2,184) |
+| Average (target 85%) | 98.2%, **too little data** (under 100 straights) | **99.5%, met** |
+| Share of the marked race labelled | about 10% (frames where he is big enough) | **64%** (development test: 71%) |
+| Timing within 0.5 s | 4 of 5, too little data | 7 of 11 (64%), reported only |
+
+The camera shared its time between the two skaters, so Hald Thorup was big
+enough for the pose model on only 7% of race frames (van der Poel at Stavanger:
+30%). The pose model alone therefore had too few straights to score. The rhythm
+and lap clock labelled about two-thirds of the race, most of it with him off
+camera or too small, at 99.5%, close to what the development test predicted
+(99.3%). On the frames the pose model judges, the two systems scored the same
+(98.2%), but with only 81 straights that comparison also counts as too little
+data.
+
 **Stroke rate without corner strokes (12/01):**
 - **Part C, Beijing 5000 m (the Phase 8 race):** the model's straight frames
   covered 93% of my Phase 8 straight marks, and five skaters could be measured
@@ -94,9 +131,12 @@ no mark errors were found.
   counter, not corner detection.
 
 ## Why This Result Is Trustworthy
-- **Rules first, one run.** Every round, the final check and every stroke
+- **Rules first, one run.** Every round, both final checks and every stroke
   rate part had its rules committed before running, and each was run once.
-  `final_check.py` refuses to run a second time.
+  `final_check.py` and `final_check2.py` refuse to run a second time.
+- **The improvement was tested on a new race.** The rhythm and lap-clock
+  settings were chosen on the development skaters, and that 99.3% was
+  optimistic until Obihiro, which nothing was tuned on, gave 99.5%.
 - **Tested on footage it never saw.** Every score comes from a race, or a
   whole broadcast, left out of training. The final race was kept untouched
   until its rules were committed.
@@ -114,14 +154,17 @@ no mark errors were found.
 
 ## Honest Limitations
 - **Timing is 77%, not 85%.** Broadcast cameras rarely hold a close-up through
-  a corner entry, so only 30 boundaries could be scored in the final check.
-- **About a fifth of frames are "can't judge."** The Teachable Machine helpers
-  can fill them, but they are not yet reliable on new broadcasts.
+  a corner entry, so only 30 boundaries could be scored in the final check. With
+  the rhythm step, timing was 64% (7 of 11) on Obihiro; it needs its own way of
+  being measured and is left for a later phase.
+- **A third of the race is still "unsure."** The rhythm and lap clock raised
+  the labelled share from about a fifth to about two-thirds, but they need the
+  race clock and lap splits from the broadcast graphic.
 - **Finding the right skater still needs my stretch check.** The suit-colour
   rule keeps 96% of right stretches but drops only 68% of wrong ones, and it
   fails when both skaters' suits share colours.
-- **One final race, one skater.** van der Poel appears in three races, so the
-  test set leans on him.
+- **Two final races, two skaters.** van der Poel appears in three races, so
+  the earlier tests lean on him; Obihiro adds a new skater but only one.
 - **The stroke counter is unchanged from Phase 8.** It still over-counts on
   some race stretches and finds few set-downs on 25 fps zoomed footage.
 - **Broadcast stretches are short** (median 1.6-2.0 s on the new races, against
@@ -130,9 +173,12 @@ no mark errors were found.
 ## What It Actually Means
 A pose model can now tell corners from straights on race broadcasts it has
 never seen, at 94-96% of frames, which is far beyond the 77% of Phase 5g and
-the 81.7% of Phase 6d. That was the problem behind the Phase 8 stroke rate
-errors, and it is solved well enough that corners no longer need trimming by
-hand. Timing each corner to within half a second is not there yet.
+the 81.7% of Phase 6d. Reading the whole race as a rhythm of corners and
+straights, with the skater's place in the lap, lets it label about two-thirds
+of a race at over 99%, even where the skater is off camera. That was the
+problem behind the Phase 8 stroke rate errors, and it is solved well enough
+that corners no longer need trimming by hand. Timing each corner to within
+half a second is not there yet.
 
 Removing corners did not, however, make stroke rate across a race
 measurable. Once corners were gone, what remained was the counter and the
@@ -159,8 +205,10 @@ I used Claude (an AI assistant) throughout this phase.
   stretch sheets I checked.
 - Ran the suit-colour rule test on every race I had checked by stretch (431 of
   448 correct stretches kept, 13 of 19 wrong ones dropped).
-- Made the split-graphic sheets for the five new races and drafted lap times
-  from them, which I checked lap by lap.
+- Made the split-graphic sheets for the five new races and Obihiro, and
+  drafted lap times from them, which I checked lap by lap.
+- Downloaded and cut the Obihiro race video and made the scouting sheets I used
+  to choose the pair and the skater.
 
 ## What This Sets Up Next
 - **Pacing as its own phase.** The Beijing 2022 5000 m lap times are read
