@@ -60,6 +60,7 @@
 - `tm_fold_check.py`, `tm_fold_summary.py`: 9 the whole system tested by leaving each broadcast out (pose model and Teachable Machine helpers)
 - `suit_check.py`: 9 tests the suit-colour rule (up to three colours per suit) on every race checked by stretch
 - `final_check.py`: 9 the final check on Stavanger 10,000 m, run once (refuses to run again)
+- `final_check2.py`, `final_check2_corrected.py`: 9 the second final check on Obihiro 2026 5000 m, run once; and its saved answers scored again with two flagged marks, alongside
 - `tm_fold_rescore.py`: 9 re-scores the five-broadcast test with the corrected 0.5 s timing check
 - `lap_graphics_new.py`: 9 split-graphic sheets for reading lap times of the races outside Beijing
 - `stroke_rate_phase9.py`, `stroke_rate_ab.py`: 9 stroke rate without corner strokes (part C; parts A and B)

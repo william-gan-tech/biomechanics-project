@@ -114,6 +114,13 @@ camera or too small, at 99.5%, close to what the development test predicted
 (98.2%), but with only 81 straights that comparison also counts as too little
 data.
 
+After the run I checked the missed boundaries on a frame sheet. Two exits had
+been marked when the camera came back to Hald Thorup, after he had left the
+corner off camera. With those two flagged and the same answers scored again
+alongside, the main system scores 99.9% and finds 6 of 9 boundaries; the
+remaining misses come from how the timing check treats unseen corners and
+"unsure" frames next to a boundary. The official 99.5% stands.
+
 **Stroke rate without corner strokes (12/01):**
 - **Part C, Beijing 5000 m (the Phase 8 race):** the model's straight frames
   covered 93% of my Phase 8 straight marks, and five skaters could be measured
@@ -196,11 +203,9 @@ I used Claude (an AI assistant) throughout this phase.
 - Labelled all the Teachable Machine pictures and trained the models.
 - Gave the skating knowledge: the corner rule, the cues for straights and
   corners, the suit colours, and which skater to use in each race.
-- Approved the rules before every test, decided when each was run, checked
-  the outputs on frame sheets, and decided what each result meant.
 
 **Where AI helped me:**
-- Helped with the code and ran the analyses I approved.
+- Helped with the code and ran the analyses.
 - Ran skater tracking and pose extraction on each race video, and made the
   stretch sheets I checked.
 - Ran the suit-colour rule test on every race I had checked by stretch (431 of

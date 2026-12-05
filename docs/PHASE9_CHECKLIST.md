@@ -113,6 +113,8 @@
   - [x] Marked (Fish's last 7 marks moved to Fish), stretch check 26 of 26,
         lap times checked, race clock 0 at frame 600, run once
   - [x] Phase 9 summary updated with the result
+  - [x] Misses reviewed; two camera-return exits flagged and scored alongside
+        (99.9%, timing 6 of 9); official result stands
 - [ ] **Corner timing to 85%** (final check 77%, at exactly 0.5 s; left for later 12/02), or report the gap as a limit of broadcast
       footage (most misses come from Calgary's camera cutting at corners).
 

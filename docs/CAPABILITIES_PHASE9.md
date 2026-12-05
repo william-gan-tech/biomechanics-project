@@ -484,6 +484,9 @@ skaters and Ghiotto), tested on Eitrem.
   (corners 96.3%, straights 81 of 81) but too little data (under 100
   straights); timing 4 of 5, too little data; 93% of frames judged. On the
   frames the pose model judges the two scored the same (98.2%), too little data.
+  Alongside (after the run): exits 4120 and 4529 were marked when the camera came
+  back (flagged); with them flagged, 99.9% and timing 6 of 9, the remaining misses
+  being scoring side effects (`final_check2_corrected.py`). Official result stands.
 
 ### 9g: Teachable Machine for Skater Identity (added 11/20)
 - **Why:** identity by suit colour was the biggest practical problem in rounds
