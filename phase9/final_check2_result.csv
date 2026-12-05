@@ -1,0 +1,3 @@
+system,ok_c,n_c,ok_s,n_s,corner,straight,average,average_result,b_ok,b_n,boundaries,timing_result,judged_share,labelled_share,marked_frames,same_frames_n_c,same_frames_n_s,same_frames_average,same_frames_labelled,same_frames_vs_system1,same_frames_result
+System 1: pose alone,574,596,81,81,0.9630872483221476,1.0,0.9815436241610738,too little data,4,5,0.8,too little data,0.9341238471673254,,,,,,,,
+System 2: rhythm + lap clock (main),2896,2920,2179,2184,0.9917808219178083,0.9977106227106227,0.9947457223142155,pass,7,11,0.6363636363636364,reported only,,0.6413671776828349,7958.0,596.0,81.0,0.9815436241610738,0.9675036927621861,0.0,too little data
