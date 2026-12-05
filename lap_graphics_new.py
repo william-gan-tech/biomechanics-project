@@ -13,6 +13,7 @@ Output: stroke_rate/lap_sheets/<pair>.jpg (several parts for long races)
 
 Usage:
     python -m lap_graphics_new
+    python -m lap_graphics_new --pair obihiro2026_haldthorup      (12/04: one race only)
 """
 import os
 import cv2
@@ -24,7 +25,8 @@ OUT_DIR = "stroke_rate/lap_sheets"
 STEP = 5
 STYLE = {"calgary2025_ghiotto": "world cup", "calgary5000_vanderpoel": "world cup",
          "stavanger10000_vanderpoel": "world cup", "inzell2026_eitrem": "inzell",
-         "tomaszow2026_semirunniy": "inzell"}
+         "tomaszow2026_semirunniy": "inzell",
+         "obihiro2026_haldthorup": "inzell"}      # 12/04: same cyan split rows as Inzell (checked on sample frames)
 
 
 def has_split(f, style):
@@ -38,9 +40,11 @@ def has_split(f, style):
     return cv2.inRange(roi, (85, 120, 150), (110, 255, 255)).mean() / 255 > 0.4
 
 
-def main():
+def main(only=None):
     os.makedirs(OUT_DIR, exist_ok=True)
     for pair, style in STYLE.items():
+        if only and pair != only:
+            continue
         r = OTHER_RACES[pair]
         a, b = r["window"]
         cap = cv2.VideoCapture(r["video"])
@@ -81,4 +85,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(sys.argv[sys.argv.index("--pair") + 1] if "--pair" in sys.argv else None)

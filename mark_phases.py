@@ -41,6 +41,7 @@ Restarts 5 s before the skater's last mark unless --from is given.
 """
 
 import os
+import time
 import argparse
 from collections import deque
 from datetime import datetime
@@ -69,7 +70,9 @@ OTHER_RACES = {"calgary2025_ghiotto": {"video": "data/ghiotto_10000m_calgary2025
                                              "fps": 25.0, "race": "stavanger_10000m", "scale": 1.5, "live": "calgary"},
                # 12/03: second final check, Hald Thorup (red, Denmark) vs Fish (white, Canada). The clip is pair 2 cut
                # (re-encoded, frame-exact) from data/obihiro_2026_5000m.mp4 at 9:00 to 15:45, so clip frame 0 is
-               # 9:00 there. Same World Cup race box as Inzell (found on 94.6% of sampled frames, clip 660 to the end)
+               # 9:00 there. Same World Cup race box as Inzell (found on 94.6% of sampled frames, clip 660 to the end).
+               # Race clock 0 = frame 600 from the clock graphic (10.0 first shown at 901, 1:40.0 at 3600;
+               # phase9/obihiro_clock_check.jpg), read 12/04 after marking, before any model output
                "obihiro2026_haldthorup": {"video": "data/obihiro2026_pair2_haldthorup.mp4", "window": (0, 12148),
                                           "fps": 30.0, "race": "obihiro_2026_5000m", "scale": 1.5, "live": "inzell"}}
 
@@ -186,6 +189,7 @@ def run(pair, skater, start=None, video=None):
         cap.grab(); n += 1
     buf, pos = deque(maxlen=BUFFER), -1     # pos indexes buf; buf[-1] is the newest frame read
     paused, sp, warn = True, SPEEDS.index(1.0), ""
+    due = None                              # when the next frame is due while playing
     pressed = []                            # frames marked this session, in key order, for undo
     win = "mark race phases"
 
@@ -221,7 +225,16 @@ def run(pair, skater, start=None, video=None):
         if warn:
             cv2.putText(f, warn, (20, 110), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)
         cv2.imshow(win, f)
-        k = cv2.waitKey(0 if paused else max(1, int(1000 / (fps * SPEEDS[sp])))) & 0xFF
+        # 12/04: wait only for what is left of the frame's time (the drawing and reading time used to come on top
+        # of a full frame wait, and Windows rounds short waits up, so 30 fps played at about 0.6x)
+        if paused:
+            k = cv2.waitKey(0) & 0xFF
+            due = None
+        else:
+            now = time.perf_counter()
+            step = 1 / (fps * SPEEDS[sp])
+            due = now + step if due is None or due < now - 0.2 else due + step
+            k = cv2.waitKey(max(1, int((due - time.perf_counter()) * 1000))) & 0xFF
         if k == ord(" "):
             paused = not paused
         elif k in (ord("+"), ord("=")):
