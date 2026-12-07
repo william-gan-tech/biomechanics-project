@@ -126,6 +126,14 @@
 - [x] **Final check on Stavanger 10,000 m** (12/01, run once): pose model
       96.2% (target met), timing 77% (not met).
 
+**Showing the work**
+- [x] **Demo video v1** (12/02): Stavanger, pose model alone.
+- [x] **Demo video v2 and 31 s loop** (12/06): Obihiro, both systems and the
+      ground truth, from the saved official output.
+- [ ] Videos on the competition laptop, played offline, USB backup.
+- [ ] Charts: accuracy and share labelled across the checks; development
+      predictions against both final checks; a diagram of the pipeline.
+
 **Using the model**
 - [x] **Stroke rate without corner strokes** (12/01): corners removed
       automatically; part C no general claim; parts A and B mostly can't be

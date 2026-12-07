@@ -1630,3 +1630,18 @@
   - **Corrected marks, scored alongside (`final_check2_corrected.py`, the saved answers scored again; reproduces the official numbers with the marks unflagged):** System 2 99.9% (corners 100%, 2,763 of 2,763; straights 99.8%) on 64.3% of 7,579 marked frames, timing 6 of 9; the three misses (3626, 4212, 5116) are all the side effects above. System 1 98.5%, still too little data. The official result stands.
 
 - **Result:** the rhythm and lap-clock steps hold on a new arena, broadcast and skater, labelling about two-thirds of the race at 99.5% (99.9% with the two camera-return marks flagged). Corner timing, including how to score it when "unsure" frames or unseen corners sit next to a boundary, stays for a later phase.
+
+## 12/06: Demo Video v2 (Second Final Check)
+
+- **Action Taken:**
+  - Wrote `demo_video_v2.py`, which draws the saved official output of the second final check (`phase9/final_check2_frames.csv`); nothing is re-run. Three bars under the video: System 1 (pose model alone, shown exactly as scored, gaps not bridged), System 2 (rhythm and lap clock, grey = unsure) and the ground truth (hand marks). The box on Hald Thorup takes System 2's colour.
+  - Stretches chosen from a sheet of the race (`phase9/demo_v2_segments.jpg`) before checking whether the model was right there: five 8 s windows around entries and exits where the pose model answers most, one where he is too small for the pose model and one where the camera is on Fish (System 2 still labels Hald Thorup in both). One stretch (B) is longer to show a whole corner.
+  - Title and end cards give the official result (99.5% on 64% of the race labelled; System 1 about 10%; timing 7 of 11, reported only) and the corrected 99.9% alongside.
+  - Decision (researcher): the marks are called "ground truth" in the video.
+  - `--loop`: a 31 s version (stretches B, C and G) with no cards and the title and colour key always on screen, to play on repeat at the board.
+
+- **Problems, Challenges & Decisions:**
+  - Holding every frame in memory used too much; the script now draws and writes frames as they are read, in race order.
+  - The Stavanger demo (v1) is unchanged; whether to show it as well is open.
+
+- **Result:** `reports/demo/obihiro_demo_v2_final_check2.mp4` (77 s) and `reports/demo/obihiro_demo_v2_loop.mp4` (31 s).
