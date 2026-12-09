@@ -1645,3 +1645,20 @@
   - The Stavanger demo (v1) is unchanged; whether to show it as well is open.
 
 - **Result:** `reports/demo/obihiro_demo_v2_final_check2.mp4` (77 s) and `reports/demo/obihiro_demo_v2_loop.mp4` (31 s).
+
+## 12/08: Board Charts; ACSEF 2027 Entry
+
+- **Action Taken:**
+  - Wrote `make_charts.py`, which draws the board charts from committed results only and writes each number with its source to `reports/charts/chart_numbers.csv`. Nothing is re-run. The one new count, the share of the Obihiro race the pose model alone answers (10.2%), comes from the saved output; the same count reproduces the official 64.1% of 7,958 frames for System 2.
+  - Chart A: accuracy across the project (Phase 5g 77.3%, Phase 6d 81.7%, Phase 9 tests 94.2%, Stavanger 96.2%, Obihiro 99.5%) against the 85% target, development tests and final checks in different colours.
+  - Chart B: what the development tests predicted against what each final check found (Stavanger 94.2% and 96.2%; Obihiro 99.3% and 99.5%, share labelled 71% and 64%).
+  - Chart C: accuracy against share of the race labelled, pose model alone against rhythm and lap clock, development and Obihiro.
+  - Chart D: the pipeline, with the ground truth by hand underneath.
+  - ACSEF 2027: Irvington has no feeder fair, so a late regular-entry request was sent to ACSEF. Research plan sections outlined (to be written by the researcher); the ISEF 2027 forms identified (1, 1A, 1B, 2A). Fair dates: setup 03/12/27, judging 03/13/27, Chabot College. Steps saved in `docs/ACSEF_2027_TODO.md`.
+
+- **Problems, Challenges & Decisions:**
+  - Chart A compares Phases 5g and 6d, scored per segment, with Phase 9, scored per frame; a footnote says so. The Obihiro bar is System 2's accuracy on the 64% of the race it labels; a footnote says so and chart C shows the trade-off. Corner timing (77%; 7 of 11) is given under chart A as not met.
+  - Decision (researcher): charts approved as drawn.
+  - The ISEF forms are meant to be signed before research starts; this project's research is done, so how to date them is a question for ACSEF.
+
+- **Result:** four board images in `reports/charts/`; ACSEF entry depends on the reply to the late-entry request and on zFairs opening 12/15.
