@@ -131,8 +131,10 @@
 - [x] **Demo video v2 and 31 s loop** (12/06): Obihiro, both systems and the
       ground truth, from the saved official output.
 - [ ] Videos on the competition laptop, played offline, USB backup.
-- [ ] Charts: accuracy and share labelled across the checks; development
-      predictions against both final checks; a diagram of the pipeline.
+- [x] Charts and pipeline diagram (12/08, `make_charts.py`, `reports/charts/`):
+      accuracy across the project, development predictions against both final
+      checks, accuracy against share labelled; every number listed with its
+      source in `chart_numbers.csv`.
 
 **Using the model**
 - [x] **Stroke rate without corner strokes** (12/01): corners removed
