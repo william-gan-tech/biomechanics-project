@@ -1,4 +1,4 @@
-# ACSEF 2027: Steps to Be Eligible
+# ACSEF 2027 Checklist
 
 > Made 12/08. Tick items off as they are done.
 > Fair: display setup Friday 03/12/27, 3:00-8:00 PM; judging Saturday 03/13/27
@@ -7,51 +7,90 @@
 
 ## Status
 - Irvington has no feeder fair, so the 11/30 Interest Form deadline was missed.
-- A late regular-type (solo) entry request was emailed to ACSEF (12/08). **No reply yet.**
-- zFairs (online registration) opens **12/15**.
+- Late regular-type (solo) entry request emailed to ACSEF and forwarded to the
+  Fair Director (12/08). **No reply yet.**
+- **ACSEF reply (12/08):** the fair is full. The request is labelled "Late entry
+  potential" and kept in a waiting list in the order received. When accepted
+  projects drop out, ACSEF contacts the waiting list in order with a link to the
+  interest form: first around 12/14-12/15 (Early projects that missed 12/11),
+  then a few days after 01/11/27 (Regular projects that missed their deadline).
+  Regular projects need no SRC pre-approval before data collection; ACSEF reads
+  the research plan for safety before sending the application paperwork.
+- If offered a spot: reply yes quickly, submit the interest form, then the
+  application forms (Regular deadline 01/11/27). zFairs registration runs
+  12/15 to 02/08/27.
+- Adult sponsor: a parent (chosen 12/08). ISEF allows a parent with a solid
+  science background who stays in close contact with the project; check that
+  ACSEF accepts a parent sponsor.
 
-## Tomorrow (12/09)
-- [ ] **Find an adult sponsor:** a science or computer science teacher at
-      Irvington. Ask in person and explain that it's a computer-only project using
-      public race broadcasts, already done, and entering ACSEF late. The sponsor fills in
-      Form 1 and signs.
-- [ ] **Read the Participation Procedures document** (acsef.org/participate,
-      "Participation Procedures & Link to Interest Form 2027"):
-  - [ ] Is there a research plan template link? If yes: sign in to Google,
-        File > Make a copy.
-  - [ ] Which forms does zFairs ask for, and in what order?
-  - [ ] Any rules for late or non-feeder-school entries?
-- [ ] **Download the ISEF 2027 forms** (societyforscience.org/isef/forms):
-  - [ ] Form 1: Checklist for Adult Sponsor (sponsor fills in)
-  - [ ] Form 1A: Student Checklist/Research Plan (includes the research plan
-        instructions: the section list)
-  - [ ] Form 1B: Approval Form (signed by student and parent)
-  - [ ] Form 2A: Student Support Disclosure Form (new for 2027; likely where
-        help received, including AI tools, is disclosed; read what it asks)
-  - [ ] Example Abstract with ISEF Categories (pick a category; likely Systems
-        Software or Computational Biology, or similar; check the list)
-- [ ] **Start the research plan** in a Google Doc, written entirely by
-      the researcher (no AI drafting or polishing). Sections: Rationale; Engineering
-      Goal and Expected Outcomes; Procedures; Risk and Safety; Data Analysis;
-      Bibliography (5 or more, APA 7). Section notes are in the 12/08 session;
-      facts can be checked against `docs/PHASE9_SUMMARY.md`.
+## Important: the research is already done
+ISEF forms are meant to be signed before research starts, with each signature
+dated **the day it is actually signed**. Do not backdate any form (for example,
+Form 1 "dated before data collection or model training begins"). Date every
+signature with the real date, and ask ACSEF how they want a completed project
+handled (see 1. below). The journal and hours log already record when each part
+of the research was done.
 
-## Before 12/15 (or when ACSEF replies)
-- [ ] If no reply by 12/12: send one short follow-up email to ACSEF. Ask
-      as well how to handle the forms, since the research is already done (ISEF says forms
-      are signed before research starts, with signatures dated when given).
-- [ ] Ask whether ACSEF has rules on showing TV broadcast footage at the
-      board; add a source credit to the demo videos and board either way.
+## 1. Pre-approval packet (do first)
+- [x] Forward the late-entry email to the Fair Director, including grade,
+      school, and that the project uses public data only (12/08)
+- [ ] Read the Participation Procedures document (acsef.org/participate):
+      research plan template link (if any: File > Make a copy), forms required,
+      rules for late entries and parent sponsors
+- [ ] Download the ISEF 2027 forms (societyforscience.org/isef/forms): 1, 1A,
+      1B, 2A, and the Example Abstract with ISEF Categories
+- [ ] Form 1 (Checklist for Adult Sponsor): parent fills in and signs, dated
+      the day it is signed
+- [ ] Form 1A (Student Checklist): fill in; leave the start date blank until
+      ACSEF confirms how to handle it
+- [ ] Research plan, written entirely by the researcher (no AI drafting or
+      polishing), exported as a PDF. Sections from the ISEF 2027 Form 1A
+      instructions: Rationale; Research Question/Engineering Goal and Expected
+      Outcomes; List of Materials; Procedures/Methodology (what the researcher
+      did and what any adult did); Risk and Safety; Data Analysis;
+      Acknowledgements (everyone who helped, and AI use explained or a prompt
+      log); Bibliography (5 or more, APA 7, each source checked by hand; ISEF
+      warns against AI-made citations). Changes made during the research go in
+      an addendum. Facts can be checked against
+      `docs/PHASE9_SUMMARY.md`
+- [ ] Form 1B (Approval Form): Part 1 signed by student and parent; leave
+      Parts 2 and 3 blank for the SRC
+- [ ] Form 2A (Student Support Disclosure Form, required for all 2027
+      projects): disclose help received, including AI tools (the Phase 9
+      summary has a "how AI was used" section)
+- [ ] Send the PDF packet for SRC pre-approval, by email reply or the form link
+      ACSEF sends
+- [ ] If no reply by 12/12: one short follow-up asking (a) whether the entry is
+      accepted, (b) whether a parent can be the adult sponsor, (c) how to date
+      forms for research that is already done, (d) any rules on showing TV
+      broadcast footage at the board
+
+## 2. Registration and portal setup
+- [ ] Create a student account in zFairs under your own name, after ACSEF
+      sends the official invite link
+- [ ] Select the judging category (check the ISEF category list); complete the
+      parent media and liability waivers
+- [ ] Upload the approved Forms 1, 1A, 1B, 2A and the research plan
+- [ ] Pay the ACSEF student registration fee (the researcher or a parent pays)
+- [ ] Note every deadline zFairs shows (abstract, display upload, portal freeze)
+
+## 3. Building and testing
+- [x] Dated project logbook: `docs/JOURNAL.md` (dated entries with datasets,
+      model versions, settings, results) and `docs/HOURS.md`. Keep adding an entry
+      for each session; check whether ACSEF wants it printed or in a particular
+      format ("Notebook Requirements" on acsef.org is still TBA)
 - [ ] Check whether Form 7 (continuation projects) applies: the project has
-      run across several phases; check when this year's work started against the
-      ISEF definition.
+      run across several phases; compare when this year's work started with
+      the ISEF definition
 
-## When zFairs opens (12/15)
-- [ ] Create an account, register the project (solo, regular type), add the
-      adult sponsor.
-- [ ] Upload the research plan as a PDF (Google Docs: File > Download > PDF)
-      and the signed forms.
-- [ ] Note every deadline zFairs shows (abstract, safety review, display).
+## 4. Final fair deliverables (before judging)
+- [ ] Official abstract (250 words max), written after the final results
+- [ ] Self-nominate for sponsored and special awards in zFairs
+- [ ] Project display board, and digital PDF slides uploaded to zFairs before
+      the portal freeze deadline
+- [ ] Source credit for the broadcast footage on the board and demo videos
+- [ ] Judge question sheet and a 2-minute pitch
+- [ ] Videos on the competition laptop, played offline, USB backup
 
 ## Already ready
 - Demo videos (`reports/demo/`): v2 full (77 s), v2 loop (31 s), v1 Stavanger.
@@ -59,8 +98,13 @@
 - Phase 9 summary with results, limits and how AI was used (`docs/PHASE9_SUMMARY.md`).
 - Full record: `docs/JOURNAL.md`, `docs/HOURS.md`.
 
-## Later (after registration)
-- Judge question sheet and a 2-minute pitch.
-- Board layout (needs the board size).
-- Abstract (written after the research; ISEF word limit).
-- Videos on the competition laptop, played offline, USB backup.
+## Backup competitions (if ACSEF has no spot)
+- **Northern California JSHS** (Junior Science and Humanities Symposium),
+  regional event hosted by San Francisco State University.
+  - Student applications due **01/15/27**; regional symposium tentatively **02/26/27**.
+  - Note: the ACSEF waiting list may not be decided until after 01/11/27, close
+    to this deadline, so prepare the JSHS application in parallel rather than
+    waiting.
+  - Check the format on the official JSHS / SFSU page. JSHS is usually judged
+    on a written research paper and a talk or poster rather than a display
+    board, so check what the application needs (abstract, paper length, forms).

@@ -116,6 +116,7 @@
 - `PHASE9_STROKE_RATE_RULES.md`: the rules for stroke rate without corner strokes (parts A, B and C), fixed before computing
 - `PHASE9_SUMMARY.md`: Phase 9 summary and conclusion (first person, with how AI was used)
 - `PHASE9_FINAL_CHECK2.md`: the rules for the second final check on Obihiro 2026 5000 m (Hald Thorup), fixed before tracking or marking
+- `reports/acsef/research_plan_template.docx`: ACSEF 2027 research plan template (ISEF Form 1A sections and guidance only)
 - `ACSEF_2027_TODO.md`: steps to be eligible for ACSEF 2027 (late entry, adult sponsor, ISEF forms, research plan, zFairs)
 - `PHASE1_SUMMARY.md` through `PHASE8_SUMMARY.md`: honest narrative research conclusions per phase
 - `MILESTONES.md`: high-level milestone summary

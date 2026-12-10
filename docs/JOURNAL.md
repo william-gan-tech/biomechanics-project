@@ -1662,3 +1662,19 @@
   - The ISEF forms are meant to be signed before research starts; this project's research is done, so how to date them is a question for ACSEF.
 
 - **Result:** four board images in `reports/charts/`; ACSEF entry depends on the reply to the late-entry request and on zFairs opening 12/15.
+
+## 12/09: ACSEF Research Plan, Part a
+
+- **Action Taken:**
+  - ACSEF replied to the late-entry request: the fair is at capacity, and the request is on a waiting list in the order received. Openings are offered around 12/14-12/15 (Early projects that missed 12/11) and a few days after 01/11/27 (the Regular application deadline). Regular projects need no SRC pre-approval before data collection; the research plan is checked for safety before the application paperwork is sent. Registration runs 12/15 to 02/08/27.
+  - Read the ISEF 2027 research plan requirements (Form 1A, page 2): rationale; research question, engineering goal and expected outcomes; list of materials; procedures (separating the student's steps from any supervising adult's); risk and safety; data analysis; acknowledgements (including how AI was used); bibliography (each source checked by hand). Changes made during the research go in an addendum.
+  - Made a template with those sections and guidance only (`reports/acsef/research_plan_template.docx`); the plan itself is written by the researcher in a Google Doc.
+  - Wrote part a (rationale): the personal motivation (inline speed skating, a 2025 World Class race watched and rewatched, computer vision from VEX AI) leading to why corners and straights are labelled first.
+  - Research dates for the forms: 08/06/26 (first entry in this log) to 12/04/26 (second final check).
+  - Northern California JSHS (SFSU) noted as a backup: applications due 01/15/27, symposium tentatively 02/26/27.
+
+- **Problems, Challenges & Decisions:**
+  - The research was done before the plan was written. The plan is written as what was set out to do, with an addendum for the changes (System 2 and the second final check), the real dates, and a note that it was written afterwards from this log; no form is backdated.
+  - Decision (researcher): a parent is the adult sponsor.
+
+- **Result:** rationale drafted; the rest of the plan (the general problem paragraph, goal, methods, acknowledgements, bibliography, addendum) still to write.
