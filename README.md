@@ -42,6 +42,24 @@ This umbrella question is answered incrementally, phase by phase; see **Core Pro
 
 ---
 
+## 🧭 The Project in Nine Parts
+
+The files and the dated journal use "Phase 1" to "Phase 9". For readers outside the project (the research plan, the board, the pitch), each phase is one part, named by the question it asked. The full question is in each `docs/PHASE<N>_SUMMARY.md`.
+
+| Part | Files | Question |
+|---|---|---|
+| 1 | Phase 1 | Can joint-angle trajectories forecast fatigue before a skater slows down? |
+| 2 | Phase 2 | Can that work run automatically on a raw, unedited video? |
+| 3 | Phase 3 | Does scaling by bone length let the fatigue model work across different skaters? |
+| 4 | Phase 4 | Can start mechanics be told apart from cruising form, and can one skater be followed at a crowded start? |
+| 5 | Phase 5 | How does a skater's technique compare with an elite reference, part of the lap by part of the lap? |
+| 6 | Phase 6 | Can both skaters of a pair be tracked through a broadcast, and corners and straights found automatically? |
+| 7 | Phase 7 | Can pose estimation detect the inline double push and judge how well it is done? |
+| 8 | Phase 8 | Can stroke rate and stroke length be measured lap by lap in long-track races? |
+| 9 | Phase 9 | Can a model label every frame of an unseen race broadcast as corner or straight, accurately enough to replace hand labelling? |
+
+---
+
 ## ⚡ Core Project Status & Architecture
 
 ### Phase 1: Completed

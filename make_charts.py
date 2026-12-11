@@ -11,6 +11,7 @@ Charts (PNG, 200 dpi, for print):
   B  predicted by the development tests vs found on each final check
   C  accuracy vs share of the race labelled (pose model alone vs with rhythm and lap clock)
   D  pipeline diagram
+Labels use "Part N" (README: the project in nine parts); the sources keep the file names (Phase N).
 Usage:
     python -m make_charts
 """
@@ -56,7 +57,7 @@ def style(ax):
 
 def chart_a():
     fig, ax = plt.subplots(figsize=(12, 7))
-    names = ["Phase 5g\n(Oct)", "Phase 6d\n(Oct)", "Phase 9 tests\n(Nov)", "Final check 1\nStavanger (Dec 1)",
+    names = ["Part 5\n(Oct)", "Part 6\n(Oct)", "Part 9 tests\n(Nov)", "Final check 1\nStavanger (Dec 1)",
              "Final check 2\nObihiro (Dec 4)"]
     vals = [N["p5g"], N["p6d"], N["p9_tests"], N["stav"], N["obi"]]
     cols = [DEV, DEV, DEV, FINAL, FINAL]
@@ -76,7 +77,7 @@ def chart_a():
     ax.legend(loc="upper left", frameon=False, fontsize=12)
     ax.set_title("Telling corners from straights: accuracy across the project", fontsize=19, weight="bold",
                  loc="left", pad=16)
-    fig.text(0.01, 0.015, "Phases 5g and 6d were scored per segment; Phase 9 per frame. Obihiro: rhythm and lap clock "
+    fig.text(0.01, 0.015, "Parts 5 and 6 were scored per segment; Part 9 per frame. Obihiro: rhythm and lap clock "
              "on the 64% of the race it labels.\nCorner timing within 0.5 s: 77% (Stavanger), 7 of 11 (Obihiro); "
              "target 85% not met.", fontsize=11, color=INK2)
     fig.tight_layout(rect=(0, 0.07, 1, 1))
