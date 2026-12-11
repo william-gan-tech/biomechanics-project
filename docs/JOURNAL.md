@@ -1678,3 +1678,18 @@
   - Decision (researcher): a parent is the adult sponsor.
 
 - **Result:** rationale drafted; the rest of the plan (the general problem paragraph, goal, methods, acknowledgements, bibliography, addendum) still to write.
+
+## 12/10: ACSEF Research Plan, Parts a and b
+
+- **Action Taken:**
+  - Finished part a (rationale): the personal motivation, why corners and straights must be separated, why labelling by hand cannot scale, why broadcast footage is hard, and the earlier automatic attempts (77.3% and 81.7%, below the 85% target). Every number checked against the project records (marks per race, the 124 stretch checks at Stavanger, 7% against 30% of frames big enough for pose, median shot 1.6-2.0 s).
+  - Sources for the rationale, found on PubMed and read before citing: Konings et al. (2015), a review of what determines long-track performance (cited for technique and pacing as key factors); Kimura and Yokozawa (2024), corner technique of world-class skaters in a World Cup 3,000 m (cited for inward lean, centripetal acceleration and lower-leg angles, and for needing three high-speed cameras and 25 points digitized by hand). Neither is cited for a direct comparison of corners and straights, which neither abstract makes.
+  - Race sources confirmed: Stavanger 10,000 m is the ISU World Cup of November 2021 (ISU channel video, uploaded 11/20/2021); Obihiro men's 5000 m is the 2026 World Cup (ISU Day 1 broadcast).
+  - Part b research questions written: (a) whether a model trained on the hand marks can label unseen race broadcasts frame by frame well enough to replace hand labelling (at least 85% of frames; at least 85% of entries and exits within 0.5 s); (b) whether separating straights with these labels reduces the stroke-rate distortion from mixing corner and straight strokes.
+  - README: a table presenting the project as nine parts, each named by its research question, for the research plan, board and pitch; files and this journal keep "Phase". Chart A now says "Part 5", "Part 6" and "Part 9 tests".
+
+- **Problems, Challenges & Decisions:**
+  - Decision (researcher): keep "Phase" in files, scripts and the journal; present as "Part N" by question.
+  - Question (b) is kept neutral; its answer (corners removed automatically, but stroke rate across a race still not measurable reliably from broadcasts) goes in the addendum.
+
+- **Result:** part a done; part b has its questions; the engineering goal, the targets' date (11/13) and expected outcomes are still to write.
