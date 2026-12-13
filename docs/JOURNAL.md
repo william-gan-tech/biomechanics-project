@@ -1708,3 +1708,18 @@
   - The repository is public and holds some short clips from earlier phases besides the demo videos; how to handle them (remove from the repository or credit them) is open, so the risk and safety wording matches what is shared.
 
 - **Result:** parts a to c written; data analysis, acknowledgements, bibliography and the addendum still to write.
+
+## 12/12: ACSEF Research Plan, Parts c to e and Addendum
+
+- **Action Taken:**
+  - Part c, data analysis: ground truth from the label rules; frames scored outside a 0.25 s margin; main score the average of corner and straight accuracy; timing within 0.5 s; share judged; targets of 85% (set 11/13) with minimum data ("too little data" below 100 corner and 100 straight frames or 10 boundaries); development tests leaving a skater or broadcast out; final checks committed first and run once; the stroke-rate formulas and the 10% and 4-of-6 rules, with the hand-mark version reported alongside for comparison.
+  - Part d, acknowledgements: what the researcher did, AI use listed by tool and task (Claude: code and analysis runs, tracking and pose runs, sheets, lap-time drafts, the Obihiro download, charts and demo videos, help with the research plan; Gemini: setup, Part 3 scripts, the first dual-tracking code, formatting of the logs), and the adult sponsor's role.
+  - Part e, bibliography: Kimura and Yokozawa (2024) and Konings et al. (2015) in APA 7, made from the PubMed and publisher citations and checked against the Crossref records. Three or more sources still to find (tool papers and a review of pose estimation in sport).
+  - Addendum: the change of direction (Part 8's hidden corner strokes, hand separation not scaling, 77.3% and 81.7% below target), System 2 built on System 1's answers, the second final check (rules committed 12/03, run once 12/04), and the stroke-rate limitation (footage and stroke counter, not corner detection; hand marks gave nearly the same answers).
+  - Stopped sharing six early-phase broadcast clips in the public repository (Phase 1-2 clips and a test upload); they stay on the local computer and are listed in `.gitignore`. Only the demo videos, which credit their source, remain.
+
+- **Problems, Challenges & Decisions:**
+  - The plan's claim about corner mechanics is cited to Kimura and Yokozawa (2024) only for what the paper studied (corner technique), since neither source compares corners and straights directly.
+  - Decision (researcher): AI help with the research plan (template, outlines, candidate sources, fact checks) is disclosed in part d.
+
+- **Result:** research plan written except for the remaining bibliography sources; whole-document check (leftover template text, colour, Part naming) and the adult sponsor's review still to do.
