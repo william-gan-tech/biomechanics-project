@@ -88,7 +88,7 @@ of the research was done.
 - [ ] Self-nominate for sponsored and special awards in zFairs
 - [ ] Project display board, and digital PDF slides uploaded to zFairs before
       the portal freeze deadline
-- [ ] Source credit for the broadcast footage on the board and demo videos
+- [ ] Source credit for the broadcast footage on the board (demo videos done 12/11)
 - [ ] Judge question sheet and a 2-minute pitch
 - [ ] Videos on the competition laptop, played offline, USB backup
 

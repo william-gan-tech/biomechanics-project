@@ -1693,3 +1693,18 @@
   - Question (b) is kept neutral; its answer (corners removed automatically, but stroke rate across a race still not measurable reliably from broadcasts) goes in the addendum.
 
 - **Result:** part a done; part b has its questions; the engineering goal, the targets' date (11/13) and expected outcomes are still to write.
+
+## 12/11: ACSEF Research Plan, Part c
+
+- **Action Taken:**
+  - Wrote part c of the research plan: list of materials (software, the marking player and frame sheets, and the seven race broadcasts with the skaters used in each), procedures in nine steps (System 1; System 2 is left for the addendum), and risk and safety.
+  - Race sources checked against their videos: van der Poel's Calgary 5000 m is the ISU World Cup of December 2021 (uploaded 12/10/2021); Ghiotto's Calgary 10,000 m is from January 2025; Tomaszow 2026 and Inzell 2026 (Eitrem, World Cup, 01/24/2026) confirmed; the Beijing 2022 5000 m is the full replay on the Olympic Games channel, not the ISU channel.
+  - Skaters listed from the marks and data files (for example Sigurd Holbo Dyrset at Tomaszow; Kramer, Rijhnen and Roest in the stroke-rate part).
+  - Procedures corrected against the records: the features (foot position compared with the hips, gap between the feet, whether the feet cross, hip movement), "can't judge" below 0.3 foot visibility kept apart from frames where the skater is not found, lap times used for stroke rate per lap, and the stroke-rate step re-answering the three Phase 8 questions.
+  - Division of responsibilities written to match the "How I Used AI" section of the Phase 9 summary; AI help points to the acknowledgements (section d).
+  - Added a source credit line to the three demo videos and re-rendered them.
+
+- **Problems, Challenges & Decisions:**
+  - The repository is public and holds some short clips from earlier phases besides the demo videos; how to handle them (remove from the repository or credit them) is open, so the risk and safety wording matches what is shared.
+
+- **Result:** parts a to c written; data analysis, acknowledgements, bibliography and the addendum still to write.

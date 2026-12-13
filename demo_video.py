@@ -59,6 +59,17 @@ def text(img, s, xy, scale, colour, thick=2):
     cv2.putText(img, s, xy, cv2.FONT_HERSHEY_SIMPLEX, scale, colour, thick, cv2.LINE_AA)
 
 
+CREDIT = "Footage: ISU World Cup, Stavanger 2021 (Skating ISU, YouTube)"
+
+
+def credit(img):
+    """Source credit, bottom left of the video area, on every frame and card (12/11)."""
+    (tw, th), _ = cv2.getTextSize(CREDIT, cv2.FONT_HERSHEY_SIMPLEX, 0.45, 1)
+    cv2.rectangle(img, (8, H - 21), (20 + tw, H - 2), (0, 0, 0), -1)
+    cv2.putText(img, CREDIT, (14, H - 7), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (220, 220, 220), 1, cv2.LINE_AA)
+    return img
+
+
 def card(lines, n):
     img = np.full((H + PANEL, W, 3), 25, np.uint8)
     y = 250
@@ -66,7 +77,7 @@ def card(lines, n):
         (tw, _), _ = cv2.getTextSize(s, cv2.FONT_HERSHEY_SIMPLEX, sc, 2)
         cv2.putText(img, s, ((W - tw) // 2, y), cv2.FONT_HERSHEY_SIMPLEX, sc, (255, 255, 255), 2, cv2.LINE_AA)
         y += int(70 * sc)
-    return [img] * n
+    return [credit(img)] * n
 
 
 def main():
@@ -130,7 +141,7 @@ def main():
         text(img, "my marks", (30, yt + 40), 0.6, (255, 255, 255), 1)
         cv2.putText(img, "this part of the race, start to end", (x0, yt + 72), cv2.FONT_HERSHEY_SIMPLEX, 0.5,
                     (200, 200, 200), 1, cv2.LINE_AA)
-        vw.write(img)
+        vw.write(credit(img))
     cap.release()
     for im in card([("Final check, run once (12/01)", 1.2),
                     ("Frames correct: 96.2%  (corners 98.2%, straights 94.2%)  target 85%: met", 0.8),
