@@ -53,9 +53,9 @@ of the research was done.
       warns against AI-made citations). Changes made during the research go in
       an addendum. Facts can be checked against
       `docs/PHASE9_SUMMARY.md`
-      **Progress (12/12):** all sections and the addendum written; bibliography
-      has 2 of 5+ (Kimura and Yokozawa 2024; Konings et al. 2015). Still to do:
-      3+ more sources, a whole-document check, the adult sponsor reads it.
+      **Progress (12/13):** complete, with 7 sources in APA 7, each cited in the
+      text and checked against its publisher record. Still to do: the adult
+      sponsor reads it, then export the final PDF.
 - [ ] Form 1B (Approval Form): Part 1 signed by student and parent; leave
       Parts 2 and 3 blank for the SRC
 - [ ] Form 2A (Student Support Disclosure Form, required for all 2027

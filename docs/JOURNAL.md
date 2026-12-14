@@ -1723,3 +1723,15 @@
   - Decision (researcher): AI help with the research plan (template, outlines, candidate sources, fact checks) is disclosed in part d.
 
 - **Result:** research plan written except for the remaining bibliography sources; whole-document check (leftover template text, colour, Part naming) and the adult sponsor's review still to do.
+
+## 12/13: ACSEF Research Plan, Bibliography and Final Check
+
+- **Action Taken:**
+  - Bibliography completed with seven sources in APA 7: Bazarevsky et al. (2020, BlazePose, the pose model in MediaPipe), Colyer et al. (2018, review of markerless motion analysis in sport), Jocher and Qiu (2024, Ultralytics YOLO11), Kimura and Yokozawa (2024), Konings et al. (2015), Pedregosa et al. (2011, scikit-learn) and Zhang et al. (2022, ByteTrack). Each entry was built from the publisher's or the authors' own citation and checked against the publisher, arXiv, JMLR or Ultralytics record.
+  - In-text citations added where each source supports the sentence: the tools in the list of materials and procedures steps 2, 3 and 5; Colyer et al. in the rationale for the difficulty of markerless analysis on real-world video. Citations that stretched a source (for example citing Konings for the Part 8 stroke-rate questions) were left out.
+  - Whole plan checked from the exported PDF and Word copies: a duplicated citation and stray text removed, list indentation, bold and paragraph indents fixed, and a hanging indent from the margin for the bibliography. Older downloaded copies removed so only the final version remains.
+
+- **Problems, Challenges & Decisions:**
+  - Sections had gone missing from the Google Doc twice; a Word copy is now downloaded after each session as a backup.
+
+- **Result:** research plan complete. Still to do before submitting: one empty numbered item after procedures step 9, the adult sponsor reads the plan, and the PDF is exported from the final version.
