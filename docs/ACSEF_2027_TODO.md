@@ -43,7 +43,7 @@ of the research was done.
       the day it is signed
 - [ ] Form 1A (Student Checklist): fill in; leave the start date blank until
       ACSEF confirms how to handle it
-- [ ] Research plan, written entirely by the researcher (no AI drafting or
+- [x] Research plan, written entirely by the researcher (no AI drafting or
       polishing), exported as a PDF. Sections from the ISEF 2027 Form 1A
       instructions: Rationale; Research Question/Engineering Goal and Expected
       Outcomes; List of Materials; Procedures/Methodology (what the researcher
@@ -53,9 +53,9 @@ of the research was done.
       warns against AI-made citations). Changes made during the research go in
       an addendum. Facts can be checked against
       `docs/PHASE9_SUMMARY.md`
-      **Progress (12/13):** complete, with 7 sources in APA 7, each cited in the
-      text and checked against its publisher record. Still to do: the adult
-      sponsor reads it, then export the final PDF.
+      **Progress (12/14):** complete and final, with 7 sources in APA 7, each
+      cited in the text and checked against its publisher record; read by the
+      adult sponsor; final PDF exported.
 - [ ] Form 1B (Approval Form): Part 1 signed by student and parent; leave
       Parts 2 and 3 blank for the SRC
 - [ ] Form 2A (Student Support Disclosure Form, required for all 2027
@@ -92,7 +92,8 @@ of the research was done.
 - [ ] Project display board, and digital PDF slides uploaded to zFairs before
       the portal freeze deadline
 - [ ] Source credit for the broadcast footage on the board (demo videos done 12/11)
-- [ ] Judge question sheet and a 2-minute pitch
+- [ ] Judge question sheet and a 2-minute pitch (study guide started 12/14:
+      `reports/study/study_guide.html`)
 - [ ] Videos on the competition laptop, played offline, USB backup
 
 ## Already ready

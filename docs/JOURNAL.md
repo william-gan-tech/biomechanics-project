@@ -1735,3 +1735,16 @@
   - Sections had gone missing from the Google Doc twice; a Word copy is now downloaded after each session as a backup.
 
 - **Result:** research plan complete. Still to do before submitting: one empty numbered item after procedures step 9, the adult sponsor reads the plan, and the PDF is exported from the final version.
+
+## 12/14: ACSEF Judging Preparation
+
+- **Action Taken:**
+  - Final research plan copies checked: the empty numbered item after procedures step 9 removed and the rationale paragraph indents made consistent. The adult sponsor has read the plan.
+  - Study guide made for judge questions (`reports/study/study_guide.html`): 11 units with notes, flashcards and a quiz (105 questions): AI basics, how models learn, data and fair testing, computer vision, the seven sources, Parts 1 to 9, testing and results, System 2 and stroke rate, limitations and ethics, key numbers, and open judge-practice questions.
+  - Facts checked against the project records (Phase 9 summary, final checks, stroke-rate rules, README) and the sources' own abstracts.
+
+- **Problems, Challenges & Decisions:**
+  - Two wording points to state carefully if asked: Kimura and Yokozawa digitised 25 points (21 body points and 4 blade edges), and the Colyer "viewpoint" challenge appears as camera positions missing from a system's training data.
+  - No reply from ACSEF yet about the waiting list; a follow-up is planned for 12/16.
+
+- **Result:** plan final; judge preparation started.
