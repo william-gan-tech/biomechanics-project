@@ -1748,3 +1748,16 @@
   - No reply from ACSEF yet about the waiting list; a follow-up is planned for 12/16.
 
 - **Result:** plan final; judge preparation started.
+
+## 12/15: ACSEF Judging Preparation (Testing Concepts)
+
+- **Action Taken:**
+  - Studied with the study guide and practised explaining how the project was tested, in plain words, for judge questions.
+  - Cross-validation: training on part of the data and testing on the part held out, repeated so every part is tested once. Leave-one-group-out is one type (alongside k-fold and leave-one-out): each group (a broadcast or a skater) is held out in turn, so the model is never tested on footage it trained on. This is how the project measured generalisation (leave-one-broadcast-out 94.2%, leave-one-skater-out 95.7%).
+  - Generalisation is the goal (working on new races); distribution shift is the threat (new camera angles, lighting, frame rates or skaters); the final checks on Stavanger and Obihiro were the test of both.
+  - Confusion matrix worked through on the Stavanger final check: really corner 2062 called corner and 37 called straight; really straight 49 called corner and 794 called straight; 86 wrong of 2942, matching the count recorded on 12/01. Corner recall 98.2%, straight recall 94.2%, balanced accuracy 96.2% (plain accuracy 97.1%, higher because corners outnumber straights), precision for straight 95.5%.
+
+- **Problems, Challenges & Decisions:**
+  - The larger error is straights called corners (49), which matches the head-on close-ups with the legs hidden seen on the frame sheets. This is the clearest answer if a judge asks where the model is weakest.
+
+- **Result:** testing concepts ready to explain with the project's own numbers.
