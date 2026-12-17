@@ -1761,3 +1761,20 @@
   - The larger error is straights called corners (49), which matches the head-on close-ups with the legs hidden seen on the frame sheets. This is the clearest answer if a judge asks where the model is weakest.
 
 - **Result:** testing concepts ready to explain with the project's own numbers.
+
+## 12/16: ACSEF Judging Preparation (Kimura Findings and System 2)
+
+- **Action Taken:**
+  - Kimura and Yokozawa (2024) studied in detail: 14 elite women in a World Cup 3,000 m, three synchronised high-speed cameras on the first inner curve, 25 points (21 body points and 4 blade edges) at 50 Hz. Centripetal acceleration affected corner time at all three race stages and dropped as the race went on; inward lean correlated strongly with it (r about 0.67 to 0.89), which shows the two go together but not that one causes the other.
+  - What the source supports: corners have their own mechanics, and studying them took a lab-style setup. What it does not support: any comparison of corners and straights, since straights were not measured. The project labels corner and straight frames but does not measure lean or centripetal acceleration; measuring lean from broadcast pose would be an untested next step.
+  - System 2 worked through from the code (`phase_rhythm.py`, `phase_clock.py`, `final_check2.py`):
+    - System 1's chance of straight on each judged frame is turned into log-odds and weighted by 0.1, since neighbouring frames share most of their 1 s window; frames System 1 does not judge give no evidence.
+    - The rhythm model has two phases that alternate, each lasting at least 3 s and then ending with a fixed chance per frame (mean extra 4.5 s). Read forward and backward over the whole race, it gives each frame a chance of corner or straight from the evidence before and after it, so frames off camera near clear evidence can be labelled.
+    - The lap clock places each frame in the lap (50 bins) from the race clock and splits; the chance of a corner at each position is learned from the marks on other broadcasts only and added with weight 0.02. Lap 1 and laps without a split at both ends give no clock evidence.
+    - A frame is labelled only when the chance is at least 95%; otherwise it stays "unsure".
+  - Result and limits reviewed: on Obihiro, 99.5% on 64% of the race against about 10% labelled by System 1 alone, with the same 98.2% on the frames System 1 judges; timing 7 of 11; it needs the broadcast race clock and splits, cannot place a boundary that happens off camera, and assumes each phase lasts at least 3 s.
+
+- **Problems, Challenges & Decisions:**
+  - Short answer prepared for "isn't this just smoothing?": smoothing averages nearby answers, while System 2 uses the rules of the race (alternating phases of at least 3 s) and the whole race before and after each frame, which lets it label frames System 1 could not judge.
+
+- **Result:** source findings and System 2 ready to explain to judges.
