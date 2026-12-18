@@ -93,7 +93,8 @@ of the research was done.
       the portal freeze deadline
 - [ ] Source credit for the broadcast footage on the board (demo videos done 12/11)
 - [ ] Judge question sheet and a 2-minute pitch (study guide started 12/14:
-      `reports/study/study_guide.html`)
+      `reports/study/study_guide.html`; reading guide in two parts added 12/17:
+      `reports/study/study_guide_explained.html`)
 - [ ] Videos on the competition laptop, played offline, USB backup
 
 ## Already ready

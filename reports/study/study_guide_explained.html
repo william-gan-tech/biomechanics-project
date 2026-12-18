@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skating AI study guide, explained</title>
+<meta name="claude:search" content="A two-part reading guide for a science fair project that uses computer vision to tell corners from straightaways in speed skating broadcasts. Part 1 explains AI basics, with notes on how each idea appears in the project. Part 2 explains each design choice, the cited sources, and every result and number. Each section ends with self-check questions to reveal, like a textbook chapter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1620);--ink:light-dark(#0b1a2a,#e6f0f7);--mute:light-dark(#4a5b6c,#9fb3c4);--ice:light-dark(#d9eefa,#132a3c);--line:light-dark(#c9dbe8,#26425a);--card:light-dark(#f3f9fd,#102131);--red:#d7261e;--redt:light-dark(#b81e17,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,56px)}
+h2{font-size:clamp(30px,4vw,40px);margin:56px 0 14px}
+h3{font-size:24px;margin:28px 0 8px}
+p,li{max-width:72ch}
+p{margin:10px 0}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+a{color:var(--redt)}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.text{max-width:880px}
+header{background:var(--ice)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.hero p{color:var(--mute);margin-top:12px}
+.parts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:20px}
+.parts a{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.parts b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif}
+.parts span{font-size:14px;color:var(--mute)}
+svg.track{width:100%;height:auto;display:block}
+nav{border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:999px;font-size:14px;min-height:44px;display:flex;align-items:center}
+.scroll a:hover{background:var(--card)}
+.scroll .p{font-weight:700;color:var(--redt)}
+.partban{background:var(--ink);color:var(--bg);border-radius:18px;padding:28px clamp(18px,3vw,36px);margin-top:48px}
+.partban h2{margin:0 0 8px;font-size:clamp(34px,5vw,48px)}
+.partban p{margin:0;opacity:.85}
+.tie{background:var(--card);border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0;max-width:880px}
+.tie b:first-child{color:var(--redt)}
+.why{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0;max-width:880px}
+.why p{margin:6px 0}
+.why .lab{font:700 15px/1.2 Inter,sans-serif;color:var(--mute)}
+table{border-collapse:collapse;margin:14px 0;font-size:16px;max-width:880px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;background:var(--card)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cm{max-width:560px}
+.cm td,.cm th{text-align:center}
+.cm .ok{font-weight:700;font-size:20px}
+.cm .no{color:var(--redt);font-weight:600}
+.steps{display:grid;gap:10px;margin:16px 0;max-width:880px;counter-reset:s}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 20px "Barlow Condensed",sans-serif}
+.step h3{margin:6px 0 4px;font-size:22px}
+.step p{margin:6px 0}
+.bars{max-width:880px;margin:16px 0;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.bar .t{height:22px;background:var(--card);border:1px solid var(--line);border-radius:6px;position:relative;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--ink)}
+.bar .t i.f{background:var(--red)}
+.bar .t s{position:absolute;top:0;bottom:0;left:85%;border-left:2px dashed var(--redt)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--mute)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:20px 0;max-width:880px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details ol{margin-top:4px}
+details li{margin:10px 0}
+details li span{display:block;color:var(--mute);font-size:15px;margin-top:2px}
+.say{font-style:italic}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px;max-width:1000px}
+.src{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.src h3{margin:2px 0 6px;font-size:22px}
+.src p{margin:6px 0;font-size:16px}
+.src .use{color:var(--mute);font-size:15px}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:760px){.hero,.parts{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 4em}.bar .t{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>Corner or straight? The study guide, explained</h1>
+   <p>Read it like a textbook. Part 1 teaches the AI ideas a judge might ask about, with a note on where each one shows up in the project. Part 2 walks through every choice in the model, why it was made, what the sources say, and what was found, with all the numbers.</p>
+   <div class="parts">
+    <a href="#part1"><b>Part 1: AI basics</b><span>What AI is, how models learn, computer vision, sequences and fair testing</span></a>
+    <a href="#part2"><b>Part 2: My model and results</b><span>The problem, sources, each design choice, every test and number, limits</span></a>
+   </div>
+  </div>
+  <svg class="track" viewBox="0 0 520 260" role="img" aria-label="A 400 m speed skating oval with the two straights in dark ink and the two corners in red">
+   <rect x="20" y="20" width="480" height="220" rx="110" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+   <rect x="58" y="58" width="404" height="144" rx="72" fill="var(--ice)" stroke="var(--line)" stroke-width="2"/>
+   <path d="M130 39 H390" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" fill="none"/>
+   <path d="M130 221 H390" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" fill="none"/>
+   <path d="M130 39 A91 91 0 0 0 130 221" stroke="var(--red)" stroke-width="12" fill="none"/>
+   <path d="M390 39 A91 91 0 0 1 390 221" stroke="var(--red)" stroke-width="12" fill="none"/>
+   <text x="260" y="118" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="26" font-weight="700" fill="var(--ink)">Straight</text>
+   <text x="260" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="var(--mute)">push sideways, glide</text>
+   <text x="70" y="135" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="22" font-weight="700" fill="var(--red)" transform="rotate(-90 70 135)">Corner</text>
+   <text x="450" y="135" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="22" font-weight="700" fill="var(--red)" transform="rotate(90 450 135)">Corner</text>
+  </svg>
+ </div>
+</header>
+
+<nav><div class="scroll">
+ <a class="p" href="#part1">Part 1</a>
+ <a href="#what-is-ai">What AI is</a><a href="#learning">How models learn</a><a href="#trees">Decision trees</a><a href="#vision">Computer vision</a><a href="#time">Video and sequences</a><a href="#testing">Fair testing</a><a href="#genai">Generative AI</a>
+ <a class="p" href="#part2">Part 2</a>
+ <a href="#problem">The problem</a><a href="#sources">Sources</a><a href="#journey">Parts 1 to 8</a><a href="#pipeline">System 1</a><a href="#plan">Test plan</a><a href="#results">Results</a><a href="#system2">System 2</a><a href="#stroke">Stroke rate</a><a href="#limits">Limits and honesty</a><a href="#numbers">All the numbers</a>
+</div></nav>
+
+<main class="band"><div class="wrap">
+
+<!-- ========================= PART 1 ========================= -->
+<section class="partban" id="part1">
+ <h2>Part 1: Basics of AI</h2>
+ <p>General ideas first, in plain words. The red-edged boxes show where each idea appears in your project.</p>
+</section>
+
+<div class="text">
+
+<h2 id="what-is-ai">1. What AI and machine learning are</h2>
+<p><b>Artificial intelligence (AI)</b> means computers doing tasks that normally need human intelligence: recognising things in pictures, understanding language, making decisions.</p>
+<p><b>Machine learning (ML)</b> is the part of AI where the computer is not given the rules. It is given <i>examples</i> and works out the pattern itself. A person could try to write the rule "if the left foot crosses over the right, it's a corner", but real skating has too many exceptions. A machine learning model looks at thousands of labelled frames and finds the pattern on its own.</p>
+<p><b>Deep learning</b> is machine learning with <b>neural networks</b> that have many layers. It powers modern image and language AI. Not all machine learning is deep learning: decision trees, for example, are not neural networks.</p>
+
+<h3>Three ways a model can learn</h3>
+<table class="stack"><thead><tr><th>Type</th><th>What it learns from</th><th>Example</th></tr></thead><tbody>
+<tr><td><b>Supervised</b></td><td>Examples that come with the right answer (a <b>label</b>)</td><td>Pose features labelled "corner" or "straight"</td></tr>
+<tr><td><b>Unsupervised</b></td><td>Data with no labels; it finds structure on its own (groups, or a compressed summary)</td><td>Part 1's autoencoder learned to compress and rebuild pose sequences</td></tr>
+<tr><td><b>Reinforcement</b></td><td>Trial and error with rewards</td><td>Game-playing AI, robots</td></tr>
+</tbody></table>
+
+<h3>Words to know</h3>
+<ul>
+ <li><b>Classification</b> predicts a category (corner or straight). <b>Regression</b> predicts a number (a lap time).</li>
+ <li><b>Features</b> are the measurements the model looks at. <b>Label</b> is the answer it should give.</li>
+ <li><b>Model</b>: the learned function that turns features into an answer. <b>Parameters</b>: the numbers it learns during training. <b>Training</b>: the learning step. <b>Inference</b>: using the trained model on new data.</li>
+ <li><b>Hyperparameters</b>: settings a person chooses before training, which the model does not learn, such as how long a time window is.</li>
+ <li><b>Algorithm vs model</b>: an algorithm is a fixed recipe (ByteTrack's matching steps); a model has learned parameters (YOLO11, your classifier).</li>
+</ul>
+<div class="tie"><b>In your model:</b> System 1 is <b>supervised classification</b>. Features: pose measurements over 1 second. Label: corner or straight, from your hand marks. Hyperparameters you chose: the 1.0 s window, 0.8 s smoothing, the 0.3 visibility cut-off and System 2's 95% cut-off.</div>
+
+<details><summary>Check yourself (tap to open)</summary><ol>
+ <li>Is predicting a skater's next lap time classification or regression?<span>Regression: the answer is a number.</span></li>
+ <li>Why is your classifier "supervised"?<span>Every training example had a label from your hand marks.</span></li>
+ <li>Is the 1.0 s window a parameter or a hyperparameter?<span>A hyperparameter: you chose it; the model did not learn it.</span></li>
+</ol></details>
+
+<h2 id="learning">2. How models learn</h2>
+<p>Every learning method follows the same loop: <b>guess, measure how wrong, adjust, repeat.</b></p>
+<ol>
+ <li><b>Guess.</b> The model makes predictions on the training examples.</li>
+ <li><b>Measure.</b> A <b>loss function</b> turns the mistakes into one number. Big loss means very wrong.</li>
+ <li><b>Adjust.</b> The model changes its parameters to make the loss smaller.</li>
+ <li><b>Repeat</b> until the loss stops improving.</li>
+</ol>
+
+<h3>Neural networks (how YOLO11 and BlazePose learn)</h3>
+<ul>
+ <li>An <b>artificial neuron</b> multiplies each input by a <b>weight</b>, adds them with a <b>bias</b>, and passes the total through an <b>activation function</b> (ReLU keeps positives and turns negatives into 0).</li>
+ <li>Neurons are stacked in <b>layers</b>: input, hidden layers, output. "Deep" means many hidden layers.</li>
+ <li><b>Gradient descent</b> nudges every weight a small step in the direction that lowers the loss. The <b>learning rate</b> is the step size: too big overshoots, too small is slow.</li>
+ <li><b>Backpropagation</b> works out how much each weight caused the error, going backwards through the layers, so gradient descent knows which way to nudge each one.</li>
+ <li>An <b>epoch</b> is one pass through all the training data; a <b>batch</b> is the small group of examples used for each update.</li>
+</ul>
+
+<h3>Overfitting: the main danger</h3>
+<p><b>Overfitting</b> is when a model memorises its training data instead of learning the general pattern. It scores very well on data it has seen and badly on new data. <b>Underfitting</b> is the opposite: the model is too simple to learn the pattern at all.</p>
+<p>Ways to fight overfitting: more and more varied data, simpler models, <b>regularisation</b> (penalising complexity), <b>early stopping</b> (stop when the validation score stops improving), and <b>data augmentation</b> (making extra examples by flipping, shifting or adding noise).</p>
+<div class="tie"><b>In your model:</b> the big overfitting risk was a model that learned one broadcast's camera style or one skater's technique. That is why you always tested on a skater or a whole broadcast the model had never seen. In Part 1, the saved fatigue model turned out to be <b>collapsed</b> (it gave the same output for any input), a reminder to check a model's outputs, not just its score.</div>
+
+<details><summary>Check yourself</summary><ol>
+ <li>High training score, low test score: what is it?<span>Overfitting.</span></li>
+ <li>What does backpropagation do?<span>Works out how much each weight contributed to the error, so gradient descent can adjust it.</span></li>
+ <li>What happens if the learning rate is too big?<span>The updates overshoot and training can bounce around or fail to settle.</span></li>
+</ol></details>
+
+<h2 id="trees">3. Decision trees, forests and boosting (your classifier)</h2>
+<p>A <b>decision tree</b> is a flowchart of yes/no questions about the features, ending in an answer. For example: "Do the feet cross? If yes, is the left foot far outside the hips?" Trees are easy to explain, but one deep tree overfits easily.</p>
+<table class="stack"><thead><tr><th>Method</th><th>How it uses many trees</th></tr></thead><tbody>
+<tr><td><b>Random forest</b></td><td>Many trees trained independently on random parts of the data; they vote.</td></tr>
+<tr><td><b>Gradient boosting</b></td><td>Trees built <b>one after another</b>. Each new tree focuses on the mistakes the earlier trees still make. Their outputs are added up and turned into a probability.</td></tr>
+</tbody></table>
+<p>Other classic models worth knowing by name: <b>logistic regression</b> (a weighted sum turned into a probability), <b>k-nearest neighbours</b> (copy the label of the most similar training examples) and <b>support vector machines</b> (find the widest gap between the classes).</p>
+
+<h3>Probabilities, thresholds and class weights</h3>
+<ul>
+ <li>A classifier usually outputs a <b>probability</b>, such as "82% straight". A <b>threshold</b> turns it into an answer: at 0.5, anything 50% or more is called straight.</li>
+ <li><b>Class imbalance</b>: when one class is far more common, a model can score well just by always guessing it. <b>Sample weights</b> fix this by making each example of the rarer class count more in training, so both classes matter equally.</li>
+</ul>
+<div class="tie"><b>In your model:</b> scikit-learn's <b>HistGradientBoostingClassifier</b> (gradient boosting that first sorts feature values into bins, so it trains fast), with sample weights that balance corners and straights, and "straight" if the probability is at least 0.5.</div>
+
+<details><summary>Check yourself</summary><ol>
+ <li>How is boosting different from a random forest?<span>Boosting builds trees in sequence, each fixing earlier mistakes; a forest trains trees independently and they vote.</span></li>
+ <li>Why balance the class weights?<span>Corners outnumber straights in visible frames, so without weights the model could lean towards always saying corner.</span></li>
+</ol></details>
+
+<h2 id="vision">4. Computer vision: how a computer sees</h2>
+<p>To a computer, a picture is a grid of <b>pixels</b>, each with red, green and blue values from 0 to 255. Video is many pictures per second.</p>
+
+<h3>Convolutional neural networks (CNNs)</h3>
+<p>A <b>CNN</b> slides small filters across the image. Early layers find edges and simple textures; later layers combine them into shapes, then body parts and whole people. Almost every modern image model is built from this idea or a descendant of it.</p>
+
+<h3>Four vision jobs, from simplest to most detailed</h3>
+<table class="stack"><thead><tr><th>Job</th><th>Output</th><th>Tool in your project</th></tr></thead><tbody>
+<tr><td><b>Image classification</b></td><td>One label for the whole picture</td><td>Teachable Machine helpers (corner/straight, racer or not)</td></tr>
+<tr><td><b>Object detection</b></td><td>A <b>bounding box</b>, class and confidence (0 to 1) for each object</td><td>YOLO11 finds each person</td></tr>
+<tr><td><b>Tracking</b></td><td>The same ID on the same object across frames</td><td>ByteTrack</td></tr>
+<tr><td><b>Pose estimation</b></td><td>Body <b>keypoints</b> (shoulders, hips, knees, ankles, feet)</td><td>MediaPipe Pose (BlazePose)</td></tr>
+</tbody></table>
+
+<h3>Key ideas inside these tools</h3>
+<ul>
+ <li><b>YOLO</b> ("You Only Look Once") detects all objects in one pass through the network, so it is fast enough for video.</li>
+ <li><b>IoU</b> (intersection over union) measures how much two boxes overlap. <b>Non-max suppression</b> removes duplicate boxes on the same object.</li>
+ <li><b>Tracking problems</b>: <b>ID switches</b> (an ID jumps to another person) and <b>occlusion</b> (a person hidden behind someone or something).</li>
+ <li><b>2D vs 3D pose</b>: 2D gives positions in the image; true 3D needs depth or several cameras filmed together.</li>
+ <li><b>Pretrained models and transfer learning</b>: reuse a model trained on a huge dataset, and retrain only a small part on your own data (fine-tuning).</li>
+ <li><b>Marker-based vs markerless</b> motion capture: markers on the body and special lab cameras, versus measuring movement from ordinary video. Markerless works anywhere but is harder to make accurate.</li>
+</ul>
+<div class="tie"><b>In your model:</b> YOLO11n is <b>pretrained</b> on the COCO dataset, which has a "person" class, so you did not train a detector. BlazePose gives <b>33 keypoints</b> for one person, each with a <b>visibility score</b>. Teachable Machine uses <b>transfer learning</b> on your labelled pictures. Your whole project is <b>markerless</b>, on TV footage.</div>
+
+<details><summary>Check yourself</summary><ol>
+ <li>What does detection give that classification does not?<span>A box and confidence for each object, so you know where each person is.</span></li>
+ <li>Why did you need tracking before pose?<span>BlazePose follows one person, and two skaters share the ice; tracking keeps the right one.</span></li>
+ <li>What makes YOLO fast?<span>It finds every object in one pass through the network.</span></li>
+</ol></details>
+
+<h2 id="time">5. Video, time and sequences</h2>
+<ul>
+ <li><b>Frame rate (fps)</b> is frames per second. At 25 fps a frame lasts 0.04 s; at 30 fps about 0.033 s. Keeping times in <b>seconds</b>, not frames, lets one method work on both.</li>
+ <li>A <b>sliding window</b> looks at a short stretch of frames (say 1 second) around each moment, so the model sees movement, not just one still pose.</li>
+ <li><b>Smoothing</b> averages answers over nearby frames to remove one-frame flickers.</li>
+ <li><b>Sequence models</b> use the order of events. A <b>hidden Markov model (HMM)</b> assumes the world is in one of a few hidden states (here corner or straight), that each state depends on the one before, and that we only see noisy evidence of it.</li>
+ <li>The <b>forward-backward algorithm</b> reads a sequence both ways: forward (what does everything so far say?) and backward (what does everything after say?), then combines them into a probability for every moment.</li>
+ <li><b>Log-odds</b> is a way of writing a probability: log(p ÷ (1 − p)). It is 0 at 50%, positive above, negative below. Evidence written as log-odds can simply be added up.</li>
+</ul>
+<div class="tie"><b>In your model:</b> System 1 uses a <b>1.0 s sliding window</b> and <b>0.8 s smoothing</b>. Beijing footage is 30 fps and newer broadcasts are 25 fps, so times are kept in seconds and hip movement is rescaled. System 2 is a <b>hidden Markov model with a minimum duration</b>, read with <b>forward-backward</b>, and adds evidence as <b>log-odds</b>.</div>
+
+<details><summary>Check yourself</summary><ol>
+ <li>How long is one frame at 25 fps?<span>1 ÷ 25 = 0.04 s.</span></li>
+ <li>What does the backward pass add?<span>Evidence from later in the race, so a frame's label also uses what happens after it.</span></li>
+</ol></details>
+
+<h2 id="testing">6. Testing a model fairly</h2>
+<p>A score only means something if the model is tested on data it truly never saw. This is the most important section for judges.</p>
+
+<h3>Splits and leakage</h3>
+<ul>
+ <li><b>Training set</b>: what the model learns from. <b>Validation set</b>: used to choose settings. <b>Test set</b>: used once at the end.</li>
+ <li><b>Data leakage</b>: test information sneaking into training, so the score looks better than it really is. In video, neighbouring frames look almost identical, so training on some frames of a race and testing on others from the same race is leakage.</li>
+</ul>
+
+<h3>Cross-validation, generalisation and distribution shift</h3>
+<ul>
+ <li><b>Generalisation</b> is the goal: doing well on new data.</li>
+ <li><b>Distribution shift</b> is the threat: new data looks different from the training data (a new arena, camera crew, zoom, lighting, frame rate or skater).</li>
+ <li><b>Cross-validation</b> is how you measure generalisation: hold out part of the data, train on the rest, test on the held-out part, and repeat so every part is tested once. Its types:
+  <ul>
+   <li><b>k-fold</b>: split into k parts at random.</li>
+   <li><b>Leave-one-out</b>: hold out one example at a time.</li>
+   <li><b>Leave-one-group-out</b>: hold out a whole <b>group</b> at a time (one skater, or one broadcast). This is the honest choice when examples in a group are similar to each other.</li>
+  </ul></li>
+</ul>
+<div class="tie"><b>In your model:</b> leave-one-group-out cross-validation, with two kinds of group: <b>skater left out 95.7%</b> and <b>broadcast left out 94.2%</b>. Leaving out a whole broadcast was harder because it tests distribution shift (a new arena and camera crew). The final checks on Stavanger and Obihiro were the strictest test of all: races untouched until the rules were committed.</div>
+
+<h3>The confusion matrix and the scores built from it</h3>
+<p>A <b>confusion matrix</b> shows, for each true class, what the model said. It tells you <i>which</i> mistakes happen, not just how many. Here is your Stavanger final check:</p>
+<table class="cm"><thead><tr><th></th><th>Model said corner</th><th>Model said straight</th><th>Total</th></tr></thead><tbody>
+<tr><th>Really corner</th><td class="ok">2,062</td><td class="no">37</td><td>2,099</td></tr>
+<tr><th>Really straight</th><td class="no">49</td><td class="ok">794</td><td>843</td></tr>
+</tbody></table>
+<p class="small">86 wrong frames of 2,942 scored. Bold cells are correct; red cells are mistakes.</p>
+<table class="stack"><thead><tr><th>Score</th><th>Meaning</th><th>Stavanger</th></tr></thead><tbody>
+<tr><td><b>Recall</b> (per class)</td><td>Of the real ones, how many were found. Corner: 2,062 ÷ 2,099. Straight: 794 ÷ 843.</td><td class="n">98.2%, 94.2%</td></tr>
+<tr><td><b>Balanced accuracy</b></td><td>The average of the two recalls, so both classes count equally</td><td class="n"><b>96.2%</b></td></tr>
+<tr><td>Plain accuracy</td><td>All correct ÷ all frames: (2,062 + 794) ÷ 2,942</td><td class="n">97.1%</td></tr>
+<tr><td><b>Precision</b> (straight)</td><td>Of the 831 frames called straight, how many really were: 794 ÷ 831</td><td class="n">95.5%</td></tr>
+</tbody></table>
+<p>With "straight" as the positive class: <b>true positive</b> 794, <b>false negative</b> 49 (straights called corners), <b>false positive</b> 37, <b>true negative</b> 2,062. <b>F1</b> combines precision and recall into one number.</p>
+<p>Plain accuracy is higher than balanced accuracy because corners outnumber straights. That is why balanced accuracy is the fair score here. In round 1, 92% of frames were corners, so a model that always said "corner" would have scored 92% plain accuracy while knowing nothing.</p>
+
+<h3>Other ideas for honest testing</h3>
+<ul>
+ <li><b>Ground truth</b>: the reference answers the model is scored against. <b>Label noise</b>: mistakes or fuzziness in the ground truth itself.</li>
+ <li><b>Thresholds and coverage</b>: asking for more confidence before answering gives fewer answers, but more accurate ones.</li>
+ <li><b>Locking the rules first</b> (like <b>pre-registration</b> in medical studies): write down targets, rules and the test plan before seeing the results, then run once. This stops "tuning to the test".</li>
+ <li><b>Minimum sample size</b>: a score from very few examples is unreliable, so call it "too little data" instead of pass or fail.</li>
+ <li><b>Correlation is not causation</b>: two things moving together (r near 1) does not prove one causes the other.</li>
+</ul>
+
+<details><summary>Check yourself</summary><ol>
+ <li>Is leave-one-group-out a type of cross-validation?<span>Yes, alongside k-fold and leave-one-out. It holds out a whole group (a skater or a broadcast) each time.</span></li>
+ <li>Which is the bigger error at Stavanger?<span>Straights called corners (49), from head-on close-ups with the legs hidden.</span></li>
+ <li>Why is plain accuracy misleading in your data?<span>Corners dominate, so always saying "corner" would look good.</span></li>
+ <li>What is the difference between precision and recall?<span>Recall: of the real straights, how many were found. Precision: of the frames called straight, how many really were.</span></li>
+</ol></details>
+
+<h2 id="genai">7. Generative AI and how it was used</h2>
+<ul>
+ <li><b>Generative AI</b> creates new content. <b>Large language models (LLMs)</b> such as Claude and Gemini are trained on huge amounts of text to predict the next word piece (a <b>token</b>), using a design called the <b>transformer</b>.</li>
+ <li><b>Hallucination</b>: an LLM can produce something that sounds right but is false, such as a citation that does not exist.</li>
+</ul>
+<div class="tie"><b>In your project:</b> Claude wrote and ran code under your direction and made frame sheets; Gemini helped with early setup and code in Parts 1, 3 and 6. You chose the questions, the test order, the targets and rules, made every mark and stretch check, and wrote the research plan yourself. Every source was found, read and checked by you against the publisher's record, because of the hallucination risk.</div>
+
+</div>
+
+<!-- ========================= PART 2 ========================= -->
+<section class="partban" id="part2">
+ <h2>Part 2: My model, why I built it this way, and what I found</h2>
+ <p>Every design choice with its reason, the seven sources, every test and every number.</p>
+</section>
+
+<div class="text">
+
+<h2 id="problem">1. The problem and the question</h2>
+<p>Corners and straights use different technique. On straights a skater pushes sideways and glides; on corners they cross over and lean in. Any technique measure taken over a whole race mixes the two.</p>
+<p>In <b>Part 8</b> this showed up as a real problem: corner crossovers sitting inside "straight" segments distorted the stroke-rate numbers. Separating corners from straights by hand worked on a few stretches but took 42 to 99 marks per race and could not scale. Earlier automatic attempts reached only <b>77.3%</b> (Part 5) and <b>81.7%</b> (Part 6), both below the 85% target.</p>
+<h3>The two research questions</h3>
+<ol>
+ <li><b>(a)</b> Can a model trained on my hand marks label unseen race broadcasts frame by frame, corner or straight, well enough to replace hand labelling? Targets set 11/13, before any test: <b>at least 85% of frames correct</b> and <b>at least 85% of corner entries and exits within 0.5 s</b> of my mark.</li>
+ <li><b>(b)</b> Once corners are removed automatically, can stroke rate across a race be measured reliably from broadcasts?</li>
+</ol>
+<div class="tie"><b>Short answer:</b> (a) frame labelling yes (96.2% and 99.5% on unseen races); timing not yet (77%). (b) No: removing corners worked, but broadcast stretches are too short and the stroke counter over-counts.</div>
+
+<h2 id="sources">2. The seven sources and what each one supports</h2>
+<p>Cite each source only for what it actually studied. The safe claim is listed under each one.</p>
+<div class="grid2">
+ <div class="src"><h3>Kimura and Yokozawa (2024)</h3>
+  <p><b>Studied:</b> corner technique of 14 elite women in a World Cup 3,000 m. Three synchronised high-speed cameras (front, back, side) on the first inner curve; 25 points (21 body points and 4 blade edges) marked by hand at 50 Hz and turned into 3D.</p>
+  <p><b>Found:</b> centripetal acceleration (the inward acceleration that keeps a skater on the curve, a = v² ÷ r) significantly affected corner time at all three race stages and dropped as the race went on. Inward lean correlated strongly with it (r about 0.67 to 0.89). Advice: keep the lean late in the race.</p>
+  <p class="use"><b>Cited for:</b> corners have their own mechanics, and studying them took a lab-style setup. <b>Not for:</b> any comparison with straights, which it never measured. r shows the two go together, not that one causes the other.</p></div>
+ <div class="src"><h3>Konings et al. (2015)</h3>
+  <p><b>Studied:</b> a review of 49 studies on what determines long-track performance, in five factor groups: anthropometric, technical, physiological, tactical and psychological (the least studied).</p>
+  <p><b>Found:</b> a low crouch (small knee and trunk angles) is mechanically better but may increase deoxygenation of the working muscles, so skaters must pace so technique does not break down late in a race.</p>
+  <p class="use"><b>Cited for:</b> technique and pacing across a race are key to elite performance.</p></div>
+ <div class="src"><h3>Colyer et al. (2018)</h3>
+  <p><b>Studied:</b> a review of motion analysis in sport, from hand digitising to marker systems to markerless computer vision.</p>
+  <p><b>Found:</b> markerless systems promise use outside the lab, but accuracy was not yet proven. Challenges: occlusion, lighting and background (including crowds or other athletes), and camera positions not in a system's training data.</p>
+  <p class="use"><b>Cited for:</b> why real-world video is hard. The camera-position point is the reason you tested on unseen broadcasts.</p></div>
+ <div class="src"><h3>Bazarevsky et al. (2020), BlazePose</h3>
+  <p><b>Studied:</b> a lightweight CNN for real-time pose on phones: 33 keypoints for one person, over 30 fps on a Pixel 2. An arXiv preprint.</p>
+  <p class="use"><b>Cited for:</b> the pose model inside MediaPipe Pose.</p></div>
+ <div class="src"><h3>Zhang et al. (2022), ByteTrack</h3>
+  <p><b>Studied:</b> multi-object tracking that keeps almost every detection box, using low-confidence boxes to recover partly hidden people. Top results on the MOT17 benchmark at 30 fps (ECCV 2022).</p>
+  <p class="use"><b>Cited for:</b> keeping each skater's ID across frames.</p></div>
+ <div class="src"><h3>Jocher and Qiu (2024), YOLO11</h3>
+  <p><b>What it is:</b> the Ultralytics YOLO11 detector, version 11.0.0, cited as software because there is no formal paper.</p>
+  <p class="use"><b>Cited for:</b> finding people in each frame.</p></div>
+ <div class="src"><h3>Pedregosa et al. (2011), scikit-learn</h3>
+  <p><b>What it is:</b> the paper introducing scikit-learn, a Python machine learning library built for ease of use, performance and a consistent interface (JMLR).</p>
+  <p class="use"><b>Cited for:</b> the gradient boosting classifier and the evaluation.</p></div>
+</div>
+
+<h2 id="journey">3. How the project got here: Parts 1 to 8</h2>
+<table class="stack"><thead><tr><th>Part</th><th>Question</th><th>What happened</th></tr></thead><tbody>
+<tr><td>1</td><td>Can joint-angle sequences forecast fatigue before a skater slows?</td><td>Autoencoder and LSTM with a dashboard. The saved model was later found to be <b>collapsed</b> (correction found 9/28); a retrained one showed no reliable late-race signal across 9 skaters.</td></tr>
+<tr><td>2</td><td>Can it run on raw video automatically?</td><td>ONNX export ran <b>3.08x faster</b>; the INT8 version had a bug, reported as unresolved.</td></tr>
+<tr><td>3</td><td>Does bone-length scaling help across skaters?</td><td><b>Not significant</b> at 7 skaters, and it reversed when one camera-affected skater was removed.</td></tr>
+<tr><td>4</td><td>Starts and crowded tracking</td><td>Torso lean far less steady in corners; identity checked on <b>135 pack events</b>.</td></tr>
+<tr><td>5</td><td>Comparison with an elite reference</td><td>First automatic corner/straight detection: <b>77.3%</b>. An asymmetry finding did not replicate with 11 skaters.</td></tr>
+<tr><td>6</td><td>Two skaters on screen</td><td>Right identity on <b>89.9%</b> of frames (target 95%), so tracks were cut into safe "pure pieces". Corner/straight <b>81.7%</b>.</td></tr>
+<tr><td>7</td><td>Inline double push</td><td>Feet tracked on <b>98%</b> of frames; double-push detection <b>77.8%</b>.</td></tr>
+<tr><td>8</td><td>Stroke rate on ice</td><td>Counter worked on clean clips but not across whole broadcasts: corner strokes leaked into "straights". This led to Part 9.</td></tr>
+</tbody></table>
+
+<h2 id="pipeline">4. System 1, step by step, and why each choice</h2>
+<div class="steps">
+ <div class="step"><div><h3>Data: public race broadcasts</h3>
+  <p>Official ISU and Olympic Games broadcasts, downloaded with yt-dlp and trimmed to each pair's race with ffmpeg.</p>
+  <p><b>Why:</b> elite ice racing is widely broadcast, so the method can scale. No participants are recruited and no private data is used. Full videos stay local; only short credited demo clips are shared.</p></div></div>
+ <div class="step"><div><h3>Find people: YOLO11n</h3>
+  <p>The small YOLO11 model, pretrained on COCO, finds every person in each frame.</p>
+  <p><b>Why:</b> fast enough for whole races, and already trained to find people, so no detector had to be trained.</p></div></div>
+ <div class="step"><div><h3>Keep identity: ByteTrack</h3>
+  <p>Links boxes across frames so each skater keeps one ID. Only <b>the skater the camera follows</b> is used.</p>
+  <p><b>Why:</b> ByteTrack keeps low-confidence boxes, so a partly hidden skater is not lost. The suit-colour rule keeps 96% of right stretches but drops only 68% of wrong ones, so every stretch was also checked by eye.</p></div></div>
+ <div class="step"><div><h3>Body pose: MediaPipe Pose (BlazePose)</h3>
+  <p>33 keypoints for the tracked skater on frames where they are big enough. Off-screen or too-small frames are excluded.</p>
+  <p><b>Why:</b> fast on an ordinary computer, includes feet points, and gives a visibility score for each point, which the "can't judge" rule needs.</p></div></div>
+ <div class="step"><div><h3>Ground truth: my hand marks</h3>
+  <p>Every start, finish, corner entry and exit marked in a custom player (mark_phases.py). <b>Corner = first crossover to last crossover.</b> Stretches checked on frame sheets; lap times read from broadcast graphics.</p>
+  <p><b>Why:</b> one fixed, skating-based rule makes the labels consistent; this is where skating knowledge went into the model.</p></div></div>
+ <div class="step"><div><h3>Features over a 1.0 s window</h3>
+  <p>Where each foot is compared with the hips, the gap between the feet, whether the feet cross, and how the hips move.</p>
+  <p><b>Why:</b> these are what a skater looks at: crossovers and feet far to one side mean corner. One second shows movement, not just one still pose.</p></div></div>
+ <div class="step"><div><h3>Model: gradient boosting</h3>
+  <p>HistGradientBoostingClassifier, sample weights balancing corners and straights, straight if probability ≥ 0.5.</p>
+  <p><b>Why:</b> a modest table of meaningful features from a few races. Boosted trees do well on tables like this, need far less data than a deep network, train in seconds and give probabilities.</p></div></div>
+ <div class="step"><div><h3>Smoothing and "can't judge"</h3>
+  <p>Answers smoothed over 0.8 s. No answer when foot visibility is below 0.3.</p>
+  <p><b>Why:</b> removes one-frame flickers; and when the feet are hidden, any answer would be a guess. The share of frames judged is always reported.</p></div></div>
+</div>
+<div class="why"><p class="lab">Choice: Teachable Machine helpers reported, not used</p><p>Full-body, upper-body (corner/straight) and identity (racer or not) models trained on your labelled pictures. They judged every frame but lost 6 to 10 points on unfamiliar zoomed footage, so the pose model alone was chosen (11/28) and the helpers are shown alongside.</p></div>
+
+<h3>The races</h3>
+<table class="stack"><thead><tr><th>Race</th><th>Skaters used</th><th>Role</th></tr></thead><tbody>
+<tr><td>Beijing 2022 Olympics 5000 m (30 fps)</td><td>Swings, van der Poel, Bloemen, Bergsma; stroke rate also Kramer, Rijhnen, Roest</td><td>Development; Part C stroke rate</td></tr>
+<tr><td>Calgary 2025 10,000 m</td><td>Ghiotto</td><td>Development</td></tr>
+<tr><td>Inzell 2026 5000 m</td><td>Eitrem</td><td>Development</td></tr>
+<tr><td>Tomaszów 2026 5000 m</td><td>Semirunniy, Holbo Dyrset</td><td>Development</td></tr>
+<tr><td>Calgary 2021 5000 m</td><td>van der Poel</td><td>Development</td></tr>
+<tr><td>Stavanger 2021 10,000 m</td><td>van der Poel</td><td>First final check</td></tr>
+<tr><td>Obihiro 2026 5000 m</td><td>Hald Thorup</td><td>Second final check</td></tr>
+</tbody></table>
+
+<h2 id="plan">5. The test plan: rules fixed before testing</h2>
+<ul>
+ <li><b>Score:</b> balanced accuracy (from round 2 on; round 1 used plain accuracy) on frames the model judged.</li>
+ <li><b>0.25 s around each mark not scored</b>, because the exact boundary is fuzzy even for the human marker.</li>
+ <li><b>Flagged marks left out</b>; spans over 12 s left unlabelled.</li>
+ <li><b>Minimum data:</b> 100 corner and 100 straight frames, and 10 boundaries for timing; below that, "too little data".</li>
+ <li><b>Share judged</b> always reported next to the score.</li>
+ <li><b>Each test run once</b>, with rules committed in git first. final_check.py and final_check2.py refuse a second run.</li>
+</ul>
+
+<h2 id="results">6. Results</h2>
+<p>Every score below is on a skater, broadcast or race the model never trained on. The dashed line is the 85% target.</p>
+<div class="bars">
+ <div class="bar"><span>Round 1, Bloemen (plain)</span><div class="t"><i style="width:98.8%"></i><s></s></div><b>98.8%</b></div>
+ <div class="bar"><span>Round 2, Bergsma</span><div class="t"><i style="width:89.8%"></i><s></s></div><b>89.8%</b></div>
+ <div class="bar"><span>Round 3, Ghiotto</span><div class="t"><i style="width:89.3%"></i><s></s></div><b>89.3%</b></div>
+ <div class="bar"><span>Round 4, Eitrem</span><div class="t"><i style="width:96%"></i><s></s></div><b>96.0%</b></div>
+ <div class="bar"><span>Broadcast left out</span><div class="t"><i style="width:94.2%"></i><s></s></div><b>94.2%</b></div>
+ <div class="bar"><span>Skater left out</span><div class="t"><i style="width:95.7%"></i><s></s></div><b>95.7%</b></div>
+ <div class="bar"><span>Weakest: van der Poel, Calgary 5000</span><div class="t"><i style="width:82.3%"></i><s></s></div><b>82.3%</b></div>
+ <div class="bar"><span>Final check: Stavanger</span><div class="t"><i class="f" style="width:96.2%"></i><s></s></div><b>96.2%</b></div>
+ <div class="bar"><span>Final check: Obihiro (System 2)</span><div class="t"><i class="f" style="width:99.5%"></i><s></s></div><b>99.5%</b></div>
+</div>
+<p class="small">Round 1: 92% of frames were corners, which is why balanced accuracy was used from round 2. Round 2: only 16 straight frames. Round 3 timing 66.7%. Broadcast left out: corners 93.1%, straights 95.3%, 83% judged, timing 74%.</p>
+
+<h3>First final check: Stavanger 10,000 m (run once, 12/01)</h3>
+<table class="stack"><thead><tr><th>Measure</th><th>Pose model (official)</th><th>With full-body helper (alongside)</th></tr></thead><tbody>
+<tr><td>Corners</td><td>98.2% (2,062 of 2,099)</td><td>99.0%</td></tr>
+<tr><td>Straights</td><td>94.2% (794 of 843)</td><td>95.1%</td></tr>
+<tr><td>Average (target 85%)</td><td><b>96.2%, met</b></td><td>97.0%</td></tr>
+<tr><td>Timing within 0.5 s (target 85%)</td><td><b>23 of 30 (77%), not met</b></td><td>79%</td></tr>
+<tr><td>Frames judged</td><td>78%</td><td>100%</td></tr>
+</tbody></table>
+<p><b>Three kinds of mistakes:</b> head-on close-ups with the legs hidden (straights called corners); corner entries on the side camera called 0.3 to 0.5 s late (6 of the 7 missed boundaries were entries); and far wide shots. The one doubtful stretch was checked: a real model mistake, no mark errors.</p>
+<div class="why"><p class="lab">Correction, reported alongside</p><p>The timing check allowed 0.6 s at 25 fps instead of 0.5 s. At exactly 0.5 s Stavanger scores 20 of 26 (77%). The official 23 of 30 stands; accuracy did not change.</p></div>
+
+<h2 id="system2">7. System 2: the rhythm and lap clock</h2>
+<h3>Why it was needed</h3>
+<p>Stavanger's 78% "judged" counts only usable frames. Across the whole race, System 1 answered on only about a fifth of frames, because the skater is often off camera or too small. System 2 fills gaps using two facts about racing that System 1 ignores.</p>
+<h3>How it works</h3>
+<div class="steps">
+ <div class="step"><div><h3>System 1's answers become evidence</h3><p>Each judged frame's chance of straight is turned into log-odds and multiplied by <b>0.1</b>. Frames System 1 did not judge give no evidence.</p><p><b>Why 0.1:</b> neighbouring frames share most of their 1 s window, so they are not independent votes; counting each fully would make the model overconfident.</p></div></div>
+ <div class="step"><div><h3>The rhythm model</h3><p>Two states, corner and straight, that always alternate. Each lasts <b>at least 3 s</b>, then can end at any frame with a fixed small chance (mean <b>extra 4.5 s</b>), so a typical phase is about 7.5 s, matching the 6 to 9 s seen in the marked races. This is a hidden Markov model with a minimum duration.</p></div></div>
+ <div class="step"><div><h3>Read forward and backward</h3><p>The forward-backward algorithm gives each frame a chance of corner or straight from <b>the whole race</b>, before and after it. If a clear straight is followed by a 5 s camera cut and then a clear corner, frames near each side become confident and frames in the middle, where the switch could be, stay uncertain.</p></div></div>
+ <div class="step"><div><h3>The lap clock</h3><p>From the race clock and lap splits, each frame gets a position in the lap (50 bins). How often each position is a corner is learned from your marks on <b>other broadcasts only</b>, and added with a small weight of <b>0.02</b>. Lap 1 and laps without a split at both ends give no clock evidence.</p></div></div>
+ <div class="step"><div><h3>The 95% rule</h3><p>A frame is labelled only when the chance is at least <b>95%</b>; otherwise "unsure". You tried 0.8, 0.9 and 0.95 on the development skaters and chose 0.95 under your rule: fewer labels, more accurate.</p></div></div>
+</div>
+<h3>How it was tested</h3>
+<p>Settings chosen on development skaters only (estimate <b>99.3% on 71%</b> labelled, optimistic because chosen there). Then a brand-new race, <b>Obihiro 2026 5000 m</b> (new arena, broadcast and skater), rules committed 12/03, run once 12/04, with the pose model trained on all ten marked skater-races.</p>
+<table class="stack"><thead><tr><th>Obihiro</th><th>Pose model alone</th><th>With System 2 (main)</th></tr></thead><tbody>
+<tr><td>Corners</td><td>96.3% (574 of 596)</td><td>99.2% (2,896 of 2,920)</td></tr>
+<tr><td>Straights</td><td>100% (81 of 81)</td><td>99.8% (2,179 of 2,184)</td></tr>
+<tr><td>Average</td><td>98.2%, too little data (under 100 straights)</td><td><b>99.5%, met</b></td></tr>
+<tr><td>Share of the race labelled</td><td>about 10%</td><td><b>64%</b></td></tr>
+<tr><td>Timing within 0.5 s</td><td>4 of 5, too little data</td><td>7 of 11 (64%), reported only</td></tr>
+</tbody></table>
+<p>Why Obihiro was hard: the camera shared time between both skaters, so Hald Thorup was big enough for pose on only <b>7%</b> of race frames (van der Poel at Stavanger: 30%). On frames System 1 judges, both systems scored the same 98.2%, so System 2 did not make those worse; it added labels where System 1 had none.</p>
+<div class="why"><p class="lab">Correction, reported alongside</p><p>Two exits had been marked when the camera came back, after Hald Thorup had already left the corner off camera. With those two flagged: 99.9% and 6 of 9 boundaries. The official 99.5% stands.</p></div>
+<div class="tie"><b>If asked "isn't this just smoothing?":</b> smoothing only averages nearby answers. System 2 uses the rules of the race (alternating phases of at least 3 s) and the whole race before and after each frame, so it can label frames where System 1 had no answer at all.</div>
+
+<h2 id="stroke">8. Stroke rate: question (b)</h2>
+<h3>Rules fixed before computing</h3>
+<ul>
+ <li><b>Stroke rate</b> = 60 × fps ÷ the <b>median</b> gap between blade set-downs (median resists odd gaps). At least 3 set-downs per straight stretch.</li>
+ <li><b>Early vs late laps:</b> laps 2 to 5 vs 9 to 12 for 5000 m; 2 to 9 vs 17 to 24 for 10,000 m.</li>
+ <li>A skater's change counts only above <b>10%</b>; a general claim needs <b>4 of 6</b> skaters changing the same way.</li>
+</ul>
+<h3>What was found</h3>
+<table class="stack"><thead><tr><th>Part</th><th>Result</th></tr></thead><tbody>
+<tr><td>C: Beijing 5000 m</td><td>Model straights covered <b>93%</b> of the Part 8 straight marks; <b>5 of 6</b> skaters measurable (Part 8: 3). Kramer +5.4%, Roest +3.7%, Bergsma +6.8%, van der Poel 0.0%: none past 10%. Bloemen −47.7% is a counter over-count. Rijhnen can't be measured. <b>No general claim.</b></td></tr>
+<tr><td>A: six other races</td><td>Only <b>2 of 6</b> measurable (Ghiotto +11.9% on one early stretch, Semirunniy −9.1%). No general claim.</td></tr>
+<tr><td>B: van der Poel, three races</td><td>Can't be answered: no rate in Calgary 5000 m and none early in Stavanger.</td></tr>
+</tbody></table>
+<p><b>Why it still failed:</b> on the newer broadcasts, the median unbroken straight stretch is only <b>1.6 to 2.0 s</b> (Beijing: 3.3 s), and the Part 8 stroke counter over-counts. Using your hand marks instead of the model gave nearly the same answers, so <b>the limit is the footage and the counter, not corner detection.</b> Lap times remain the most reliable measure, so pacing is the next phase.</p>
+
+<h2 id="limits">9. Limits, honesty and next steps</h2>
+<h3>Limits to state plainly</h3>
+<ul>
+ <li><b>Timing</b> is 77%, below 85%: broadcasts rarely hold a close-up through a corner entry, so few boundaries can be scored. With System 2 on Obihiro, 7 of 11.</li>
+ <li><b>A third of the race is still "unsure"</b>, and System 2 needs the race clock and splits from the broadcast graphic.</li>
+ <li><b>Finding the right skater</b> still needs your stretch check; the suit-colour rule fails when both suits share colours.</li>
+ <li><b>Two final races, two skaters.</b> Van der Poel appears in three races, so earlier tests lean on him.</li>
+ <li><b>The stroke counter</b> is unchanged from Part 8.</li>
+ <li><b>2D TV footage only:</b> the project labels corners and straights; it does not measure lean or centripetal acceleration like Kimura did.</li>
+</ul>
+<h3>How honesty was built in</h3>
+<ul>
+ <li>Rules committed before every test; each test run once; scripts refuse reruns.</li>
+ <li>Shortfalls reported as shortfalls; corrections placed next to official results, never replacing them.</li>
+ <li>Checks added after seeing a result are labelled as such.</li>
+ <li>AI use disclosed by tool and task.</li>
+</ul>
+<h3>Next steps</h3>
+<p>Pacing from lap times across many races, a better stroke counter, a proper timing measure for System 2, more skaters in final tests, and later, comparing your own skating. Measuring lean from broadcast pose could link to Kimura's findings, but it is untested.</p>
+
+<h2 id="numbers">10. Every number in one place</h2>
+<table class="stack"><thead><tr><th>Number</th><th>What it means</th></tr></thead><tbody>
+<tr><td class="n">85% / 0.5 s</td><td>The two targets, set 11/13: frames correct, and entries and exits within 0.5 s</td></tr>
+<tr><td class="n">77.3% / 81.7%</td><td>Earlier corner/straight detection, Parts 5 and 6</td></tr>
+<tr><td class="n">42 to 99</td><td>Hand marks needed per race</td></tr>
+<tr><td class="n">98.8 / 89.8 / 89.3 / 96.0%</td><td>Development rounds 1 to 4: Bloemen, Bergsma, Ghiotto, Eitrem</td></tr>
+<tr><td class="n">94.2% / 95.7%</td><td>Broadcast left out (83% judged, timing 74%) / skater left out</td></tr>
+<tr><td class="n">82.3%</td><td>Weakest left-out case: van der Poel, Calgary 5000 m</td></tr>
+<tr><td class="n">96.2%</td><td>Stavanger frames correct (corners 98.2%, straights 94.2%)</td></tr>
+<tr><td class="n">2,062 / 37 / 49 / 794</td><td>Stavanger confusion matrix; 86 wrong of 2,942</td></tr>
+<tr><td class="n">23 of 30 (77%)</td><td>Stavanger timing; at exactly 0.5 s, 20 of 26</td></tr>
+<tr><td class="n">78%</td><td>Share of usable Stavanger frames judged</td></tr>
+<tr><td class="n">99.5% on 64%</td><td>Obihiro with System 2 (development estimate 99.3% on 71%); 99.9% with two exits flagged</td></tr>
+<tr><td class="n">7 of 11</td><td>Obihiro timing (6 of 9 with two exits flagged)</td></tr>
+<tr><td class="n">7% vs 30%</td><td>Share of frames big enough for pose: Hald Thorup vs van der Poel</td></tr>
+<tr><td class="n">96% / 68%</td><td>Suit-colour rule: keeps right stretches / drops wrong ones</td></tr>
+<tr><td class="n">6 to 10 points</td><td>Teachable Machine helpers' loss on unfamiliar zoomed footage</td></tr>
+<tr><td class="n">1.0 s / 0.8 s / 0.3</td><td>Feature window / smoothing / foot-visibility cut-off</td></tr>
+<tr><td class="n">3 s / 4.5 s / 0.1 / 0.02 / 95%</td><td>System 2: minimum phase / mean extra / evidence strength / clock weight / label cut-off</td></tr>
+<tr><td class="n">25 vs 30 fps</td><td>Newer broadcasts vs Beijing</td></tr>
+<tr><td class="n">93%</td><td>Model straights covering the Part 8 straight marks</td></tr>
+<tr><td class="n">5 of 6 / 2 of 6</td><td>Stroke rate measurable: Beijing / other races</td></tr>
+<tr><td class="n">10% / 4 of 6</td><td>Stroke-rate rules: real change / general claim</td></tr>
+<tr><td class="n">1.6 to 2.0 s vs 3.3 s</td><td>Median unbroken straight stretch: newer broadcasts vs Beijing</td></tr>
+<tr><td class="n">−47.7%</td><td>Bloemen: a stroke-counter over-count, not a real change</td></tr>
+<tr><td class="n">14 / 25 / 50 Hz / r 0.67 to 0.89</td><td>Kimura: skaters / points (21 body + 4 blade) / frame rate / lean correlation</td></tr>
+<tr><td class="n">49 / 5</td><td>Konings: studies reviewed / factor groups</td></tr>
+<tr><td class="n">33</td><td>BlazePose keypoints</td></tr>
+</tbody></table>
+
+<details><summary>Final self-check: say these out loud</summary><ol>
+ <li>Explain the project in 30 seconds.<span>Corners and straights need different technique, and mixing them distorted my stroke-rate numbers. I trained a model on my hand marks to label every frame of race broadcasts. On races it never saw: 96.2% (Stavanger), and 99.5% on 64% of the race with System 2 (Obihiro). Timing was 77%, short of 85%, and stroke rate still can't be measured reliably from broadcasts.</span></li>
+ <li>How do you know you didn't tune to the test?<span>Rules committed in git first, each test run once, scripts refuse reruns, corrections reported beside the official result.</span></li>
+ <li>Why is 99.5% trustworthy if only 64% was labelled?<span>The 95% rule was chosen in advance to favour accuracy; the share labelled is always reported; development predicted 99.3% before the new race gave 99.5%.</span></li>
+ <li>What did you do, and what did AI do?<span>I chose the questions, tests, targets and rules, made every mark and check, and wrote the research plan. Claude wrote and ran code under my direction; Gemini helped with early setup.</span></li>
+ <li>Why boosted trees and not a neural network?<span>A small table of meaningful features from a few races: trees need less data, train fast, give probabilities and are easier to explain.</span></li>
+</ol></details>
+
+</div>
+</div></main>
+<footer class="band"><div class="wrap">Numbers come from the project's Phase 9 summary, final-check records, stroke-rate rules, code and the sources' own abstracts. A companion to the quiz and flashcard guide.</div></footer>
+</body>
+</html>

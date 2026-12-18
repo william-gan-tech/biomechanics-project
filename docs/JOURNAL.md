@@ -1778,3 +1778,17 @@
   - Short answer prepared for "isn't this just smoothing?": smoothing averages nearby answers, while System 2 uses the rules of the race (alternating phases of at least 3 s) and the whole race before and after each frame, which lets it label frames System 1 could not judge.
 
 - **Result:** source findings and System 2 ready to explain to judges.
+
+## 12/17: ACSEF Judging Preparation (Reading Guide and Other Classifiers)
+
+- **Action Taken:**
+  - Two-part reading guide made for judge questions (`reports/study/study_guide_explained.html`), as a companion to the quiz and flashcard guide:
+    - Part 1, basics of AI: what AI and machine learning are, how models learn, decision trees and boosting, computer vision, video and sequences (sliding windows, hidden Markov models, forward-backward, log-odds), fair testing (cross-validation types, the Stavanger confusion matrix) and generative AI, each with a note on where it appears in the model.
+    - Part 2, the model: the problem and research questions, the seven sources and what each can and cannot support, Parts 1 to 8, each step of System 1 with the reason for the choice, the test rules, all results with the corrections, System 2 step by step, stroke rate, limits, and every number in one table. Each section ends with self-check questions.
+  - Other classifiers studied in plain words with everyday examples: logistic regression (points on a checklist; a straight dividing line; used where the answer must be explained, such as loans and medical risk), k-nearest neighbours (copy the most similar examples; recommendations and house prices; slow on large data), and support vector machines (the widest gap between the classes; many features and little data, such as text sorting).
+  - Why gradient boosting fits this project: whether a frame is a corner depends on combinations of pose features, the data is a small table from a few races, it trains quickly and gives a probability, which the "can't judge" rule and System 2 need. Deep learning (YOLO11, BlazePose) handles the raw images; boosted trees handle the table of features.
+
+- **Problems, Challenges & Decisions:**
+  - Only gradient boosting was tested, so the comparison with other classifiers is presented as the reasoning for the choice, not as a tested result.
+
+- **Result:** both study guides ready; the reading guide covers each design choice and number in one place.
