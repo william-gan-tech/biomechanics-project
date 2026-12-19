@@ -16,6 +16,10 @@
   then a few days after 01/11/27 (Regular projects that missed their deadline).
   Regular projects need no SRC pre-approval before data collection; ACSEF reads
   the research plan for safety before sending the application paperwork.
+- **ACSEF reply (12/18):** still processing; the length of the waiting list is
+  not known. Prepare the research plan and addenda in ACSEF's format meanwhile.
+  Follow-up questions emailed 12/18 (how to write and date a plan for finished
+  research; AI acknowledgment wording). **No reply yet.**
 - If offered a spot: reply yes quickly, submit the interest form, then the
   application forms (Regular deadline 01/11/27). zFairs registration runs
   12/15 to 02/08/27.
@@ -56,6 +60,13 @@ of the research was done.
       **Progress (12/14):** complete and final, with 7 sources in APA 7, each
       cited in the text and checked against its publisher record; read by the
       adult sponsor; final PDF exported.
+      **Update (12/18):** facts and layout corrected. Still to add for ACSEF's
+      format: material amounts and sources, program purposes and algorithm
+      sources, data types and units; date written and AI acknowledgment page
+      (after ACSEF replies)
+- [ ] ML/AI addendum (required by ACSEF): items 1, 4 and 5 done (12/18); items
+      2, 3 and 6 and the references left
+- [ ] Ask ACSEF whether the optional Engineering addendum is needed
 - [ ] Form 1B (Approval Form): Part 1 signed by student and parent; leave
       Parts 2 and 3 blank for the SRC
 - [ ] Form 2A (Student Support Disclosure Form, required for all 2027

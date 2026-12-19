@@ -1792,3 +1792,25 @@
   - Only gradient boosting was tested, so the comparison with other classifiers is presented as the reasoning for the choice, not as a tested result.
 
 - **Result:** both study guides ready; the reading guide covers each design choice and number in one place.
+
+## 12/18: ACSEF Reply, Research Plan Corrections, ML/AI Addendum Started
+
+- **Action Taken:**
+  - ACSEF replied: the entry is still being processed and the length of the waiting list is not known. The research plan and one or more addenda are to be prepared in ACSEF's own format. Follow-up email sent asking how to write and date a plan for research that is already finished, and how to word the AI acknowledgment.
+  - ACSEF's research plan instructions and the ML/AI addendum read. The ML/AI addendum is required for this project; the Engineering addendum is optional, to be asked about when ACSEF replies.
+  - Research plan corrected against the project records:
+    - Frame target: 80% for round 1 (set 11/13), raised to 85% balanced on 11/17, before round 2.
+    - Minimum data: 10 scorable entries and exits from round 1 (set 11/16); 100 corner and 100 straight frames for the two final tests only (set 11/30).
+    - Fair testing: van der Poel's Beijing 2022 and Calgary 2021 races were in training, so Stavanger was an unseen race and broadcast but not an unseen skater. Obihiro was new in all three.
+    - Both skaters kept in two pairs: Swings and van der Poel, Semirunniy and Holbo Dyrset.
+    - The 1.6-2.0 s median for uninterrupted segments described as the stroke-rate races outside Beijing (including Stavanger), against 3.3 s in Beijing; Kimura and Yokozawa's 25 points no longer called body points.
+    - Timing check explained (23 of 30 with 0.6 s allowed, 20 of 26 at 0.5 s, both 77%, target not met).
+  - Plan layout fixed (blank lines, indents, bold section headings); PDF and Word copies exported.
+  - ML/AI addendum: item 1 (rationale and models), item 4 (parameters and boundary conditions) and item 5 (validation on different data) written and checked against the records.
+  - Phase 9 summary and both study guides corrected for the target and minimum data dates and the van der Poel note.
+
+- **Problems, Challenges & Decisions:**
+  - **Correction to the 12/11 entry:** it gives the targets as 85% set on 11/13. The timing target was 85% from 11/13; the frame target was 80% on 11/13 and became 85% on 11/17. The 12/11 entry is left as written.
+  - The 1.0 s window was kept over 0.7 s because it got more frames right (96.0% against 94.7%), although its timing score was lower (79% against 82%). This trade-off is now stated in the addendum.
+
+- **Result:** research plan facts and layout corrected; addendum items 1, 4 and 5 done. Next: items 2, 3 and 6; material amounts and sources, program purposes, and data types and units in the plan; the AI use list. The plan date and AI acknowledgment wait for ACSEF's reply.
