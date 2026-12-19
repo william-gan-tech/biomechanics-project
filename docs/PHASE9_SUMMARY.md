@@ -12,11 +12,12 @@ a long track race broadcast as straightaway or corner accurately enough, on
 races it has never seen, to replace hand labelling? And once it can, does
 removing corner strokes answer the Phase 8 stroke rate questions?
 
-Targets fixed before the first test (11/13):
+Targets, each fixed before the test it was used on:
 - At least **85%** of frames correct on an unseen race (the average of the
-  corner and straight scores, from round 2 on).
+  corner and straight scores). This applies from round 2 on: the target set on
+  11/13 for round 1 was 80% of frames, raised to 85% on 11/17 before round 2.
 - At least **85%** of corner entries and exits found within **0.5 s** of my
-  mark (timing).
+  mark (timing), set on 11/13.
 
 ## What I Actually Did
 - **Marked seven races from five broadcasts by hand:** every corner entry and

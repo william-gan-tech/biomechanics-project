@@ -130,7 +130,7 @@ notes:[
 ["Gradient descent","Repeatedly nudging every weight a small step in the direction that lowers the loss. The learning rate is the step size: too big overshoots, too small is slow."],
 ["Backpropagation","The method that works out how much each weight contributed to the error, going backwards through the layers, so gradient descent knows which way to nudge."],
 ["Epoch and batch","An epoch is one pass through all the training data. A batch is the small group of examples used for each update."],
-["Overfitting","The model memorises its training data (one broadcast's look, one skater's style) and does badly on new data. Training score high, test score low.","Caught by always testing on unseen skaters and broadcasts."],
+["Overfitting","The model memorises its training data (one broadcast's look, one skater's style) and does badly on new data. Training score high, test score low.","Checked by testing on skater-races and broadcasts left out of training."],
 ["Underfitting","The model is too simple to capture the pattern; it does badly even on training data."],
 ["Regularisation and early stopping","Ways to fight overfitting: penalise overly complex models, or stop training when the validation score stops improving."],
 ["Data augmentation","Making extra training examples by changing existing ones (flipping, shifting, adding noise) so the model generalises better."],
@@ -157,7 +157,7 @@ notes:[
 ["Training, validation and test sets","Train on the training set, tune settings on the validation set, and score once on the test set the model has never seen."],
 ["Data leakage","Test information sneaking into training, so the score looks better than it is. Example: training and testing on frames from the same race, where neighbouring frames look almost identical.","Prevented by holding out whole skaters or whole broadcasts."],
 ["Cross-validation","Repeat train-then-test with a different part held out each time and average the scores. k-fold splits into k parts."],
-["Leave-one-group-out","Hold out a whole group (a skater, a broadcast) at a time. Harder and more honest than random splits.","Skater left out: 95.7%. Broadcast left out: 94.2%."],
+["Leave-one-group-out","Hold out a whole group (a skater, a broadcast) at a time. Harder and more honest than random splits.","Skater left out: 95.7%. Broadcast left out: 94.2%. Careful: each race's skater was held out separately, so van der Poel's other race could still be in training."],
 ["Generalisation and distribution shift","Generalisation is doing well on new data. Distribution shift is when new data looks different from training data (new arena, camera crew, zoom).","Why leaving out whole broadcasts mattered most."],
 ["Ground truth","The reference answers the model is scored against.","Your hand marks, with the corner rule: first crossover to last crossover."],
 ["Label noise","Mistakes or fuzziness in the ground truth itself.","Why 0.25 s around each mark is not scored, and why two Obihiro exits were flagged afterwards."],
@@ -168,7 +168,7 @@ notes:[
 ["Balanced accuracy","The average of each class's accuracy (recall), so both classes count equally.","Your primary score: average of corner and straight accuracy."],
 ["Thresholds and coverage","Raising the confidence needed to answer gives fewer but more accurate labels.","System 2 labels only at 95% or more: 64% of Obihiro labelled, at 99.5%."],
 ["Locking rules before testing","Writing down targets, rules and the test plan before seeing results, then running once. Like pre-registration in medical studies; it stops tuning to the test.","Rules committed in git first; final-check scripts refuse a second run."],
-["Minimum data rules","Small samples give unreliable scores, so a result below a minimum is called 'too little data', not pass or fail.","100 corner and 100 straight frames; 10 boundaries for timing."]
+["Minimum data rules","Small samples give unreliable scores, so a result below a minimum is called 'too little data', not pass or fail.","10 boundaries for timing (in place by round 1, 11/16); 100 corner and 100 straight frames (in the Stavanger rules, 11/30)."]
 ],
 quiz:[
 ["Why is plain accuracy misleading in your data?",["Corners dominate the visible frames","Straights dominate","Frames are blurry","Accuracy is always wrong"],0,"92% of round-1 frames were corners."],
@@ -279,7 +279,7 @@ quiz:[
 ]},
 {id:"results",name:"Testing and results",blurb:"Targets, scoring rules, every round, both final tests, and the corrections reported.",
 notes:[
-["Targets (set 11/13)","At least 85% of frames correct (balanced) and at least 85% of corner entries and exits within 0.5 s of your mark."],
+["Targets","Frames: 80% correct for round 1 (set 11/13), raised to 85% balanced on 11/17, before round 2. Timing: at least 85% of corner entries and exits within 0.5 s of your mark (set 11/13)."],
 ["Scoring rules","Balanced accuracy (average of corner and straight scores, used from round 2 on) on judged frames; 0.25 s around each mark not scored; flagged marks left out and spans over 12 s left unlabelled; minimum 100 corner and 100 straight frames, and 10 boundaries; share judged always reported."],
 ["Development rounds (each run once)","Round 1 Bloemen 98.8% (92% corners). Round 2 Bergsma 89.8% (only 16 straight frames). Round 3 Ghiotto 89.3%, timing 66.7%. Round 4 Eitrem 96.0%."],
 ["Leaving data out","Broadcast left out: 94.2% (corners 93.1%, straights 95.3%), 83% judged, timing 74%. Skater left out: 95.7%. Weakest: van der Poel, Calgary 5000 m, 82.3%."],
@@ -313,7 +313,7 @@ notes:[
 ["Stroke-rate rules (fixed first)","Only gaps inside continuous straight pieces, at least 3 set-downs per stretch. Early vs late laps: 2–5 vs 9–12 for 5000 m, 2–9 vs 17–24 for 10,000 m (leaving out the first and last lap); a real change must exceed 10%; a general trend needs 4 of 6 skaters the same way."],
 ["Beijing (Part C)","Model's straights covered 93% of your Part 8 straight marks. 5 of 6 skaters measurable (Part 8: 3). Kramer +5.4%, Roest +3.7%, Bergsma +6.8%, van der Poel 0.0%: none past 10%. Bloemen −47.7% from a counter over-count. Rijhnen can't be measured."],
 ["Other races (Part A) and van der Poel (Part B)","Other races: only 2 of 6 measurable (Ghiotto +11.9% on one early stretch, Semirunniy −9.1%). Van der Poel across three races: can't be answered."],
-["Why stroke rate still failed","Broadcast stretches are short (median 1.6–2.0 s vs 3.3 s on Beijing), especially early in races, and the Part 8 stroke counter over-counts. Using your hand marks instead of the model gave nearly the same answers, so the classifier is not the problem."],
+["Why stroke rate still failed","Broadcast stretches are short (median 1.6–2.0 s outside Beijing vs 3.3 s on Beijing), especially early in races, and the Part 8 stroke counter over-counts. Using your hand marks instead of the model gave nearly the same answers, so the classifier is not the problem."],
 ["Answer to question (b)","Removing corners worked, but stroke rate across a race still can't be measured reliably from broadcasts. Lap times remain the most reliable measure, so pacing is the next phase."]
 ],
 quiz:[
@@ -326,7 +326,7 @@ quiz:[
 ["Bloemen's −47.7% was…",["A real slowdown","A stroke-counter over-count","A labelling error by the model","From Stavanger"],1,""],
 ["How many Beijing skaters were measurable with the model's straights?",["2 of 6","3 of 6","5 of 6","6 of 6"],2,"Part 8 managed 3."],
 ["Using hand marks instead of model labels gave…",["Much better stroke rates","Nearly the same answers","No answers","Opposite answers"],1,"So the limit is the footage and counter."],
-["Median uninterrupted stretch on the newer broadcasts?",["0.5 s","1.6–2.0 s","3.3 s","10 s"],1,"Beijing: 3.3 s."]
+["Median uninterrupted stretch on the races outside Beijing?",["0.5 s","1.6–2.0 s","3.3 s","10 s"],1,"Beijing: 3.3 s."]
 ]},
 {id:"limits-and-ethics",name:"Limits, ethics, next steps",blurb:"What doesn't work yet, how fairness and honesty were built in, and how AI was used.",
 notes:[
@@ -353,7 +353,7 @@ quiz:[
 ]},
 {id:"key-numbers",name:"Key numbers",blurb:"Every number a judge could ask about. Use flashcards: say what each number means before flipping.",
 notes:[
-["85% and 0.5 s","The two targets, set 11/13 before the first test: frames correct, and corner entries and exits within 0.5 s of your mark."],
+["85% and 0.5 s","The two targets: 85% of frames correct (80% for round 1, raised on 11/17 before round 2), and 85% of corner entries and exits within 0.5 s of your mark (set 11/13)."],
 ["77.3% and 81.7%","Earlier automatic corner/straight detection in Part 5 and Part 6, both below 85%."],
 ["42 to 99 marks","Hand marks needed per race; one race also needed 124 stretch checks to confirm the right skater."],
 ["98.8%, 89.8%, 89.3%, 96.0%","Development rounds 1–4: Bloemen, Bergsma, Ghiotto, Eitrem. Round 1 was 92% corners, which is why balanced accuracy was used from round 2."],
@@ -370,7 +370,7 @@ notes:[
 ["95% and 3 s","System 2: label only when at least 95% sure; each corner or straight lasts at least 3 s."],
 ["93%","Share of your Part 8 straight marks covered by the model's straight frames (Beijing)."],
 ["5 of 6 and 2 of 6","Skaters with measurable stroke-rate change: Beijing (Part 8 managed 3), and the other races."],
-["1.6–2.0 s vs 3.3 s","Median uninterrupted stretch on the newer broadcasts vs the Beijing footage."],
+["1.6–2.0 s vs 3.3 s","Median uninterrupted stretch on the races outside Beijing vs the Beijing footage."],
 ["−47.7%","Bloemen's apparent stroke-rate change, caused by a stroke-counter over-count, not a real change."],
 ["10% and 4 of 6","Stroke-rate rules: a skater's change counts only above 10%; a general claim needs 4 of 6 skaters the same way."]
 ],
@@ -382,7 +382,7 @@ quiz:[
 ["93% is…",["Stavanger corners","Model straights covering your Part 8 straight marks","Broadcast-out judged share","Suit-colour rule"],1,""],
 ["What were the two final-test timing results?",["77% and 64%","85% and 85%","96% and 99%","23% and 7%"],0,"Stavanger 23 of 30; Obihiro 7 of 11 (reported only)."],
 ["The development estimate for System 2 was…",["94.2% on 83%","99.3% on 71%","99.5% on 64%","96.2% on 78%"],1,""],
-["1.6–2.0 s is…",["The feature window","Median uninterrupted stretch on newer broadcasts","Corner length","Timing tolerance"],1,""]
+["1.6–2.0 s is…",["The feature window","Median uninterrupted stretch outside Beijing","Corner length","Timing tolerance"],1,""]
 ]},
 {id:"judge-practice",name:"Judge practice",blurb:"Open questions judges often ask. Answer out loud in your own words first, then flip the card for the points to cover.",
 notes:[

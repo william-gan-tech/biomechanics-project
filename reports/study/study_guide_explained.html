@@ -178,7 +178,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <h3>Overfitting: the main danger</h3>
 <p><b>Overfitting</b> is when a model memorises its training data instead of learning the general pattern. It scores very well on data it has seen and badly on new data. <b>Underfitting</b> is the opposite: the model is too simple to learn the pattern at all.</p>
 <p>Ways to fight overfitting: more and more varied data, simpler models, <b>regularisation</b> (penalising complexity), <b>early stopping</b> (stop when the validation score stops improving), and <b>data augmentation</b> (making extra examples by flipping, shifting or adding noise).</p>
-<div class="tie"><b>In your model:</b> the big overfitting risk was a model that learned one broadcast's camera style or one skater's technique. That is why you always tested on a skater or a whole broadcast the model had never seen. In Part 1, the saved fatigue model turned out to be <b>collapsed</b> (it gave the same output for any input), a reminder to check a model's outputs, not just its score.</div>
+<div class="tie"><b>In your model:</b> the big overfitting risk was a model that learned one broadcast's camera style or one skater's technique. That is why you tested on skater-races and whole broadcasts left out of training. In Part 1, the saved fatigue model turned out to be <b>collapsed</b> (it gave the same output for any input), a reminder to check a model's outputs, not just its score.</div>
 
 <details><summary>Check yourself</summary><ol>
  <li>High training score, low test score: what is it?<span>Overfitting.</span></li>
@@ -329,7 +329,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <p>In <b>Part 8</b> this showed up as a real problem: corner crossovers sitting inside "straight" segments distorted the stroke-rate numbers. Separating corners from straights by hand worked on a few stretches but took 42 to 99 marks per race and could not scale. Earlier automatic attempts reached only <b>77.3%</b> (Part 5) and <b>81.7%</b> (Part 6), both below the 85% target.</p>
 <h3>The two research questions</h3>
 <ol>
- <li><b>(a)</b> Can a model trained on my hand marks label unseen race broadcasts frame by frame, corner or straight, well enough to replace hand labelling? Targets set 11/13, before any test: <b>at least 85% of frames correct</b> and <b>at least 85% of corner entries and exits within 0.5 s</b> of my mark.</li>
+ <li><b>(a)</b> Can a model trained on my hand marks label unseen race broadcasts frame by frame, corner or straight, well enough to replace hand labelling? Targets: <b>at least 85% of frames correct</b> (80% for round 1, set 11/13; raised to 85% on 11/17, before round 2) and <b>at least 85% of corner entries and exits within 0.5 s</b> of my mark (set 11/13).</li>
  <li><b>(b)</b> Once corners are removed automatically, can stroke rate across a race be measured reliably from broadcasts?</li>
 </ol>
 <div class="tie"><b>Short answer:</b> (a) frame labelling yes (96.2% and 99.5% on unseen races); timing not yet (77%). (b) No: removing corners worked, but broadcast stretches are too short and the stroke counter over-counts.</div>
@@ -420,13 +420,13 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
  <li><b>Score:</b> balanced accuracy (from round 2 on; round 1 used plain accuracy) on frames the model judged.</li>
  <li><b>0.25 s around each mark not scored</b>, because the exact boundary is fuzzy even for the human marker.</li>
  <li><b>Flagged marks left out</b>; spans over 12 s left unlabelled.</li>
- <li><b>Minimum data:</b> 100 corner and 100 straight frames, and 10 boundaries for timing; below that, "too little data".</li>
+ <li><b>Minimum data:</b> 10 boundaries for timing (in place by round 1, 11/16), and 100 corner and 100 straight frames (in the Stavanger rules, 11/30); below that, "too little data".</li>
  <li><b>Share judged</b> always reported next to the score.</li>
  <li><b>Each test run once</b>, with rules committed in git first. final_check.py and final_check2.py refuse a second run.</li>
 </ul>
 
 <h2 id="results">6. Results</h2>
-<p>Every score below is on a skater, broadcast or race the model never trained on. The dashed line is the 85% target.</p>
+<p>Every score below is on a race or skater-race left out of training. Be careful with van der Poel: his Beijing and Calgary races were in training when he was tested at Stavanger, so that race and broadcast were unseen, but the skater was not. Hald Thorup at Obihiro was a new skater. The dashed line is the 85% target used from round 2 on (round 1: 80%).</p>
 <div class="bars">
  <div class="bar"><span>Round 1, Bloemen (plain)</span><div class="t"><i style="width:98.8%"></i><s></s></div><b>98.8%</b></div>
  <div class="bar"><span>Round 2, Bergsma</span><div class="t"><i style="width:89.8%"></i><s></s></div><b>89.8%</b></div>
@@ -488,7 +488,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <tr><td>A: six other races</td><td>Only <b>2 of 6</b> measurable (Ghiotto +11.9% on one early stretch, Semirunniy −9.1%). No general claim.</td></tr>
 <tr><td>B: van der Poel, three races</td><td>Can't be answered: no rate in Calgary 5000 m and none early in Stavanger.</td></tr>
 </tbody></table>
-<p><b>Why it still failed:</b> on the newer broadcasts, the median unbroken straight stretch is only <b>1.6 to 2.0 s</b> (Beijing: 3.3 s), and the Part 8 stroke counter over-counts. Using your hand marks instead of the model gave nearly the same answers, so <b>the limit is the footage and the counter, not corner detection.</b> Lap times remain the most reliable measure, so pacing is the next phase.</p>
+<p><b>Why it still failed:</b> on the races outside Beijing, the median unbroken stretch is only <b>1.6 to 2.0 s</b> (Beijing: 3.3 s), and the Part 8 stroke counter over-counts. Using your hand marks instead of the model gave nearly the same answers, so <b>the limit is the footage and the counter, not corner detection.</b> Lap times remain the most reliable measure, so pacing is the next phase.</p>
 
 <h2 id="limits">9. Limits, honesty and next steps</h2>
 <h3>Limits to state plainly</h3>
@@ -512,7 +512,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 
 <h2 id="numbers">10. Every number in one place</h2>
 <table class="stack"><thead><tr><th>Number</th><th>What it means</th></tr></thead><tbody>
-<tr><td class="n">85% / 0.5 s</td><td>The two targets, set 11/13: frames correct, and entries and exits within 0.5 s</td></tr>
+<tr><td class="n">85% / 0.5 s</td><td>The two targets: 85% of frames correct (80% for round 1, raised on 11/17 before round 2), and 85% of entries and exits within 0.5 s (set 11/13)</td></tr>
 <tr><td class="n">77.3% / 81.7%</td><td>Earlier corner/straight detection, Parts 5 and 6</td></tr>
 <tr><td class="n">42 to 99</td><td>Hand marks needed per race</td></tr>
 <tr><td class="n">98.8 / 89.8 / 89.3 / 96.0%</td><td>Development rounds 1 to 4: Bloemen, Bergsma, Ghiotto, Eitrem</td></tr>
@@ -533,7 +533,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <tr><td class="n">93%</td><td>Model straights covering the Part 8 straight marks</td></tr>
 <tr><td class="n">5 of 6 / 2 of 6</td><td>Stroke rate measurable: Beijing / other races</td></tr>
 <tr><td class="n">10% / 4 of 6</td><td>Stroke-rate rules: real change / general claim</td></tr>
-<tr><td class="n">1.6 to 2.0 s vs 3.3 s</td><td>Median unbroken straight stretch: newer broadcasts vs Beijing</td></tr>
+<tr><td class="n">1.6 to 2.0 s vs 3.3 s</td><td>Median unbroken stretch: races outside Beijing vs Beijing</td></tr>
 <tr><td class="n">−47.7%</td><td>Bloemen: a stroke-counter over-count, not a real change</td></tr>
 <tr><td class="n">14 / 25 / 50 Hz / r 0.67 to 0.89</td><td>Kimura: skaters / points (21 body + 4 blade) / frame rate / lean correlation</td></tr>
 <tr><td class="n">49 / 5</td><td>Konings: studies reviewed / factor groups</td></tr>
