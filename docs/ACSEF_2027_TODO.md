@@ -64,8 +64,12 @@ of the research was done.
       format: material amounts and sources, program purposes and algorithm
       sources, data types and units; date written and AI acknowledgment page
       (after ACSEF replies)
-- [ ] ML/AI addendum (required by ACSEF): items 1, 4 and 5 done (12/18); items
-      2, 3 and 6 and the references left
+      **Update (12/19):** AI use list updated; materials and programs written.
+      Left: data types, units, organisation and statistics; AI acknowledgment
+      page with page numbers; "42 to 99 marks" limited to the two final checks
+- [ ] ML/AI addendum (required by ACSEF): all six items and five references
+      done (12/19). Left: the mark-count wording, the date and the AI
+      acknowledgment (after ACSEF replies)
 - [ ] Ask ACSEF whether the optional Engineering addendum is needed
 - [ ] Form 1B (Approval Form): Part 1 signed by student and parent; leave
       Parts 2 and 3 blank for the SRC

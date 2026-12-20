@@ -1814,3 +1814,22 @@
   - The 1.0 s window was kept over 0.7 s because it got more frames right (96.0% against 94.7%), although its timing score was lower (79% against 82%). This trade-off is now stated in the addendum.
 
 - **Result:** research plan facts and layout corrected; addendum items 1, 4 and 5 done. Next: items 2, 3 and 6; material amounts and sources, program purposes, and data types and units in the plan; the AI use list. The plan date and AI acknowledgment wait for ACSEF's reply.
+
+## 12/19: ML/AI Addendum Written; Research Plan Materials, Programs and AI Use List
+
+- **Action Taken:**
+  - ML/AI addendum: the last three items written and checked against the project records.
+    - Item 2 (data curation): who was kept (the skater the camera follows, with two pairs kept whole because they were marked before that rule was set on 11/29), the size rule (150 px at 720p; down to 100 px near entries and exits, for timing only), marks left out, spans over 12 s left unlabelled, and the 0.25 s margin.
+    - Item 3 (insights): mixing corners into straights distorts stroke rate; usable footage varies from race to race (7% at Obihiro, 30% at Stavanger); class imbalance hid weak straights in round 1 (98.8% overall, 88.9% on straights, 92% of test frames corners); model labels and hand marks gave nearly the same stroke rates, so the limits are the footage and the stroke counter.
+    - Item 6 (accuracy, generalisability): both final checks with the timing target missed at Stavanger, share judged, the left-out tests and the weakest case (82.3%, van der Poel in Calgary 5000 m).
+  - Addendum layout finished: one label per paragraph, answers to item 6 on their own page, five sources cited in the text and listed in APA 7.
+  - Research plan:
+    - AI use list in the acknowledgements brought up to date (wording and fact suggestions for the plan and addendum, project documentation, the marking player and System 2 code, study guides).
+    - Materials list extended with amounts, sources, SciPy, Matplotlib and the custom scripts.
+    - Programs paragraph written: ByteTrack follows set rules, YOLO11 and MediaPipe Pose came pre-trained, the classifier was trained on the project's marks, and System 2 adds a hidden Markov model and a lap-position nudge to System 1's answers.
+
+- **Problems, Challenges & Decisions:**
+  - **Mark counts:** the plan and addendum give 42 to 99 marks per race. Those are the two final check races; the Calgary 2025 10,000 m (Ghiotto) has 103. The wording is to be limited to the two final check races.
+  - Kimura and Yokozawa (2024) and Konings et al. (2015) left out of the addendum's references, since nothing there cites them; both stay in the research plan.
+
+- **Result:** addendum complete apart from the mark-count wording, the date and the AI acknowledgment; materials and programs written for the plan. Next: the data paragraph (types, units, organisation, statistics), then the AI acknowledgment page with page numbers. The date, tense and signature wait for ACSEF's reply.
