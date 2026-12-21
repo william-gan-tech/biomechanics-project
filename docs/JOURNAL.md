@@ -1833,3 +1833,24 @@
   - Kimura and Yokozawa (2024) and Konings et al. (2015) left out of the addendum's references, since nothing there cites them; both stay in the research plan.
 
 - **Result:** addendum complete apart from the mark-count wording, the date and the AI acknowledgment; materials and programs written for the plan. Next: the data paragraph (types, units, organisation, statistics), then the AI acknowledgment page with page numbers. The date, tense and signature wait for ACSEF's reply.
+
+## 12/20: Research Plan and Addendum Finished; Addendum Studied for Judging
+
+- **Action Taken:**
+  - Research plan:
+    - Data paragraph written: what was collected, units, how the CSV files are organised, and the statistics used.
+    - Programs and algorithms paragraph added to the methods.
+    - AI acknowledgment page added at the end: 16 AI statements copied from the plan (12 for Claude, 4 for Gemini), each with its page number checked against the exported PDF. Name at the end; date left blank.
+    - Page numbers added to every page (14 pages).
+  - Mark counts in the plan and addendum (42 to 99) limited to the two final test races.
+  - Judging preparation: worked through the addendum section by section, explaining each part and answering check questions.
+    - Why gradient boosting suits a small table of pose features, and how it handles missing landmarks.
+    - The 1.0 s window (summarises movement cues before the classifier) against the 0.8 s smoothing (a majority vote on labels after it).
+    - System 2: the 3 s minimum and the surrounding frames have a strong effect; the lap position is a small nudge (0.02 per frame, against 0.1 for System 1's answers).
+    - Stroke rate: the same counter was used with the model's labels and with the hand marks, so nearly equal results point to the footage and the counter, not the model.
+    - Share judged: 78% at Stavanger is out of usable frames, and 64% at Obihiro is out of the whole race, so the two are not directly comparable.
+
+- **Problems, Challenges & Decisions:**
+  - Two addendum sentences were too strong and were reworded: smoothing reduces (not eliminates) single-frame jitter, and reporting the share judged shows whether the model inflates its score (it does not prevent it).
+
+- **Result:** research plan (14 pages) and addendum (6 pages) complete apart from the date and signature, which wait for ACSEF's reply. Next: a final read-through of both, the JSHS requirements (due 01/15/27), and a short follow-up to ACSEF if there is no reply by about 01/04.
