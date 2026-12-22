@@ -113,7 +113,9 @@ of the research was done.
 - [ ] Source credit for the broadcast footage on the board (demo videos done 12/11)
 - [ ] Judge question sheet and a 2-minute pitch (study guide started 12/14:
       `reports/study/study_guide.html`; reading guide in two parts added 12/17:
-      `reports/study/study_guide_explained.html`)
+      `reports/study/study_guide_explained.html`; practice tests and a written
+      test of every part added 12/21: `reports/study/practice_tests.html`,
+      `reports/study/every_part_test.html`)
 - [ ] Videos on the competition laptop, played offline, USB backup
 
 ## Already ready

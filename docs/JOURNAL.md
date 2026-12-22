@@ -1854,3 +1854,22 @@
   - Two addendum sentences were too strong and were reworded: smoothing reduces (not eliminates) single-frame jitter, and reporting the share judged shows whether the model inflates its score (it does not prevent it).
 
 - **Result:** research plan (14 pages) and addendum (6 pages) complete apart from the date and signature, which wait for ACSEF's reply. Next: a final read-through of both, the JSHS requirements (due 01/15/27), and a short follow-up to ACSEF if there is no reply by about 01/04.
+
+## 12/21: Judging Preparation with Practice Tests; Research Plan Wording Fixes
+
+- **Action Taken:**
+  - Judging preparation:
+    - Leave-one-skater-out testing: checks that the model works on a skater it has not seen. A random split of frames would leak answers, because neighbouring frames are almost the same.
+    - Frame target: raised from 80% to 85% on 11/17, before round 2, together with the change to balanced accuracy.
+    - Practice tests made from the research plan and addendum (`reports/study/practice_tests.html`: 45 multiple choice and 15 written questions); multiple choice answered.
+    - Written test made (`reports/study/every_part_test.html`): a list of what each of 65 parts does, then one written question for each.
+  - Research plan wording:
+    - Lap times are used for stroke length (the plan said stroke rate).
+    - Share judged "showed when" a model inflated its score (the plan said "prevented"), to match the addendum.
+    - Practice tests added to the AI use list and the AI acknowledgment page.
+
+- **Problems, Challenges & Decisions:**
+  - The longer AI list pushed a page break onto a blank page; the break was moved up one item. The plan is back to 14 pages and every page number in the AI acknowledgment was checked again.
+  - Written questions chosen over multiple choice for the next practice, since they are closer to answering a judge.
+
+- **Result:** plan and addendum complete apart from the date and signature. Next: the written test, starting with System 1, System 2 and the easily confused parts, then the JSHS requirements (due 01/15/27).

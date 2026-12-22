@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Research plan practice tests</title>
+<meta name="claude:search" content="Three practice tests for science fair judging on a speed skating computer vision project. Each has 15 multiple choice questions, marked automatically, and 5 written questions with key points to tick off. Progress is drawn as a skater going round an ice oval. A quiz, mock exam or study tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071a24);--ice:light-dark(#d5edf5,#0e3040);--ink:light-dark(#0a2430,#e6f4f8);--soft:light-dark(#46626e,#a3bfca);--line:light-dark(#9fc3d0,#2c5567);--red:light-dark(#c8102e,#ff6b7d);--ok:light-dark(#0b6b57,#6fdcc0);--on:light-dark(#fff,#071a24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,button,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 10px}h2{font-size:30px;line-height:1.1;margin:44px 0 6px}
+p{margin:0 0 10px;max-width:66ch}
+.band{padding:clamp(24px,4vw,44px) max(5vw,16px)}.band>*{max-width:1000px;margin-inline:auto}
+.top{background:var(--ice)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;display:block}
+.big{font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+button{font-weight:600;font-size:19px;min-height:46px;padding:8px 18px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-pressed=true],button.main{background:var(--ink);color:var(--on)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:20px 0}
+legend{float:left;width:100%;font-weight:600;font-size:18px;margin-bottom:8px}legend+*{clear:both}
+label.o{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:6px;cursor:pointer}
+label.o:hover{background:var(--ice)}
+input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--red)}
+label.right{background:var(--ice);font-weight:600}label.right::after{content:"Correct answer";margin-left:auto;color:var(--ok);flex:none;font-size:15px}
+label.wrong{text-decoration:line-through;text-decoration-color:var(--red)}
+.why{margin:8px 12px 0;color:var(--soft)}.why b{color:var(--ink)}
+textarea{width:100%;min-height:120px;font:17px/1.5 Barlow,system-ui,sans-serif;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical}
+.pts{margin-top:12px;padding:14px;background:var(--ice);border-radius:6px}.pts label.o{padding:6px 0}
+.end{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:22px}
+#msg{flex-basis:100%;margin:0}
+</style></head><body>
+<header class="band top"><div class="hero"><div>
+<h1>Research plan practice tests</h1>
+<p>Do each test without your documents open. Answers stay hidden until you finish, then each one shows why and where it is in your documents.</p>
+<p>For written questions, answer the way you would talk to a judge. Your own words count, not exact wording.</p>
+</div>
+<svg viewBox="0 0 440 230" role="img" aria-label="Progress shown as a skater going round the ice oval"><path d="M115 30H325A85 85 0 0 1 325 200H115A85 85 0 0 1 115 30Z" fill="none" stroke="var(--bg)" stroke-width="40"/><path id="lap" d="M220 200H325A85 85 0 0 0 325 30H115A85 85 0 0 0 115 200Z" fill="none" stroke="var(--red)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 9999"/><path d="M220 180V220" stroke="var(--ink)" stroke-width="3"/><circle id="dot" r="12" fill="var(--ink)" cx="220" cy="200"/><text id="n1" class="big" x="220" y="116" text-anchor="middle" font-size="46" fill="var(--ink)">0 of 20</text><text id="n2" x="220" y="142" text-anchor="middle" font-size="17" fill="var(--ink)">answered</text></svg>
+</div><nav id="tabs" aria-label="Choose a test"></nav></header>
+<main class="band"><div id="test"></div></main>
+<script>{
+// Multiple choice: [question, right answer, [wrong answers], why, where]. Written: [question, [key points], where]
+const T=[
+{name:"Test 1: Research plan",mc:[
+["How many race broadcasts are in your dataset?","7",["5","9","12"],"Stavanger, two from Calgary, Beijing, Inzell, Tomaszów Mazowiecki and Obihiro.","Plan p. 3-4"],
+["Which two races were saved as final tests?","2021 Stavanger and 2026 Obihiro",["2022 Beijing and 2021 Calgary","2021 Stavanger and 2022 Beijing","2025 Calgary and 2026 Obihiro"],"Stavanger tested System 1. Obihiro tested System 2.","Plan p. 3-4"],
+["What did yt-dlp and ffmpeg do?","Downloaded the broadcasts and trimmed out each race",["Detected the skaters and followed them","Read the lap times from the screen","Made the result charts"],"yt-dlp downloads and ffmpeg trims.","Plan p. 3, step 1"],
+["What does your stroke counter use SciPy for?","Finding peaks in the foot movement, which show blade set-downs",["Training the corner and straightaway model","Finding each person in the frame and following them over time","Drawing the result charts"],"The gaps between set-downs then give the stroke rate.","Plan p. 3"],
+["Which part of the final model did you train on your own marks?","The gradient-boosting classifier",["YOLO11","MediaPipe Pose","ByteTrack"],"YOLO11 and MediaPipe were already trained. ByteTrack follows set rules, so it needs no training.","Plan p. 5, step 10"],
+["How did you define a corner when marking?","From the first crossover step to the last crossover step",["From where the ice starts to curve to where it ends","From when the skater first leans inward to when they stand back up","From one lap time to the next"],"One fixed rule keeps every mark consistent.","Plan p. 4, step 4"],
+["What did you use mark_phases.py for?","Marking starts, finishes, and corner entries and exits",["Smoothing the labels that the model gives each frame","Scoring the Stavanger test","Working out the skater's lap position"],"It is your custom marking player.","Plan p. 3"],
+["Video is 30 frames per second and the median gap between set-downs is 30 frames. What is the stroke rate?","60 strokes/min",["30 strokes/min","90 strokes/min","120 strokes/min"],"60 × 30 ÷ 30 = 60.","Plan p. 7"],
+["A lap takes 32 s and the stroke rate is 75 strokes/min. What is the stroke length?","10 m per stroke",["12.5 m per stroke","5.3 m per stroke","16 m per stroke"],"Lap speed is 400 ÷ 32 = 12.5 m/s. Strokes per second is 75 ÷ 60 = 1.25. Then 12.5 ÷ 1.25 = 10.","Plan p. 7"],
+["When did a change in stroke rate count as real?","When it was more than 10%",["When it was more than 5%","When it was more than 0.5 s","When at least 3 laps showed it"],"Smaller changes could come from counting errors.","Plan p. 7"],
+["What did you need before claiming a general stroke-rate trend across skaters?","At least 4 of 6 skaters changing in the same direction",["All 6 skaters changing by more than 10% in the same direction","An average change above 85%","The two fastest skaters agreeing"],"This was fixed before computing, so a few skaters could not decide the result.","Plan p. 7"],
+["What was your adult sponsor's role?","Reviewing the plan, supervising and checking in",["Marking some of the corners and checking lap times","Writing the tracking code","Choosing which skaters to use"],"Your sponsor did no technical or data-collection work.","Plan p. 5, step 9"],
+["What do you cite Colyer et al. (2018) for?","Markerless motion analysis is promising but hard in real-world video",["Gradient boosting works better than deep networks on small datasets","Corner speed depends on inward lean","ByteTrack links boxes over time"],"The challenges are changing viewpoints, lighting and blocked views.","Plan p. 1-2"],
+["What did Kimura and Yokozawa (2024) need to measure skaters?","Three synchronized high-speed cameras and 25 points marked by hand",["One TV broadcast, a pose model and lap times read from the screen","Sensors on each skater's boots","Lap times and a stroke counter"],"That is accurate, but hard to repeat across many races.","Plan p. 2"],
+["What went wrong with the 0.5 s timing check?","It really allowed 0.6 s on 25 fps video",["It used the wrong skater's marks","It counted straightaways twice","It was only run on Obihiro"],"You report both: 23 of 30 at 0.6 s and 20 of 26 at 0.5 s. Both round to 77%.","Plan p. 11"]],
+wr:[
+["In about 30 seconds, explain what your project does and why you made it.",["It labels each frame of a race video as corner or straightaway","It works on normal TV broadcasts of races it has not seen","Marking races by hand takes too long for many races","It is a first step toward comparing technique with top skaters"],"Plan p. 1-2"],
+["Why does it matter to separate corners from straightaways?",["Straightaways use sideways pushes and a glide","Corners use crossovers and a lean, with a different rhythm","Mixing them distorted your stroke-rate measurements"],"Plan p. 1"],
+["Walk through System 1 from the race video to the final label.",["YOLO11 finds people in each frame","ByteTrack follows them, and you picked the target by suit color","MediaPipe finds body points","The four movement cues are summarized over a 1.0 s window","The classifier decides corner or straightaway","0.8 s smoothing reduces quick flips; hidden feet give \"can't judge\""],"Plan p. 4"],
+["What did you do yourself, and what did AI help with?",["You wrote the questions, targets and rules","You did the marking and checked every stretch and lap time","You brought the skating knowledge, such as the crossover rule","AI helped write code and run the tracking and analysis","AI help is disclosed in the plan"],"Plan p. 5, 8-9"],
+["What is your answer to question b, about stroke rate?",["The model can separate straightaways automatically","Its frames covered 93% of your earlier straightaway marks","Full-race stroke rate still could not be measured reliably","The limits were the footage and the stroke counter"],"Plan p. 11-12"]]},
+{name:"Test 2: ML/AI addendum",mc:[
+["What do 7% (Obihiro) and 30% (Stavanger) measure?","Frames where the skater was large enough for pose estimation",["Frames where the skater was on screen at all, at any size","Frames the model labeled correctly","Frames that were straightaways"],"A skater can be on screen and still be too small to measure.","Addendum item 1"],
+["What does \"42-99 marks\" describe?","Your marks for each of the two final test races",["The lowest and highest across all seven races","Marks per lap","The number of verification checks"],"Obihiro had 42 and Stavanger had 99.","Addendum item 1"],
+["What does the 1.0 s window combine?","Body movement numbers, before the classifier decides",["Corner and straightaway labels, after the classifier has decided","Lap times from several laps","Boxes from YOLO11"],"The labels do not exist yet at that point.","Addendum item 4"],
+["What does the 0.8 s smoothing do?","Reduces quick flips using the labels around each frame",["Removes any phase shorter than 3 s","Fills in missing body points","Makes the video easier to see"],"The 3 s rule belongs to System 2.","Addendum item 4"],
+["When does System 1 say \"can't judge\"?","When foot visibility is below 0.3",["When the skater is off screen","When confidence is below 95%","When the skater is under 150 pixels tall"],"Off-screen and too-small frames are removed earlier. 95% is System 2's rule.","Addendum item 4"],
+["Frames down to 100 pixels were allowed near entries and exits. What for?","Timing only",["Frame accuracy only","Training YOLO11","Both timing and frame accuracy"],"For frame accuracy, the skater had to be at least 150 pixels tall at 720p.","Addendum item 2"],
+["Why were frames within 0.25 s of an entry or exit left out of frame accuracy?","The exact transition is unclear even to a person",["The camera always cuts at that moment","The model cannot run on them","They would make timing look worse"],"Entries and exits are scored separately, by timing.","Addendum item 2"],
+["Why was 98.8% in round 1 misleading?","92% of the test frames were corners",["The test was run several times","The skater was in the training data twice","The target was lowered afterward"],"Straightaways were only 88.9%, and the overall score hid that.","Addendum item 3"],
+["A model gets 99% of corners and 81% of straightaways right. What is its balanced accuracy?","90%",["99%","81%","It depends on how many corners there were"],"(99 + 81) ÷ 2 = 90. Each class counts equally, however many frames it has.","Addendum items 3 and 6"],
+["A model says \"corner\" for every frame. What is its balanced accuracy?","50%",["92%","0%","100%"],"Corners 100%, straightaways 0%, average 50%.","Addendum item 3"],
+["System 1 says \"straightaway\" for 1 s in the middle of a corner. What does System 2 most likely do?","Label it corner, because 1 s is too short for a phase",["Keep it as straightaway, because System 1 makes the final decision","Delete those frames from the race","Label it straightaway because of lap position"],"System 2 does not allow phases shorter than 3 s.","Addendum item 4"],
+["How strong is System 2's lap-position bias?","Small: it only nudges the answer",["Strong: it overrides System 1","It only works when the skater is off screen","It sets the 95% cutoff"],"System 1's answers and the race rhythm matter more.","Addendum item 4"],
+["What was new to the model in the Stavanger test?","The race and broadcast, but not the skater",["The race, broadcast and skater","Only the skater","Nothing, since it was in training"],"Van der Poel's Beijing and Calgary races were in training. Obihiro was new in all three ways.","Addendum item 5"],
+["What was the weak spot in your left-out tests?","82.3% on van der Poel's Calgary 5,000 m",["82.3% on the Obihiro 5,000 m","77% on the Beijing 5,000 m","88.9% on the Inzell 5,000 m"],"Calgary broadcasts were left out of training. It was below the 85% target.","Addendum item 6"],
+["When were System 2's settings locked?","Before the Obihiro footage was tracked or labeled",["After the first Obihiro run showed which settings worked","Before the Stavanger test","After Obihiro was marked, but before scoring"],"They were locked on December 3, 2026, so Obihiro could not influence them.","Addendum item 5"]],
+wr:[
+["Why did you choose a 1.0 s window instead of 0.7 s?",["1.0 s got more frames right: 96.0% against 94.7%","0.7 s had better timing: 82% against 79%","It is a trade-off: more evidence against sharper transitions","Frame accuracy was your main score"],"Addendum item 4"],
+["What is the difference between the 1.0 s window and the 0.8 s smoothing?",["The window comes before the classifier and smoothing comes after","The window combines movement numbers","Smoothing combines labels","The window helps it decide; smoothing cleans up the decisions"],"Addendum item 4"],
+["Share judged was 78% at Stavanger and 64% at Obihiro. Did Stavanger do better?",["You cannot compare them directly","78% is out of usable frames only","64% is out of the whole race","They are also different systems: System 1 and System 2"],"Addendum item 6"],
+["Why gradient boosting and not a deep neural network?",["You only had a small amount of marked data","Deep networks usually need much more","It works well on a small table of movement features","It handles missing body points and trains quickly"],"Addendum item 1"],
+["System 1 says corner, has no answer for 4 seconds, then says straightaway. What can System 2 do?",["It uses the answers before and after the gap","There was very likely one transition in the gap","It is less sure of the exact moment","It says \"unsure\" where it is below 95%"],"Addendum items 1 and 4"]]},
+{name:"Test 3: Judge questions",mc:[
+["\"Did your model meet its goals?\" Which answer is accurate?","Frame accuracy met the target, but timing did not",["Yes, it met both targets","No, it missed both the frame accuracy and timing targets","Timing met the target, but frame accuracy did not"],"Stavanger: 96.2% of frames, but 77% timing against an 85% target.","Addendum item 6"],
+["Obihiro's timing was 7 of 11. Why is that not called a pass or a fail?","No timing target was set for that test",["There were fewer than 10 entries and exits to score","The marks were lost","It was run twice"],"It had 11, which is above the minimum of 10. It was reported without a target.","Addendum item 6"],
+["The frame target went from 80% to 85% before round 2. What else changed from round 2 on?","Corner and straightaway scores were averaged equally",["Timing was no longer scored, only frame accuracy was","The 1.0 s window became 0.7 s","System 2 was added"],"That is balanced accuracy, so many corners can no longer hide weak straightaways.","Plan p. 7"],
+["Why was each final test run only once?","Repeating it with changes would tune the model to the test",["The model gives a different random answer every time it runs","The video could not be saved","The rules of the ISU require it"],"The first run is the official result.","Plan p. 7"],
+["Why not randomly split all frames into training and testing?","Neighboring frames are almost the same, so answers would leak",["Random splits only work for photos","It would leave too few corners in the training data to learn from","It would make the video play too slowly"],"The same skater and nearly the same moment would be on both sides.","Plan p. 7, fair testing"],
+["What does leaving one skater out show?","Whether the model works on someone it did not train on",["Which skater is fastest","How many frames are usable for each different skater","Whether the marks are correct"],"The average was 95.7%.","Addendum item 6"],
+["Your marks and the model's labels gave nearly the same stroke rates. What does that show?","The model was not what limited the stroke rates",["The stroke rates were correct for all of the skaters","The model never makes mistakes","The stroke counter was accurate"],"Both versions used the same counter and footage, so those were the limits.","Plan p. 12"],
+["\"99.5% at Obihiro, so it's nearly perfect.\" What is the best reply?","It labeled 64% of the race and said \"unsure\" on the rest",["Yes, it is ready to replace hand marking for every race","99.5% was a mistake, and it was really 64%","Yes, because the skater was in training"],"Accuracy only covers the frames it labeled, and this was one race.","Addendum item 6"],
+["Bloemen's stroke rate seemed to change by -47.7%. What caused it?","The stroke counter counted too many set-downs",["Bloemen got very tired","The model mixed up the two skaters in the pair","A lap time was missing"],"The change was artificial, so it is not a finding about the skater.","Plan p. 12"],
+["What is true about Google Teachable Machine in your project?","You trained it on labeled pictures, but it is not in the final model",["It is the main classifier in System 1, trained on your marks","It was used without any training","It runs System 2"],"It was tested as a helper.","Plan p. 5, step 10"],
+["Did you invent the hidden Markov model?","No, it is an existing method used in System 2",["Yes, you invented it for System 2","No, it is part of YOLO11","No, it is part of MediaPipe"],"Your part was using it with the rules of the race.","Plan p. 5, step 10"],
+["What does 93% describe in your stroke-rate results?","How much of your earlier straightaway marks the model's frames covered",["The timing score at Stavanger","How many of the test frames in round 1 were corners, not straightaways","The stroke counter's accuracy"],"Do not mix it up with 92%, the share of corners in round 1.","Plan p. 11"],
+["How many of the 6 skaters outside Beijing could have stroke rate measured?","2",["5","6","0"],"In Beijing it was 5 of 6.","Plan p. 11"],
+["What did your first two automated models score?","77.3% and 81.7%",["80% and 85%","94.7% and 96.0%","82.3% and 88.9%"],"Both missed the 85% target, which led to the new approach.","Plan p. 2"],
+["Why was System 2 added?","To label frames where System 1 had no answer",["To replace YOLO11 with a faster way to detect skaters","To count strokes more accurately","To mark races without any video"],"It uses the whole race, so it can work when the skater is off camera or blocked.","Plan p. 11"]],
+wr:[
+["\"You changed your target. Was that to make your results look better?\"",["No, it went up from 80% to 85%, so it got harder","It was changed before round 2 was run","Round 1 was mostly corners, which made the score look too good","You also switched to balanced accuracy"],"Plan p. 2, 7"],
+["\"How do I know your model isn't just memorizing?\"",["You tested on skaters left out of training (95.7%)","You tested on broadcasts left out of training (94.2%)","Final races were untouched, with rules locked first","Obihiro was a new race, broadcast and skater","You admit the weak spot: 82.3%"],"Addendum items 5 and 6"],
+["\"What is the biggest weakness, and what would you do next?\"",["Names a real one, such as timing at 77% against 85%","Gives a cause, such as camera cuts or few usable frames","Gives a next step that fits that cause"],"Plan p. 11-12"],
+["\"If AI wrote the code, what makes this your project?\"",["Says honestly that AI helped with code and running it","The questions, targets and test rules were yours","The marking and checking were yours","The skating knowledge was yours","You can explain how each part works"],"Plan p. 5, 8-9"],
+["\"What did you expect, and what actually happened?\"",["Expected single frames to be easier than exact transitions","That happened: 96.2% of frames, 77% timing","Expected stroke rate to become reliable enough to compare","That did not fully happen, because of footage and the counter"],"Plan p. 2, 11-12"]]}];
+const $=i=>document.getElementById(i),KEY="plan-tests-v1";
+const blank=()=>({mc:{},wr:{},pt:{},done:false,seed:1+Math.floor(Math.random()*1e6)});
+let S={tab:0,t:T.map(blank)};
+const valid=d=>d&&Array.isArray(d.t)&&d.t.length===T.length;
+try{const d=JSON.parse(localStorage.getItem(KEY));if(valid(d))S=d}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const order=(seed,q)=>{const a=[0,1,2,3];let s=seed+q*7919;for(let i=3;i>0;i--){s=(s*1103515245+12345)%2147483648;const j=Math.floor(s/65536)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const cur=()=>S.t[S.tab],cnt=(s,i)=>Object.keys(s.mc).length+T[i].wr.filter((_,q)=>(s.wr[q]||"").trim()).length;
+const right=s=>Object.values(s.mc).filter(v=>v===0).length;
+function progress(){const n=cnt(cur(),S.tab),L=$("lap").getTotalLength(),p=$("lap").getPointAtLength(L*n/20);
+ $("lap").setAttribute("stroke-dasharray",(n?L*n/20:0)+" 9999");$("lap").style.visibility=n?"":"hidden";$("dot").setAttribute("cx",p.x);$("dot").setAttribute("cy",p.y);
+ if(cur().done){$("n1").textContent=right(cur())+" of 15";$("n2").textContent="multiple choice correct"}else{$("n1").textContent=n+" of 20";$("n2").textContent="answered"}}
+function draw(){const s=cur(),t=T[S.tab],d=s.done;
+ $("tabs").innerHTML=T.map((x,i)=>`<button id="tab${i}" data-tab="${i}" aria-pressed="${i===S.tab}">${x.name}${S.t[i].done?` (${right(S.t[i])}/15)`:""}</button>`).join("");
+ $("test").innerHTML=`<h2 style="margin-top:0">Multiple choice</h2>`+t.mc.map(([q,a,w,why,src],i)=>{const o=[a,...w];return `<fieldset><legend>${i+1}. ${q}</legend><div>${order(s.seed,i).map(k=>`<label class="o ${d&&k===0?"right":d&&s.mc[i]===k?"wrong":""}"><input type="radio" id="m${i}-${k}" name="m${i}" data-q="${i}" value="${k}" ${s.mc[i]===k?"checked":""} ${d?"disabled":""}><span>${o[k]}</span></label>`).join("")}</div>${d?`<p class="why"><b>${s.mc[i]===0?"Right.":s.mc[i]===undefined?"Not answered.":"Not quite."}</b> ${why} (${src})</p>`:""}</fieldset>`}).join("")
+ +`<h2>Written response</h2><p>Two to four sentences each is enough.</p>`+t.wr.map(([q,p,src],i)=>`<fieldset><legend><label for="w${i}">${i+16}. ${q}</label></legend><textarea id="w${i}" data-w="${i}"></textarea>${d?`<div class="pts"><b>Tick each point your answer covered</b> (${src})${p.map((x,k)=>`<label class="o"><input type="checkbox" id="p${i}-${k}" data-p="${i}-${k}" ${s.pt[i+"-"+k]?"checked":""}><span>${x}</span></label>`).join("")}</div>`:""}</fieldset>`).join("")
+ +`<div class="end"><p id="msg" role="status"></p>${d?`<button id="copy" class="main">Copy my written answers</button><button id="again">Start this test over</button>`:`<button id="finish" class="main">Finish and check</button>`}</div>`;
+ t.wr.forEach((_,i)=>$("w"+i).value=s.wr[i]||"");if(d)tally();progress()}
+function tally(){const s=cur(),t=T[S.tab],all=t.wr.reduce((n,w)=>n+w[1].length,0),got=Object.values(s.pt).filter(Boolean).length;
+ $("msg").textContent=`Multiple choice: ${right(s)} of 15. Written: ${got} of ${all} key points ticked.`}
+let armed=false;
+addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.tab){S.tab=+b.dataset.tab;armed=false;save();draw()}
+ if(b.id==="finish"){const left=20-cnt(cur(),S.tab);if(left&&!armed){armed=true;$("msg").textContent=`${left} question${left>1?"s are":" is"} still blank. Press again to finish anyway.`;return}armed=false;cur().done=true;save();draw();$("test").scrollIntoView()}
+ if(b.id==="again"){if(!armed){armed=true;b.textContent="Press again to clear this test";return}armed=false;S.t[S.tab]=blank();save();draw();scrollTo(0,0)}
+ if(b.id==="copy"){const t=T[S.tab];navigator.clipboard.writeText(t.name+"\n\n"+t.wr.map((w,i)=>`${i+16}. ${w[0]}\nMy answer: ${cur().wr[i]||"(blank)"}`).join("\n\n")).then(()=>$("msg").textContent="Copied. Paste it into your chat to have it checked.",()=>$("msg").textContent="Copying was blocked. Select your answers and copy them by hand.")}});
+addEventListener("input",e=>{const d=e.target.dataset,s=cur();if(d.q!==undefined)s.mc[d.q]=+e.target.value;else if(d.w!==undefined)s.wr[d.w]=e.target.value;else if(d.p!==undefined){s.pt[d.p]=e.target.checked;tally()}else return;armed=false;save();progress()});
+draw();
+window.claude?.hot?.snapshot(()=>S);window.claude?.hot?.ready?.(d=>{if(valid(d)){S=d;draw()}});
+}</script></body></html>
