@@ -115,7 +115,8 @@ of the research was done.
       `reports/study/study_guide.html`; reading guide in two parts added 12/17:
       `reports/study/study_guide_explained.html`; practice tests and a written
       test of every part added 12/21: `reports/study/practice_tests.html`,
-      `reports/study/every_part_test.html`)
+      `reports/study/every_part_test.html`; study files kept locally, not in
+      the public repository, since 12/22)
 - [ ] Videos on the competition laptop, played offline, USB backup
 
 ## Already ready

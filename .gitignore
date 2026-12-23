@@ -62,3 +62,6 @@ phase9/tm_model_*/converted_tflite.zip
 outputs/meek_segments/*.mp4
 Lee Sang-Hwa technique*.mp4
 temp_uploaded_skater.mp4
+
+# Study guides and practice tests: kept locally, not shared (12/22)
+reports/study/
