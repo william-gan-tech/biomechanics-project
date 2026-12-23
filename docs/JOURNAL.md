@@ -1873,3 +1873,19 @@
   - Written questions chosen over multiple choice for the next practice, since they are closer to answering a judge.
 
 - **Result:** plan and addendum complete apart from the date and signature. Next: the written test, starting with System 1, System 2 and the easily confused parts, then the JSHS requirements (due 01/15/27).
+
+## 12/22: ACSEF Reply; Research Plan and Addendum Sent
+
+- **Action Taken:**
+  - ACSEF replied: some categories are overbooked, and a project may not involve human testing (self or others), vertebrate animals, hazardous biological agents or hazardous chemicals. They asked for a project description and the research plan as a PDF. If the project fits, a link to the Google Form follows and the project is in.
+  - Research plan and addendum checked against ACSEF's format and finished:
+    - "Date written: December 2026 (completed 12/22/26)" added beside the research dates.
+    - AI acknowledgment page signed and dated 12/22/2026; addendum dated 12/22/2026.
+  - Reply sent with both PDFs. It describes the project, states that all data comes from public broadcasts with no human testing, and says the research ran from 08/06/26 to 12/04/26 with the plan written afterwards from dated logs.
+  - Judging preparation: first section of the written test (the idea and goals) answered and corrected.
+
+- **Problems, Challenges & Decisions:**
+  - ACSEF's format expects a plan written before the research, in future tense. The real dates were kept, and the email asks whether any changes are needed.
+  - A page break moved onto a blank page and shifted the numbers in the AI acknowledgment; after the fix the plan is back to 14 pages and all 16 page numbers are correct.
+
+- **Result:** waiting for ACSEF's decision. Next: the Google Form if the project fits, then the application forms; the written test continues with getting and handling the video; JSHS (due 01/15/27) stays as the backup.

@@ -19,7 +19,15 @@
 - **ACSEF reply (12/18):** still processing; the length of the waiting list is
   not known. Prepare the research plan and addenda in ACSEF's format meanwhile.
   Follow-up questions emailed 12/18 (how to write and date a plan for finished
-  research; AI acknowledgment wording). **No reply yet.**
+  research; AI acknowledgment wording). Not answered directly.
+- **ACSEF reply (12/22):** some categories are overbooked. A project may not
+  involve human testing (self or others), vertebrate animals, hazardous
+  biological agents or hazardous chemicals. They asked for a description and
+  the research plan as a PDF; if the project fits, they send the Google Form
+  link and the project is in.
+- **Sent 12/22:** description, research plan and ML/AI addendum (both PDFs dated
+  12/22/2026). The email says the plan was written after the research and asks
+  whether changes are needed. **Waiting for the Google Form link.**
 - If offered a spot: reply yes quickly, submit the interest form, then the
   application forms (Regular deadline 01/11/27). zFairs registration runs
   12/15 to 02/08/27.
