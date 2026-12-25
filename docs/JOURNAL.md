@@ -1889,3 +1889,10 @@
   - A page break moved onto a blank page and shifted the numbers in the AI acknowledgment; after the fix the plan is back to 14 pages and all 16 page numbers are correct.
 
 - **Result:** waiting for ACSEF's decision. Next: the Google Form if the project fits, then the application forms; the written test continues with getting and handling the video; JSHS (due 01/15/27) stays as the backup.
+
+## 12/24: Judging Preparation
+
+- **Action Taken:**
+  - ACSEF judging preparation (1 hour).
+
+- **Result:** preparation continues while waiting for ACSEF's decision.
